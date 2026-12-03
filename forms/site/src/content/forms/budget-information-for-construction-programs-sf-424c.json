@@ -1,7 +1,7 @@
 {
   "title": "Budget Information for Construction Programs (SF-424C)",
   "slug": "budget-information-for-construction-programs-sf-424c",
-  "status": "backlog",
+  "status": "in_progress",
   "family": [
     "SF-424",
     "R&R",
@@ -14,5 +14,785 @@
   "fid_url": "https://www.grants.gov/forms/form-items-description/fid/408",
   "pdf_url": "https://apply07.grants.gov/apply/forms/readonly/SF424C_2_0-V2.0_F408.pdf",
   "xsd_url": "https://apply07.grants.gov/apply/forms/schemas/SF424C_2_0-V2.0.xsd",
-  "dat_url": "https://apply07.grants.gov/apply/forms/sample/SF424C_2_0-V2.0_F408.xls"
+  "dat_url": "https://apply07.grants.gov/apply/forms/sample/SF424C_2_0-V2.0_F408.xls",
+  "description": "Enter construction costs, costs ineligible for federal participation, and the federal percentage share.",
+  "children": [
+    {
+      "kind": "section",
+      "label": "1. Administrative and legal expenses",
+      "widget": "FieldsetWidget",
+      "children": [
+        {
+          "kind": "field",
+          "label": "Total Cost",
+          "help_text": "Enter the total cost for this classification.",
+          "required": false,
+          "type": "Dollar amount",
+          "widget": "TextWidget",
+          "json_path": "project_costs.administration_cost.estimated_cost",
+          "xml_path": "ProjectCosts/AdministrationCost/BudgetEstimatedCostAmount",
+          "dat_field": "01-a",
+          "constraints": "pattern ^\\d{1,10}([.]\\d{2})?$",
+          "id": "project-costs-administration-cost-estimated-cost"
+        },
+        {
+          "kind": "field",
+          "label": "Costs Not Allowable for Participation",
+          "help_text": "Enter costs not allowable for participation for this classification.",
+          "required": false,
+          "type": "Dollar amount",
+          "widget": "TextWidget",
+          "json_path": "project_costs.administration_cost.non_allowable_cost",
+          "xml_path": "ProjectCosts/AdministrationCost/BudgetNonAllowableCostAmount",
+          "dat_field": "01-b",
+          "constraints": "pattern ^\\d{1,10}([.]\\d{2})?$",
+          "id": "project-costs-administration-cost-non-allowable-cost"
+        },
+        {
+          "kind": "field",
+          "label": "Total Allowable Costs (a - b)",
+          "help_text": "Calculated as Total Cost minus Costs Not Allowable for Participation. Computed when the form is saved.",
+          "required": false,
+          "type": "Dollar amount",
+          "widget": "TextWidget",
+          "json_path": "project_costs.administration_cost.allowable_cost",
+          "xml_path": "ProjectCosts/AdministrationCost/BudgetTotalAllowableCostAmount",
+          "dat_field": "01-c",
+          "constraints": "pattern ^\\d{1,10}([.]\\d{2})?$",
+          "id": "project-costs-administration-cost-allowable-cost"
+        }
+      ]
+    },
+    {
+      "kind": "section",
+      "label": "2. Land, structures, rights-of-way, appraisals, etc.",
+      "widget": "FieldsetWidget",
+      "children": [
+        {
+          "kind": "field",
+          "label": "Total Cost",
+          "help_text": "Enter the total cost for this classification.",
+          "required": false,
+          "type": "Dollar amount",
+          "widget": "TextWidget",
+          "json_path": "project_costs.land_cost.estimated_cost",
+          "xml_path": "ProjectCosts/LandCost/BudgetEstimatedCostAmount",
+          "dat_field": "02-a",
+          "constraints": "pattern ^\\d{1,10}([.]\\d{2})?$",
+          "id": "project-costs-land-cost-estimated-cost"
+        },
+        {
+          "kind": "field",
+          "label": "Costs Not Allowable for Participation",
+          "help_text": "Enter costs not allowable for participation for this classification.",
+          "required": false,
+          "type": "Dollar amount",
+          "widget": "TextWidget",
+          "json_path": "project_costs.land_cost.non_allowable_cost",
+          "xml_path": "ProjectCosts/LandCost/BudgetNonAllowableCostAmount",
+          "dat_field": "02-b",
+          "constraints": "pattern ^\\d{1,10}([.]\\d{2})?$",
+          "id": "project-costs-land-cost-non-allowable-cost"
+        },
+        {
+          "kind": "field",
+          "label": "Total Allowable Costs (a - b)",
+          "help_text": "Calculated as Total Cost minus Costs Not Allowable for Participation. Computed when the form is saved.",
+          "required": false,
+          "type": "Dollar amount",
+          "widget": "TextWidget",
+          "json_path": "project_costs.land_cost.allowable_cost",
+          "xml_path": "ProjectCosts/LandCost/BudgetTotalAllowableCostAmount",
+          "dat_field": "02-c",
+          "constraints": "pattern ^\\d{1,10}([.]\\d{2})?$",
+          "id": "project-costs-land-cost-allowable-cost"
+        }
+      ]
+    },
+    {
+      "kind": "section",
+      "label": "3. Relocation expenses and payments",
+      "widget": "FieldsetWidget",
+      "children": [
+        {
+          "kind": "field",
+          "label": "Total Cost",
+          "help_text": "Enter the total cost for this classification.",
+          "required": false,
+          "type": "Dollar amount",
+          "widget": "TextWidget",
+          "json_path": "project_costs.relocation_cost.estimated_cost",
+          "xml_path": "ProjectCosts/RelocationCost/BudgetEstimatedCostAmount",
+          "dat_field": "03-a",
+          "constraints": "pattern ^\\d{1,10}([.]\\d{2})?$",
+          "id": "project-costs-relocation-cost-estimated-cost"
+        },
+        {
+          "kind": "field",
+          "label": "Costs Not Allowable for Participation",
+          "help_text": "Enter costs not allowable for participation for this classification.",
+          "required": false,
+          "type": "Dollar amount",
+          "widget": "TextWidget",
+          "json_path": "project_costs.relocation_cost.non_allowable_cost",
+          "xml_path": "ProjectCosts/RelocationCost/BudgetNonAllowableCostAmount",
+          "dat_field": "03-b",
+          "constraints": "pattern ^\\d{1,10}([.]\\d{2})?$",
+          "id": "project-costs-relocation-cost-non-allowable-cost"
+        },
+        {
+          "kind": "field",
+          "label": "Total Allowable Costs (a - b)",
+          "help_text": "Calculated as Total Cost minus Costs Not Allowable for Participation. Computed when the form is saved.",
+          "required": false,
+          "type": "Dollar amount",
+          "widget": "TextWidget",
+          "json_path": "project_costs.relocation_cost.allowable_cost",
+          "xml_path": "ProjectCosts/RelocationCost/BudgetTotalAllowableCostAmount",
+          "dat_field": "03-c",
+          "constraints": "pattern ^\\d{1,10}([.]\\d{2})?$",
+          "id": "project-costs-relocation-cost-allowable-cost"
+        }
+      ]
+    },
+    {
+      "kind": "section",
+      "label": "4. Architectural and engineering fees",
+      "widget": "FieldsetWidget",
+      "children": [
+        {
+          "kind": "field",
+          "label": "Total Cost",
+          "help_text": "Enter the total cost for this classification.",
+          "required": false,
+          "type": "Dollar amount",
+          "widget": "TextWidget",
+          "json_path": "project_costs.architectural_cost.estimated_cost",
+          "xml_path": "ProjectCosts/ArchitecturalCost/BudgetEstimatedCostAmount",
+          "dat_field": "04-a",
+          "constraints": "pattern ^\\d{1,10}([.]\\d{2})?$",
+          "id": "project-costs-architectural-cost-estimated-cost"
+        },
+        {
+          "kind": "field",
+          "label": "Costs Not Allowable for Participation",
+          "help_text": "Enter costs not allowable for participation for this classification.",
+          "required": false,
+          "type": "Dollar amount",
+          "widget": "TextWidget",
+          "json_path": "project_costs.architectural_cost.non_allowable_cost",
+          "xml_path": "ProjectCosts/ArchitecturalCost/BudgetNonAllowableCostAmount",
+          "dat_field": "04-b",
+          "constraints": "pattern ^\\d{1,10}([.]\\d{2})?$",
+          "id": "project-costs-architectural-cost-non-allowable-cost"
+        },
+        {
+          "kind": "field",
+          "label": "Total Allowable Costs (a - b)",
+          "help_text": "Calculated as Total Cost minus Costs Not Allowable for Participation. Computed when the form is saved.",
+          "required": false,
+          "type": "Dollar amount",
+          "widget": "TextWidget",
+          "json_path": "project_costs.architectural_cost.allowable_cost",
+          "xml_path": "ProjectCosts/ArchitecturalCost/BudgetTotalAllowableCostAmount",
+          "dat_field": "04-c",
+          "constraints": "pattern ^\\d{1,10}([.]\\d{2})?$",
+          "id": "project-costs-architectural-cost-allowable-cost"
+        }
+      ]
+    },
+    {
+      "kind": "section",
+      "label": "5. Other architectural and engineering fees",
+      "widget": "FieldsetWidget",
+      "children": [
+        {
+          "kind": "field",
+          "label": "Total Cost",
+          "help_text": "Enter the total cost for this classification.",
+          "required": false,
+          "type": "Dollar amount",
+          "widget": "TextWidget",
+          "json_path": "project_costs.other_architectural_cost.estimated_cost",
+          "xml_path": "ProjectCosts/OtherArchitecturalCost/BudgetEstimatedCostAmount",
+          "dat_field": "05-a",
+          "constraints": "pattern ^\\d{1,10}([.]\\d{2})?$",
+          "id": "project-costs-other-architectural-cost-estimated-cost"
+        },
+        {
+          "kind": "field",
+          "label": "Costs Not Allowable for Participation",
+          "help_text": "Enter costs not allowable for participation for this classification.",
+          "required": false,
+          "type": "Dollar amount",
+          "widget": "TextWidget",
+          "json_path": "project_costs.other_architectural_cost.non_allowable_cost",
+          "xml_path": "ProjectCosts/OtherArchitecturalCost/BudgetNonAllowableCostAmount",
+          "dat_field": "05-b",
+          "constraints": "pattern ^\\d{1,10}([.]\\d{2})?$",
+          "id": "project-costs-other-architectural-cost-non-allowable-cost"
+        },
+        {
+          "kind": "field",
+          "label": "Total Allowable Costs (a - b)",
+          "help_text": "Calculated as Total Cost minus Costs Not Allowable for Participation. Computed when the form is saved.",
+          "required": false,
+          "type": "Dollar amount",
+          "widget": "TextWidget",
+          "json_path": "project_costs.other_architectural_cost.allowable_cost",
+          "xml_path": "ProjectCosts/OtherArchitecturalCost/BudgetTotalAllowableCostAmount",
+          "dat_field": "05-c",
+          "constraints": "pattern ^\\d{1,10}([.]\\d{2})?$",
+          "id": "project-costs-other-architectural-cost-allowable-cost"
+        }
+      ]
+    },
+    {
+      "kind": "section",
+      "label": "6. Project inspection fees",
+      "widget": "FieldsetWidget",
+      "children": [
+        {
+          "kind": "field",
+          "label": "Total Cost",
+          "help_text": "Enter the total cost for this classification.",
+          "required": false,
+          "type": "Dollar amount",
+          "widget": "TextWidget",
+          "json_path": "project_costs.inspection_fees_cost.estimated_cost",
+          "xml_path": "ProjectCosts/InspectionFeesCost/BudgetEstimatedCostAmount",
+          "dat_field": "06-a",
+          "constraints": "pattern ^\\d{1,10}([.]\\d{2})?$",
+          "id": "project-costs-inspection-fees-cost-estimated-cost"
+        },
+        {
+          "kind": "field",
+          "label": "Costs Not Allowable for Participation",
+          "help_text": "Enter costs not allowable for participation for this classification.",
+          "required": false,
+          "type": "Dollar amount",
+          "widget": "TextWidget",
+          "json_path": "project_costs.inspection_fees_cost.non_allowable_cost",
+          "xml_path": "ProjectCosts/InspectionFeesCost/BudgetNonAllowableCostAmount",
+          "dat_field": "06-b",
+          "constraints": "pattern ^\\d{1,10}([.]\\d{2})?$",
+          "id": "project-costs-inspection-fees-cost-non-allowable-cost"
+        },
+        {
+          "kind": "field",
+          "label": "Total Allowable Costs (a - b)",
+          "help_text": "Calculated as Total Cost minus Costs Not Allowable for Participation. Computed when the form is saved.",
+          "required": false,
+          "type": "Dollar amount",
+          "widget": "TextWidget",
+          "json_path": "project_costs.inspection_fees_cost.allowable_cost",
+          "xml_path": "ProjectCosts/InspectionFeesCost/BudgetTotalAllowableCostAmount",
+          "dat_field": "06-c",
+          "constraints": "pattern ^\\d{1,10}([.]\\d{2})?$",
+          "id": "project-costs-inspection-fees-cost-allowable-cost"
+        }
+      ]
+    },
+    {
+      "kind": "section",
+      "label": "7. Site work",
+      "widget": "FieldsetWidget",
+      "children": [
+        {
+          "kind": "field",
+          "label": "Total Cost",
+          "help_text": "Enter the total cost for this classification.",
+          "required": false,
+          "type": "Dollar amount",
+          "widget": "TextWidget",
+          "json_path": "project_costs.site_work_cost.estimated_cost",
+          "xml_path": "ProjectCosts/SiteWorkCost/BudgetEstimatedCostAmount",
+          "dat_field": "07-a",
+          "constraints": "pattern ^\\d{1,10}([.]\\d{2})?$",
+          "id": "project-costs-site-work-cost-estimated-cost"
+        },
+        {
+          "kind": "field",
+          "label": "Costs Not Allowable for Participation",
+          "help_text": "Enter costs not allowable for participation for this classification.",
+          "required": false,
+          "type": "Dollar amount",
+          "widget": "TextWidget",
+          "json_path": "project_costs.site_work_cost.non_allowable_cost",
+          "xml_path": "ProjectCosts/SiteWorkCost/BudgetNonAllowableCostAmount",
+          "dat_field": "07-b",
+          "constraints": "pattern ^\\d{1,10}([.]\\d{2})?$",
+          "id": "project-costs-site-work-cost-non-allowable-cost"
+        },
+        {
+          "kind": "field",
+          "label": "Total Allowable Costs (a - b)",
+          "help_text": "Calculated as Total Cost minus Costs Not Allowable for Participation. Computed when the form is saved.",
+          "required": false,
+          "type": "Dollar amount",
+          "widget": "TextWidget",
+          "json_path": "project_costs.site_work_cost.allowable_cost",
+          "xml_path": "ProjectCosts/SiteWorkCost/BudgetTotalAllowableCostAmount",
+          "dat_field": "07-c",
+          "constraints": "pattern ^\\d{1,10}([.]\\d{2})?$",
+          "id": "project-costs-site-work-cost-allowable-cost"
+        }
+      ]
+    },
+    {
+      "kind": "section",
+      "label": "8. Demolition and removal",
+      "widget": "FieldsetWidget",
+      "children": [
+        {
+          "kind": "field",
+          "label": "Total Cost",
+          "help_text": "Enter the total cost for this classification.",
+          "required": false,
+          "type": "Dollar amount",
+          "widget": "TextWidget",
+          "json_path": "project_costs.demolition_cost.estimated_cost",
+          "xml_path": "ProjectCosts/DemolitionCost/BudgetEstimatedCostAmount",
+          "dat_field": "08-a",
+          "constraints": "pattern ^\\d{1,10}([.]\\d{2})?$",
+          "id": "project-costs-demolition-cost-estimated-cost"
+        },
+        {
+          "kind": "field",
+          "label": "Costs Not Allowable for Participation",
+          "help_text": "Enter costs not allowable for participation for this classification.",
+          "required": false,
+          "type": "Dollar amount",
+          "widget": "TextWidget",
+          "json_path": "project_costs.demolition_cost.non_allowable_cost",
+          "xml_path": "ProjectCosts/DemolitionCost/BudgetNonAllowableCostAmount",
+          "dat_field": "08-b",
+          "constraints": "pattern ^\\d{1,10}([.]\\d{2})?$",
+          "id": "project-costs-demolition-cost-non-allowable-cost"
+        },
+        {
+          "kind": "field",
+          "label": "Total Allowable Costs (a - b)",
+          "help_text": "Calculated as Total Cost minus Costs Not Allowable for Participation. Computed when the form is saved.",
+          "required": false,
+          "type": "Dollar amount",
+          "widget": "TextWidget",
+          "json_path": "project_costs.demolition_cost.allowable_cost",
+          "xml_path": "ProjectCosts/DemolitionCost/BudgetTotalAllowableCostAmount",
+          "dat_field": "08-c",
+          "constraints": "pattern ^\\d{1,10}([.]\\d{2})?$",
+          "id": "project-costs-demolition-cost-allowable-cost"
+        }
+      ]
+    },
+    {
+      "kind": "section",
+      "label": "9. Construction",
+      "widget": "FieldsetWidget",
+      "children": [
+        {
+          "kind": "field",
+          "label": "Total Cost",
+          "help_text": "Enter the total cost for this classification.",
+          "required": false,
+          "type": "Dollar amount",
+          "widget": "TextWidget",
+          "json_path": "project_costs.construction_cost.estimated_cost",
+          "xml_path": "ProjectCosts/ConstructionCost/BudgetEstimatedCostAmount",
+          "dat_field": "09-a",
+          "constraints": "pattern ^\\d{1,10}([.]\\d{2})?$",
+          "id": "project-costs-construction-cost-estimated-cost"
+        },
+        {
+          "kind": "field",
+          "label": "Costs Not Allowable for Participation",
+          "help_text": "Enter costs not allowable for participation for this classification.",
+          "required": false,
+          "type": "Dollar amount",
+          "widget": "TextWidget",
+          "json_path": "project_costs.construction_cost.non_allowable_cost",
+          "xml_path": "ProjectCosts/ConstructionCost/BudgetNonAllowableCostAmount",
+          "dat_field": "09-b",
+          "constraints": "pattern ^\\d{1,10}([.]\\d{2})?$",
+          "id": "project-costs-construction-cost-non-allowable-cost"
+        },
+        {
+          "kind": "field",
+          "label": "Total Allowable Costs (a - b)",
+          "help_text": "Calculated as Total Cost minus Costs Not Allowable for Participation. Computed when the form is saved.",
+          "required": false,
+          "type": "Dollar amount",
+          "widget": "TextWidget",
+          "json_path": "project_costs.construction_cost.allowable_cost",
+          "xml_path": "ProjectCosts/ConstructionCost/BudgetTotalAllowableCostAmount",
+          "dat_field": "09-c",
+          "constraints": "pattern ^\\d{1,10}([.]\\d{2})?$",
+          "id": "project-costs-construction-cost-allowable-cost"
+        }
+      ]
+    },
+    {
+      "kind": "section",
+      "label": "10. Equipment",
+      "widget": "FieldsetWidget",
+      "children": [
+        {
+          "kind": "field",
+          "label": "Total Cost",
+          "help_text": "Enter the total cost for this classification.",
+          "required": false,
+          "type": "Dollar amount",
+          "widget": "TextWidget",
+          "json_path": "project_costs.equipment_cost.estimated_cost",
+          "xml_path": "ProjectCosts/EquipmentCost/BudgetEstimatedCostAmount",
+          "dat_field": "10-a",
+          "constraints": "pattern ^\\d{1,10}([.]\\d{2})?$",
+          "id": "project-costs-equipment-cost-estimated-cost"
+        },
+        {
+          "kind": "field",
+          "label": "Costs Not Allowable for Participation",
+          "help_text": "Enter costs not allowable for participation for this classification.",
+          "required": false,
+          "type": "Dollar amount",
+          "widget": "TextWidget",
+          "json_path": "project_costs.equipment_cost.non_allowable_cost",
+          "xml_path": "ProjectCosts/EquipmentCost/BudgetNonAllowableCostAmount",
+          "dat_field": "10-b",
+          "constraints": "pattern ^\\d{1,10}([.]\\d{2})?$",
+          "id": "project-costs-equipment-cost-non-allowable-cost"
+        },
+        {
+          "kind": "field",
+          "label": "Total Allowable Costs (a - b)",
+          "help_text": "Calculated as Total Cost minus Costs Not Allowable for Participation. Computed when the form is saved.",
+          "required": false,
+          "type": "Dollar amount",
+          "widget": "TextWidget",
+          "json_path": "project_costs.equipment_cost.allowable_cost",
+          "xml_path": "ProjectCosts/EquipmentCost/BudgetTotalAllowableCostAmount",
+          "dat_field": "10-c",
+          "constraints": "pattern ^\\d{1,10}([.]\\d{2})?$",
+          "id": "project-costs-equipment-cost-allowable-cost"
+        }
+      ]
+    },
+    {
+      "kind": "section",
+      "label": "11. Miscellaneous",
+      "widget": "FieldsetWidget",
+      "children": [
+        {
+          "kind": "field",
+          "label": "Total Cost",
+          "help_text": "Enter the total cost for this classification.",
+          "required": false,
+          "type": "Dollar amount",
+          "widget": "TextWidget",
+          "json_path": "project_costs.miscellaneous.estimated_cost",
+          "xml_path": "ProjectCosts/Miscellaneous/BudgetEstimatedCostAmount",
+          "dat_field": "11-a",
+          "constraints": "pattern ^\\d{1,10}([.]\\d{2})?$",
+          "id": "project-costs-miscellaneous-estimated-cost"
+        },
+        {
+          "kind": "field",
+          "label": "Costs Not Allowable for Participation",
+          "help_text": "Enter costs not allowable for participation for this classification.",
+          "required": false,
+          "type": "Dollar amount",
+          "widget": "TextWidget",
+          "json_path": "project_costs.miscellaneous.non_allowable_cost",
+          "xml_path": "ProjectCosts/Miscellaneous/BudgetNonAllowableCostAmount",
+          "dat_field": "11-b",
+          "constraints": "pattern ^\\d{1,10}([.]\\d{2})?$",
+          "id": "project-costs-miscellaneous-non-allowable-cost"
+        },
+        {
+          "kind": "field",
+          "label": "Total Allowable Costs (a - b)",
+          "help_text": "Calculated as Total Cost minus Costs Not Allowable for Participation. Computed when the form is saved.",
+          "required": false,
+          "type": "Dollar amount",
+          "widget": "TextWidget",
+          "json_path": "project_costs.miscellaneous.allowable_cost",
+          "xml_path": "ProjectCosts/Miscellaneous/BudgetTotalAllowableCostAmount",
+          "dat_field": "11-c",
+          "constraints": "pattern ^\\d{1,10}([.]\\d{2})?$",
+          "id": "project-costs-miscellaneous-allowable-cost"
+        }
+      ]
+    },
+    {
+      "kind": "section",
+      "label": "12. Subtotal, lines 1-11",
+      "widget": "FieldsetWidget",
+      "children": [
+        {
+          "kind": "field",
+          "label": "Total Cost",
+          "required": false,
+          "type": "Dollar amount",
+          "widget": "TextWidget",
+          "json_path": "project_costs.subtotal_before_contingencies.estimated_cost",
+          "xml_path": "ProjectCosts/CostSubtotalBeforeContingencies/BudgetEstimatedCostAmount",
+          "dat_field": "12-a",
+          "constraints": "maxLength 15, pattern ^\\d{1,12}([.]\\d{2})?$",
+          "id": "project-costs-subtotal-before-contingencies-estimated-cost",
+          "help_text": "Calculated from lines 1–11 when the form is saved."
+        },
+        {
+          "kind": "field",
+          "label": "Costs Not Allowable for Participation",
+          "required": false,
+          "type": "Dollar amount",
+          "widget": "TextWidget",
+          "json_path": "project_costs.subtotal_before_contingencies.non_allowable_cost",
+          "xml_path": "ProjectCosts/CostSubtotalBeforeContingencies/BudgetNonAllowableCostAmount",
+          "dat_field": "12-b",
+          "constraints": "maxLength 15, pattern ^\\d{1,12}([.]\\d{2})?$",
+          "id": "project-costs-subtotal-before-contingencies-non-allowable-cost",
+          "help_text": "Calculated from lines 1–11 when the form is saved."
+        },
+        {
+          "kind": "field",
+          "label": "Total Allowable Costs (a - b)",
+          "required": false,
+          "type": "Dollar amount",
+          "widget": "TextWidget",
+          "json_path": "project_costs.subtotal_before_contingencies.allowable_cost",
+          "xml_path": "ProjectCosts/CostSubtotalBeforeContingencies/BudgetTotalAllowableCostAmount",
+          "dat_field": "12-c",
+          "constraints": "maxLength 15, pattern ^\\d{1,12}([.]\\d{2})?$",
+          "id": "project-costs-subtotal-before-contingencies-allowable-cost",
+          "help_text": "Calculated from lines 1–11 when the form is saved."
+        }
+      ]
+    },
+    {
+      "kind": "section",
+      "label": "13. Contingencies",
+      "widget": "FieldsetWidget",
+      "children": [
+        {
+          "kind": "field",
+          "label": "Total Cost",
+          "help_text": "Enter the total cost for this classification.",
+          "required": false,
+          "type": "Dollar amount",
+          "widget": "TextWidget",
+          "json_path": "project_costs.contingencies.estimated_cost",
+          "xml_path": "ProjectCosts/Contingencies/BudgetEstimatedCostAmount",
+          "dat_field": "13-a",
+          "constraints": "pattern ^\\d{1,10}([.]\\d{2})?$",
+          "id": "project-costs-contingencies-estimated-cost"
+        },
+        {
+          "kind": "field",
+          "label": "Costs Not Allowable for Participation",
+          "help_text": "Enter costs not allowable for participation for this classification.",
+          "required": false,
+          "type": "Dollar amount",
+          "widget": "TextWidget",
+          "json_path": "project_costs.contingencies.non_allowable_cost",
+          "xml_path": "ProjectCosts/Contingencies/BudgetNonAllowableCostAmount",
+          "dat_field": "13-b",
+          "constraints": "pattern ^\\d{1,10}([.]\\d{2})?$",
+          "id": "project-costs-contingencies-non-allowable-cost"
+        },
+        {
+          "kind": "field",
+          "label": "Total Allowable Costs (a - b)",
+          "help_text": "Calculated as Total Cost minus Costs Not Allowable for Participation. Computed when the form is saved.",
+          "required": false,
+          "type": "Dollar amount",
+          "widget": "TextWidget",
+          "json_path": "project_costs.contingencies.allowable_cost",
+          "xml_path": "ProjectCosts/Contingencies/BudgetTotalAllowableCostAmount",
+          "dat_field": "13-c",
+          "constraints": "pattern ^\\d{1,10}([.]\\d{2})?$",
+          "id": "project-costs-contingencies-allowable-cost"
+        }
+      ]
+    },
+    {
+      "kind": "section",
+      "label": "14. Subtotal, including contingencies",
+      "widget": "FieldsetWidget",
+      "children": [
+        {
+          "kind": "field",
+          "label": "Total Cost",
+          "required": false,
+          "type": "Dollar amount",
+          "widget": "TextWidget",
+          "json_path": "project_costs.subtotal_after_contingencies.estimated_cost",
+          "xml_path": "ProjectCosts/CostSubtotalAfterContingencies/BudgetEstimatedCostAmount",
+          "dat_field": "14-a",
+          "constraints": "maxLength 15, pattern ^\\d{1,12}([.]\\d{2})?$",
+          "id": "project-costs-subtotal-after-contingencies-estimated-cost",
+          "help_text": "Calculated from the subtotal and contingencies when the form is saved."
+        },
+        {
+          "kind": "field",
+          "label": "Costs Not Allowable for Participation",
+          "required": false,
+          "type": "Dollar amount",
+          "widget": "TextWidget",
+          "json_path": "project_costs.subtotal_after_contingencies.non_allowable_cost",
+          "xml_path": "ProjectCosts/CostSubtotalAfterContingencies/BudgetNonAllowableCostAmount",
+          "dat_field": "14-b",
+          "constraints": "maxLength 15, pattern ^\\d{1,12}([.]\\d{2})?$",
+          "id": "project-costs-subtotal-after-contingencies-non-allowable-cost",
+          "help_text": "Calculated from the subtotal and contingencies when the form is saved."
+        },
+        {
+          "kind": "field",
+          "label": "Total Allowable Costs (a - b)",
+          "required": false,
+          "type": "Dollar amount",
+          "widget": "TextWidget",
+          "json_path": "project_costs.subtotal_after_contingencies.allowable_cost",
+          "xml_path": "ProjectCosts/CostSubtotalAfterContingencies/BudgetTotalAllowableCostAmount",
+          "dat_field": "14-c",
+          "constraints": "maxLength 15, pattern ^\\d{1,12}([.]\\d{2})?$",
+          "id": "project-costs-subtotal-after-contingencies-allowable-cost",
+          "help_text": "Calculated from the subtotal and contingencies when the form is saved."
+        }
+      ]
+    },
+    {
+      "kind": "section",
+      "label": "15. Project (program) income",
+      "widget": "FieldsetWidget",
+      "children": [
+        {
+          "kind": "field",
+          "label": "Total Cost",
+          "help_text": "Enter the total cost for this classification.",
+          "required": false,
+          "type": "Dollar amount",
+          "widget": "TextWidget",
+          "json_path": "project_costs.program_income.estimated_cost",
+          "xml_path": "ProjectCosts/ProgramIncome/BudgetEstimatedCostAmount",
+          "dat_field": "15-a",
+          "constraints": "pattern ^\\d{1,10}([.]\\d{2})?$",
+          "id": "project-costs-program-income-estimated-cost"
+        },
+        {
+          "kind": "field",
+          "label": "Costs Not Allowable for Participation",
+          "help_text": "Enter costs not allowable for participation for this classification.",
+          "required": false,
+          "type": "Dollar amount",
+          "widget": "TextWidget",
+          "json_path": "project_costs.program_income.non_allowable_cost",
+          "xml_path": "ProjectCosts/ProgramIncome/BudgetNonAllowableCostAmount",
+          "dat_field": "15-b",
+          "constraints": "pattern ^\\d{1,10}([.]\\d{2})?$",
+          "id": "project-costs-program-income-non-allowable-cost"
+        },
+        {
+          "kind": "field",
+          "label": "Total Allowable Costs (a - b)",
+          "help_text": "Calculated as Total Cost minus Costs Not Allowable for Participation. Computed when the form is saved.",
+          "required": false,
+          "type": "Dollar amount",
+          "widget": "TextWidget",
+          "json_path": "project_costs.program_income.allowable_cost",
+          "xml_path": "ProjectCosts/ProgramIncome/BudgetTotalAllowableCostAmount",
+          "dat_field": "15-c",
+          "constraints": "pattern ^\\d{1,10}([.]\\d{2})?$",
+          "id": "project-costs-program-income-allowable-cost"
+        }
+      ]
+    },
+    {
+      "kind": "section",
+      "label": "16. Total project costs, subtract line 15 from line 14",
+      "widget": "FieldsetWidget",
+      "children": [
+        {
+          "kind": "field",
+          "label": "Total Cost",
+          "required": false,
+          "type": "Dollar amount",
+          "widget": "TextWidget",
+          "json_path": "project_costs.total_project_costs.estimated_cost",
+          "xml_path": "ProjectCosts/TotalProjectCosts/BudgetEstimatedCostAmount",
+          "dat_field": "16-a",
+          "constraints": "maxLength 15, pattern ^\\d{1,12}([.]\\d{2})?$",
+          "id": "project-costs-total-project-costs-estimated-cost",
+          "help_text": "Calculated from the subtotal less program income when the form is saved."
+        },
+        {
+          "kind": "field",
+          "label": "Costs Not Allowable for Participation",
+          "required": false,
+          "type": "Dollar amount",
+          "widget": "TextWidget",
+          "json_path": "project_costs.total_project_costs.non_allowable_cost",
+          "xml_path": "ProjectCosts/TotalProjectCosts/BudgetNonAllowableCostAmount",
+          "dat_field": "16-b",
+          "constraints": "maxLength 15, pattern ^\\d{1,12}([.]\\d{2})?$",
+          "id": "project-costs-total-project-costs-non-allowable-cost",
+          "help_text": "Calculated from the subtotal less program income when the form is saved."
+        },
+        {
+          "kind": "field",
+          "label": "Total Allowable Costs (a - b)",
+          "required": false,
+          "type": "Dollar amount",
+          "widget": "TextWidget",
+          "json_path": "project_costs.total_project_costs.allowable_cost",
+          "xml_path": "ProjectCosts/TotalProjectCosts/BudgetTotalAllowableCostAmount",
+          "dat_field": "16-c",
+          "constraints": "maxLength 15, pattern ^\\d{1,12}([.]\\d{2})?$",
+          "id": "project-costs-total-project-costs-allowable-cost",
+          "help_text": "Calculated from the subtotal less program income when the form is saved."
+        }
+      ]
+    },
+    {
+      "kind": "section",
+      "label": "Federal Funding",
+      "widget": "FieldsetWidget",
+      "children": [
+        {
+          "kind": "field",
+          "label": "Federal Percentage Share",
+          "help_text": "Consult the federal agency for its percentage share.",
+          "required": false,
+          "type": "Number input",
+          "widget": "TextWidget",
+          "json_path": "federal_funding_percentage_share",
+          "xml_path": "FederalFundingPercentageShareValue",
+          "dat_field": "17-2",
+          "constraints": "minimum 0, maximum 100",
+          "id": "federal-funding-percentage-share"
+        },
+        {
+          "kind": "field",
+          "label": "Federal Share",
+          "help_text": "Calculated from line 16c and the federal percentage share; computed on save.",
+          "required": false,
+          "type": "Dollar amount",
+          "widget": "TextWidget",
+          "json_path": "federal_funding_share",
+          "xml_path": "FederalFundingShareValue",
+          "dat_field": "17-4",
+          "constraints": "maxLength 15, pattern ^\\d{1,12}([.]\\d{2})?$",
+          "id": "federal-funding-share"
+        }
+      ]
+    }
+  ],
+  "spec_id": "construction-budget",
+  "omb_number": "4040-0008",
+  "sgg_form_id": "sf424c",
+  "notes": [
+    "Costs are grouped by the 16 numbered lines. The layout uses sections for each cost category.",
+    "Saving recalculates eligible costs and totals from the entered amounts and federal share percentage."
+  ],
+  "expiration_date": "06/30/2028"
 }
