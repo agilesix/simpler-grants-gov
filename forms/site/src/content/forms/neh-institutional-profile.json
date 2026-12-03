@@ -1,12 +1,127 @@
 {
   "title": "NEH Institutional Profile",
   "slug": "neh-institutional-profile",
-  "status": "backlog",
+  "status": "in_progress",
   "family": ["SF-424", "SF-424 Short"],
   "category": "Agency-Specific Supplement Forms",
   "apps_count": 210,
   "fid_url": "https://www.grants.gov/forms/form-items-description/fid/417",
   "pdf_url": "https://apply07.grants.gov/apply/forms/readonly/NEHInstitutionalProfile-V1.0_F417.pdf",
   "xsd_url": "https://apply07.grants.gov/apply/forms/schemas/NEHInstitutionalProfile-V1.0.xsd",
-  "dat_url": "https://apply07.grants.gov/apply/forms/sample/NEHInstitutionalProfile-V1.0_F417.xls"
+  "dat_url": "https://apply07.grants.gov/apply/forms/sample/NEHInstitutionalProfile-V1.0_F417.xls",
+  "spec_id": "neh-institutional-profile",
+  "description": "Report the applicant institution’s budget, staffing, days open and whether it has applied to NEH before.",
+  "notes": [
+    "Answer for the grant applicant. If a parent organization applies on behalf of another group, give information for the parent organization. If the applicant is part of a larger organization, give information for the applicant’s institutional unit.",
+    "The DAT checks the first-time program option automatically when the applicant first applies to NEH. This definition asks the applicant to select both and validates their consistency.",
+    "The DAT and XSD offer Less than 119 and 120 or more days open. There is no choice for exactly 119 days."
+  ],
+  "omb_number": "3136-0134",
+  "expiration_date": "10/31/2027",
+  "children": [
+    {
+      "kind": "section",
+      "label": "Institutional characteristics",
+      "children": [
+        {
+          "kind": "field",
+          "id": "institution-operating-budget-band",
+          "label": "1. Operating Budget: Indicate the size of the operating budget in the most recently completed fiscal year.",
+          "dat_field": "1-05",
+          "required": true,
+          "type": "Enumeration",
+          "widget": "SelectWidget",
+          "json_path": "institution.operating_budget_band",
+          "xml_path": "OperatingBudget",
+          "help_text": "Select one option for your organization's operating budget. One selection is required.",
+          "constraints": "enum [\"below $250,000\", \"$250,000 - $749,999\", \"$750,000 - $2,000,000\", \"above $2,000,000\"]"
+        },
+        {
+          "kind": "field",
+          "id": "institution-full-time-staff-band",
+          "label": "2. Full-Time Staff: Indicate the number of full-time paid staff members.",
+          "dat_field": "1-06",
+          "required": true,
+          "type": "Enumeration",
+          "widget": "SelectWidget",
+          "json_path": "institution.full_time_staff_band",
+          "xml_path": "FullTimeStaff",
+          "help_text": "Select one option for your organization's number of full time staff members. One selection is required.",
+          "constraints": "enum [\"2 or less\", \"3 - 10\", \"11 - 20\", \"above 20\"]"
+        },
+        {
+          "kind": "field",
+          "id": "institution-part-time-staff-band",
+          "label": "3. Part-Time Staff: Indicate the number of part-time paid staff members.",
+          "dat_field": "1-07",
+          "required": true,
+          "type": "Enumeration",
+          "widget": "SelectWidget",
+          "json_path": "institution.part_time_staff_band",
+          "xml_path": "PartTimeStaff",
+          "help_text": "Select one option for your organization's number of part time staff members. One selection is required.",
+          "constraints": "enum [\"2 or less\", \"3 - 10\", \"11 - 20\", \"above 20\"]"
+        },
+        {
+          "kind": "field",
+          "id": "institution-volunteer-band",
+          "label": "4. Volunteers: Indicate the number of volunteers.",
+          "dat_field": "1-08",
+          "required": true,
+          "type": "Enumeration",
+          "widget": "SelectWidget",
+          "json_path": "institution.volunteer_band",
+          "xml_path": "Volunteers",
+          "help_text": "Select one option for your organization's number of volunteers. One selection is required.",
+          "constraints": "enum [\"2 or less\", \"3 - 10\", \"11 - 20\", \"above 20\"]"
+        },
+        {
+          "kind": "field",
+          "id": "institution-days-open-band",
+          "label": "5. Days Open per Year",
+          "dat_field": "1-09",
+          "required": true,
+          "type": "Enumeration",
+          "widget": "SelectWidget",
+          "json_path": "institution.days_open_band",
+          "xml_path": "DaysOpen",
+          "help_text": "Select one option for the number of days your organization is open each year. One selection is required.",
+          "constraints": "enum [\"Less than 119\", \"120 or more\"]"
+        }
+      ],
+      "help_text": "Answer for the grant applicant. If a parent organization applies on behalf of another group, give information for the parent organization. If the applicant is part of a larger organization, give information for the applicant’s institutional unit."
+    },
+    {
+      "kind": "section",
+      "label": "Previous applications",
+      "children": [
+        {
+          "kind": "field",
+          "id": "previous-applications-first-neh-application",
+          "label": "This application is the first submitted by the organization to NEH.",
+          "dat_field": "1-11",
+          "required": false,
+          "type": "Boolean",
+          "widget": "CheckboxWidget",
+          "json_path": "previous_applications.first_neh_application",
+          "xml_path": "NewToAgency",
+          "help_text": "Indicate that this application is the first submitted by the organization to NEH. If you select this option, also indicate that this application is your organization's first to this NEH program.",
+          "constraints": "enum [\"Y: Yes\", \"N: No\"]"
+        },
+        {
+          "kind": "field",
+          "id": "previous-applications-first-program-application",
+          "label": "This application is the first submitted by the organization to this NEH program.",
+          "dat_field": "1-12",
+          "required": false,
+          "type": "Boolean",
+          "widget": "CheckboxWidget",
+          "json_path": "previous_applications.first_program_application",
+          "xml_path": "NewToProgram",
+          "help_text": "Indicate that this application is the first submitted by the organization to this NEH program.",
+          "constraints": "enum [\"Y: Yes\", \"N: No\"]"
+        }
+      ]
+    }
+  ]
 }

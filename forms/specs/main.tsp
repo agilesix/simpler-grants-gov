@@ -24,3 +24,6 @@ import "./forms/sf424-short/index.tsp";
 import "./forms/sf424/index.tsp";
 import "./forms/sf424-r-r/index.tsp";
 import "./forms/sf424-r-r-multi-project-cover/index.tsp";
+import "./forms/afri-project-type/index.tsp";
+import "./forms/neh-institutional-profile/index.tsp";
+import "./forms/supplementary-cover-sheet-for-neh-state-councils/index.tsp";
