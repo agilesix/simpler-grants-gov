@@ -1,3 +1,6 @@
+import { DIFF as sf424dMandatory } from "./assurances-for-construction-programs-sf-424d-mandatory.ts";
+import { DIFF as sf424bMandatory } from "./assurances-for-non-construction-programs-sf-424b-mandatory.ts";
+import { DIFF as sf424bIndividual } from "./assurances-for-non-construction-programs-sf-424b-individual.ts";
 import type { FormDiff } from "../harness/model.ts";
 import { DIFF as individual } from "./application-for-federal-domestic-assistance-individual.ts";
 import { DIFF as short } from "./application-for-federal-domestic-assistance-short-organizational.ts";
@@ -27,6 +30,9 @@ import { DIFF as regular } from "./sf424.ts";
 
 /** Every form the suite checks. A plan with a `spec_id` must be listed here. */
 export const DIFFS: FormDiff[] = [
+  sf424dMandatory,
+  sf424bMandatory,
+  sf424bIndividual,
   phsResearchPlan,
   phsResearchTraining,
   phsCareerDevelopment,

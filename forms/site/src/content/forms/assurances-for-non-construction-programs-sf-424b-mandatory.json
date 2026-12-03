@@ -1,12 +1,79 @@
 {
   "title": "Assurances for Non-Construction Programs (SF-424B - Mandatory)",
   "slug": "assurances-for-non-construction-programs-sf-424b-mandatory",
-  "status": "backlog",
+  "status": "in_progress",
   "family": ["SF-424 Mandatory"],
   "category": "Certification & Assurance Forms",
   "apps_count": 507,
   "fid_url": "https://www.grants.gov/forms/form-items-description/fid/328",
   "pdf_url": "https://apply07.grants.gov/apply/forms/readonly/Mandatory_SF424B-V1.1_F328.pdf",
   "xsd_url": "https://apply07.grants.gov/apply/forms/schemas/Mandatory_SF424B-V1.1.xsd",
-  "dat_url": "https://apply07.grants.gov/apply/forms/sample/Mandatory_SF424B-V1.1_F328.xls"
+  "dat_url": "https://apply07.grants.gov/apply/forms/sample/Mandatory_SF424B-V1.1_F328.xls",
+  "spec_id": "assurances-for-non-construction-programs-sf-424b-mandatory",
+  "omb_number": "4040-0007",
+  "expiration_date": "07/31/2028",
+  "description": "Review and certify the assurances for non-construction programs.",
+  "notes": [
+    "The Grants.gov source makes the declaration display content. Submission supplies the signature and date.",
+    "This definition covers the organizational package path, where the saved cover supplies the applicant organization and certifying official’s title. Confirm the alternate editable Individual-family context during installation.",
+    "The preview examples use synthetic values to show a completed form."
+  ],
+  "children": [
+    {
+      "kind": "field",
+      "id": "authorized-representative-signature",
+      "label": "Signature",
+      "dat_field": "19-0",
+      "required": false,
+      "type": "Text",
+      "widget": "TextWidget",
+      "json_path": "authorized_representative.signature",
+      "xml_path": "AuthorizedRepresentative/RepresentativeName",
+      "help_text": "The signer's name, completed upon submission.",
+      "constraints": "minLength 1, maxLength 144",
+      "post_populated": "Supplied at submission. Read-only."
+    },
+    {
+      "kind": "field",
+      "id": "authorized-representative-title",
+      "label": "Title of certifying official",
+      "dat_field": "19-1",
+      "required": true,
+      "type": "Text",
+      "widget": "TextWidget",
+      "json_path": "authorized_representative.title",
+      "xml_path": "AuthorizedRepresentative/RepresentativeTitle",
+      "help_text": "The application cover supplies the certifying official’s title.",
+      "constraints": "minLength 1, maxLength 45",
+      "pre_populated": "Supplied from the saved application cover for organizational packages. Read-only."
+    },
+    {
+      "kind": "field",
+      "id": "applicant-organization-name",
+      "label": "Applicant organization",
+      "dat_field": "19-2",
+      "required": true,
+      "type": "Text",
+      "widget": "TextWidget",
+      "json_path": "applicant_organization_name",
+      "xml_path": "ApplicantOrganizationName",
+      "help_text": "The application cover supplies the applicant organization’s name.",
+      "constraints": "minLength 1, maxLength 60",
+      "pre_populated": "Supplied from the saved application cover for organizational packages. Read-only."
+    },
+    {
+      "kind": "field",
+      "id": "submitted-date",
+      "label": "Date submitted",
+      "dat_field": "19-3",
+      "required": false,
+      "type": "Date",
+      "widget": "TextWidget",
+      "json_path": "submitted_date",
+      "xml_path": "SubmittedDate",
+      "help_text": "Completed on submission to Grants.gov.",
+      "constraints": "format date",
+      "post_populated": "Supplied at submission. Read-only."
+    }
+  ]
 }
