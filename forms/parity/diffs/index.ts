@@ -1,8 +1,11 @@
 import type { FormDiff } from "../harness/model.ts";
+import { DIFF as hud424b } from "./applicant-and-recipient-assurances-and-certifications-hud-424b.ts";
 import { DIFF as individual } from "./application-for-federal-domestic-assistance-individual.ts";
 import { DIFF as short } from "./application-for-federal-domestic-assistance-short-organizational.ts";
 import { DIFF as attachments } from "./attachments.ts";
 import { DIFF as budgetNarrative } from "./budget-narrative-attachment-form.ts";
+import { DIFF as foreignDisclosure } from "./disclosure-of-foreign-relationships.ts";
+import { DIFF as sflll } from "./disclosure-of-lobbying-activities-sf-lll.ts";
 import { DIFF as edAbstract } from "./ed-abstract-form.ts";
 import { DIFF as epaKeyContacts } from "./epa-key-contacts.ts";
 import { DIFF as keyContacts } from "./key-contacts.ts";
@@ -27,6 +30,9 @@ import { DIFF as regular } from "./sf424.ts";
 
 /** Every form the suite checks. A plan with a `spec_id` must be listed here. */
 export const DIFFS: FormDiff[] = [
+  foreignDisclosure,
+  hud424b,
+  sflll,
   phsResearchPlan,
   phsResearchTraining,
   phsCareerDevelopment,

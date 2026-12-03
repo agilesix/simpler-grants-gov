@@ -24,3 +24,6 @@ import "./forms/sf424-short/index.tsp";
 import "./forms/sf424/index.tsp";
 import "./forms/sf424-r-r/index.tsp";
 import "./forms/sf424-r-r-multi-project-cover/index.tsp";
+import "./forms/lobbying-disclosure/index.tsp";
+import "./forms/disclosure-of-foreign-relationships/index.tsp";
+import "./forms/applicant-and-recipient-assurances-and-certifications-hud-424b/index.tsp";

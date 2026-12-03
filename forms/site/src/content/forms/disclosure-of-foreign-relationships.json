@@ -1,12 +1,298 @@
 {
   "title": "Disclosure of Foreign Relationships",
   "slug": "disclosure-of-foreign-relationships",
-  "status": "backlog",
+  "status": "in_progress",
   "family": ["R&R"],
   "category": "Disclosure & Lobbying Forms",
   "apps_count": 1076,
   "fid_url": "https://www.grants.gov/forms/form-items-description/fid/820",
   "pdf_url": "https://apply07.grants.gov/apply/forms/readonly/ForeignDisclosure-V1.0_F820.pdf",
   "xsd_url": "https://apply07.grants.gov/apply/forms/schemas/ForeignDisclosure-V1.0.xsd",
-  "dat_url": "https://apply07.grants.gov/apply/forms/sample/ForeignDisclosure-V1.0_F820.xls"
+  "dat_url": "https://apply07.grants.gov/apply/forms/sample/ForeignDisclosure-V1.0_F820.xls",
+  "spec_id": "disclosure-of-foreign-relationships",
+  "description": "Disclose covered foreign relationships, investments and transfers for the applicant or awardee.",
+  "notes": [
+    "The saved application cover supplies the applicant name and identifier. Same-application population is tracked in #13631.",
+    "Details apply only when the corresponding answer requires disclosure. For foreign affiliation, Yes and Unable to determine require details.",
+    "The preview includes the definitions, confidentiality notice, and collection statement from the DAT."
+  ],
+  "children": [
+    {
+      "kind": "section",
+      "label": "Relevant Definitions",
+      "children": []
+    },
+    {
+      "kind": "section",
+      "label": "Applicant",
+      "children": [
+        {
+          "kind": "field",
+          "id": "applicant-name",
+          "label": "Applicant or awardee name",
+          "type": "Text input",
+          "required": true,
+          "dat_field": "3-0",
+          "json_path": "applicant_name",
+          "xml_path": "ApplicantName",
+          "pre_populated": "From the application cover.",
+          "help_text": "Pre-populated from the SF424 (R & R). This field is required.",
+          "constraints": "minLength 1, maxLength 60"
+        },
+        {
+          "kind": "field",
+          "id": "ein",
+          "label": "Applicant or awardee EIN or UEI",
+          "type": "Text input",
+          "required": true,
+          "dat_field": "3-1",
+          "json_path": "ein",
+          "xml_path": "EIN",
+          "pre_populated": "From the application cover.",
+          "help_text": "The application cover supplies the EIN, or the UEI if an EIN is unavailable.",
+          "constraints": "minLength 9, maxLength 30"
+        }
+      ]
+    },
+    {
+      "kind": "section",
+      "label": "About these disclosures",
+      "children": []
+    },
+    {
+      "kind": "section",
+      "label": "Foreign relationships",
+      "children": [
+        {
+          "kind": "field",
+          "id": "foreign-talent-recruitment",
+          "label": "Foreign Talent Recruitment",
+          "type": "Boolean",
+          "required": true,
+          "dat_field": "5-1",
+          "json_path": "foreign_talent_recruitment",
+          "xml_path": "ForeignTalentRecruitment",
+          "help_text": "Is any owner or covered individual of the applicant or awardee party to any malign foreign talent recruitment program?",
+          "constraints": "YesNoDataType enumeration",
+          "widget": "RadioWidget"
+        },
+        {
+          "kind": "field",
+          "id": "foreign-talent-recruitment-details",
+          "label": "Foreign Talent Recruitment Details",
+          "type": "Text input",
+          "required": false,
+          "dat_field": "5-1-3",
+          "json_path": "foreign_talent_recruitment_details",
+          "xml_path": "ForeignTalentRecruitmentDetails",
+          "help_text": "If yes, disclose the first and last name of each owner or covered individual, identify their role (i.e., owner or covered individual), and the malign foreign talent recruitment program.",
+          "constraints": "minLength 1, maxLength 1000"
+        },
+        {
+          "kind": "field",
+          "id": "foreign-funding",
+          "label": "Foreign Funding",
+          "type": "Boolean",
+          "required": true,
+          "dat_field": "5-2",
+          "json_path": "foreign_funding",
+          "xml_path": "ForeignFunding",
+          "help_text": "Is there a parent company, joint venture, or subsidiary, of the applicant or awardee that is based in or receives funding from, any foreign country of concern?",
+          "constraints": "YesNoDataType enumeration",
+          "widget": "RadioWidget"
+        },
+        {
+          "kind": "field",
+          "id": "foreign-funding-details",
+          "label": "Foreign Funding Details",
+          "type": "Text input",
+          "required": false,
+          "dat_field": "5-2-3",
+          "json_path": "foreign_funding_details",
+          "xml_path": "ForeignFundingDetails",
+          "help_text": "If yes, disclose the name, full address, applicant or awardee relationships (i.e., parent company, joint venture, or subsidiary) of each entity based in, or funded by, any foreign country of concern.",
+          "constraints": "minLength 1, maxLength 1000"
+        },
+        {
+          "kind": "field",
+          "id": "foreign-owned",
+          "label": "Foreign Owned",
+          "type": "Boolean",
+          "required": true,
+          "dat_field": "5-3",
+          "json_path": "foreign_owned",
+          "xml_path": "ForeignOwned",
+          "help_text": "Does the applicant or awardee have any current or pending contractual or financial obligation or other agreement specific to a business arrangement, or joint venture-like arrangement with an enterprise owned by a foreign state or any foreign entity?",
+          "constraints": "YesNoDataType enumeration",
+          "widget": "RadioWidget"
+        },
+        {
+          "kind": "field",
+          "id": "foreign-owned-details",
+          "label": "Foreign Owned Details",
+          "type": "Text input",
+          "required": false,
+          "dat_field": "5-3-3",
+          "json_path": "foreign_owned_details",
+          "xml_path": "ForeignOwnedDetails",
+          "help_text": "If yes, disclose the name of each enterprise or foreign entity, type of obligation, agreement, or arrangement (i.e., contractual, financial, or other), description of obligation, agreement, or arrangement, and the foreign state(s) and/or the country of the foreign entity (or entities).",
+          "constraints": "minLength 1, maxLength 1000"
+        },
+        {
+          "kind": "field",
+          "id": "wholly-foreign-owned",
+          "label": "Wholly Foreign Owned",
+          "type": "Boolean",
+          "required": true,
+          "dat_field": "5-4",
+          "json_path": "wholly_foreign_owned",
+          "xml_path": "WhollyForeignOwned",
+          "help_text": "Is the applicant or awardee wholly owned in a foreign country?",
+          "constraints": "YesNoDataType enumeration",
+          "widget": "RadioWidget"
+        },
+        {
+          "kind": "field",
+          "id": "wholly-foreign-owned-details",
+          "label": "Wholly Foreign Owned Details",
+          "type": "Text input",
+          "required": false,
+          "dat_field": "5-4-3",
+          "json_path": "wholly_foreign_owned_details",
+          "xml_path": "WhollyForeignOwnedDetails",
+          "help_text": "If yes, disclose the foreign country.",
+          "constraints": "minLength 1, maxLength 1000"
+        },
+        {
+          "kind": "field",
+          "id": "venture-capital",
+          "label": "Venture Capital",
+          "type": "Boolean",
+          "required": true,
+          "dat_field": "5-5",
+          "json_path": "venture_capital",
+          "xml_path": "VentureCapital",
+          "help_text": "Does the applicant or awardee have any venture capital or institutional investment?",
+          "constraints": "YesNoDataType enumeration",
+          "widget": "RadioWidget"
+        }
+      ]
+    },
+    {
+      "kind": "section",
+      "label": "Venture capital affiliations",
+      "children": [
+        {
+          "kind": "field",
+          "id": "foreign-affiliation",
+          "label": "Foreign Affiliation",
+          "type": "Choice",
+          "required": false,
+          "dat_field": "5-5-4",
+          "json_path": "foreign_affiliation",
+          "xml_path": "ForeignAffiliation",
+          "help_text": "Does the investing entity have a general partner or any other individual holding a leadership role who has a foreign affiliation with any foreign country of concern?",
+          "constraints": "ForeignAffiliationDataType enumeration"
+        },
+        {
+          "kind": "field",
+          "id": "foreign-affiliation-details",
+          "label": "Foreign Affiliation Details",
+          "type": "Text input",
+          "required": false,
+          "dat_field": "5-5-4-4",
+          "json_path": "foreign_affiliation_details",
+          "xml_path": "ForeignAffiliationDetails",
+          "help_text": "If yes or unable to determine, disclose the venture capital or institutional investing entity’s name, the percentage of ownership obtained by the investing entity, and the type of investment (i.e., equity, debt, or combination of equity and debt).",
+          "constraints": "minLength 1, maxLength 1000"
+        }
+      ]
+    },
+    {
+      "kind": "section",
+      "label": "Other foreign relationships",
+      "children": [
+        {
+          "kind": "field",
+          "id": "sales-transfers",
+          "label": "Sales Transfers",
+          "type": "Boolean",
+          "required": true,
+          "dat_field": "5-6",
+          "json_path": "sales_transfers",
+          "xml_path": "SalesTransfers",
+          "help_text": "During the previous 5-year period, did the applicant or awardee have any technology licensing or intellectual property sales or transfers, to a foreign country of concern?",
+          "constraints": "YesNoDataType enumeration",
+          "widget": "RadioWidget"
+        },
+        {
+          "kind": "field",
+          "id": "sales-transfers-details",
+          "label": "Sales Transfers Details",
+          "type": "Text input",
+          "required": false,
+          "dat_field": "5-6-3",
+          "json_path": "sales_transfers_details",
+          "xml_path": "SalesTransfersDetails",
+          "help_text": "If yes, disclose the name, address, and country, of the institution or entity that licensed, purchased, or received the technology or intellectual property.",
+          "constraints": "minLength 1, maxLength 1000"
+        },
+        {
+          "kind": "field",
+          "id": "related-foreign-business",
+          "label": "Related Foreign Business",
+          "type": "Boolean",
+          "required": true,
+          "dat_field": "5-7",
+          "json_path": "related_foreign_business",
+          "xml_path": "RelatedForeignBusiness",
+          "help_text": "Is there any foreign business entity, offshore entity, or entity outside the United States related to the applicant or awardee?",
+          "constraints": "YesNoDataType enumeration",
+          "widget": "RadioWidget"
+        },
+        {
+          "kind": "field",
+          "id": "related-foreign-business-details",
+          "label": "Related Foreign Business Details",
+          "type": "Text input",
+          "required": false,
+          "dat_field": "5-7-3",
+          "json_path": "related_foreign_business_details",
+          "xml_path": "RelatedForeignBusinessDetails",
+          "help_text": "If yes, disclose the entity name, relationship type (i.e., foreign business entity, offshore entity, entity outside the United States), description of the relationship to the applicant or awardee, and entity address and country.",
+          "constraints": "minLength 1, maxLength 1000"
+        },
+        {
+          "kind": "field",
+          "id": "foreign-institution",
+          "label": "Foreign Institution",
+          "type": "Boolean",
+          "required": true,
+          "dat_field": "5-8",
+          "json_path": "foreign_institution",
+          "xml_path": "ForeignInstitution",
+          "help_text": "Does the applicant or awardee have an owner, officer, or covered individual that has a foreign affiliation with a research institution located in a foreign country of concern?",
+          "constraints": "YesNoDataType enumeration",
+          "widget": "RadioWidget"
+        },
+        {
+          "kind": "field",
+          "id": "foreign-institution-details",
+          "label": "Foreign Institution Details",
+          "type": "Text input",
+          "required": false,
+          "dat_field": "5-8-3",
+          "json_path": "foreign_institution_details",
+          "xml_path": "ForeignInstitutionDetails",
+          "help_text": "If yes, disclose the first and last name of each owner, officer, or covered individual that has a foreign affiliation with a foreign country of concern, identify their role (i.e., owner, officer, or covered individual), and the name of the foreign research institution and the foreign country of concern where it is located.",
+          "constraints": "minLength 1, maxLength 1000"
+        }
+      ]
+    },
+    {
+      "kind": "section",
+      "label": "Collecting this information",
+      "children": []
+    }
+  ]
 }
