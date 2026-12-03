@@ -25,3 +25,4 @@ import "./forms/sf424/index.tsp";
 import "./forms/sf424-r-r/index.tsp";
 import "./forms/sf424-r-r-multi-project-cover/index.tsp";
 import "./forms/epa-form-4700-4/index.tsp";
+import "./forms/grant-program-accounting-system-financial-capability-questionnaire-fns-906/index.tsp";
