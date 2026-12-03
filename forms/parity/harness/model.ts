@@ -208,6 +208,8 @@ export interface FormDiff {
    * fields in elements with no field of their own needs `xml-mapping`, which can write them.
    */
   xml?: XmlFormat;
+  /** The form's root if its XSD declares other top-level elements. */
+  xsdRoot?: string;
   /** Labels and help the form takes from its questions rather than from the DAT. */
   wording?: Wording;
   dat?: Registers;

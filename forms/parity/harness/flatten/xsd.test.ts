@@ -136,6 +136,40 @@ describe("xsdFields", () => {
     expect(fields.get("Contact/Phone")?.rules.namespace).toBe("urn:lib");
   });
 
+  it("reads the selected root's named type and omits its fixed attribute reference", () => {
+    const read = () => `<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+        xmlns:f="urn:form" targetNamespace="urn:form">
+      <xs:element name="Form" type="f:FormType"/>
+      <xs:element name="Name" type="xs:string"/>
+      <xs:attribute name="Kind" type="xs:string" fixed="Test"/>
+      <xs:complexType name="FormType">
+        <xs:sequence><xs:element ref="f:Name"/></xs:sequence>
+        <xs:attribute ref="f:Kind" use="required"/>
+      </xs:complexType>
+    </xs:schema>`;
+    expect(() => xsdFields(FORM, read)).toThrow(/found 2/);
+    expect(() => xsdFields(FORM, read, "Missing")).toThrow(/no root/);
+    expect([...xsdFields(FORM, read, "Form").keys()]).toEqual(["Name"]);
+  });
+
+  it("reads facets on a referenced attribute from an import", () => {
+    const form = files[FORM].replace(
+      "</xs:complexType>",
+      '<xs:attribute ref="lib:Code" use="required"/></xs:complexType>',
+    );
+    const library = files[LIB].replace(
+      "</xs:schema>",
+      '<xs:attribute name="Code"><xs:simpleType><xs:restriction base="xs:string"><xs:minLength value="4"/></xs:restriction></xs:simpleType></xs:attribute></xs:schema>',
+    );
+    const fields = xsdFields(FORM, (url) =>
+      url === FORM ? form : url === LIB ? library : files[url],
+    );
+    expect(fields.get("/@Code")).toMatchObject({
+      required: "yes",
+      rules: { minLength: 4 },
+    });
+  });
+
   it("rejects unsupported constructs", () => {
     const all = files[FORM].replace("<xs:sequence>", "<xs:all>").replace(
       "</xs:sequence>",
