@@ -26,6 +26,7 @@ import { DIFF as mandatory } from "./sf424-mandatory-form.ts";
 import { DIFF as researchCover } from "./sf424-r-r.ts";
 import { DIFF as regular } from "./sf424.ts";
 import { DIFF as usdaAd1049 } from "./usda-ad-1049.ts";
+import { DIFF as usdaAd1052 } from "./usda-ad-1052.ts";
 
 /** Every form the suite checks. A plan with a `spec_id` must be listed here. */
 export const DIFFS: FormDiff[] = [
@@ -56,4 +57,5 @@ export const DIFFS: FormDiff[] = [
   researchMultiProjectCover,
   foreignRelationships,
   usdaAd1049,
+  usdaAd1052,
 ];
