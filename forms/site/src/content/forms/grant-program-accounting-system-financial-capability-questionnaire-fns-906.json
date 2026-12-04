@@ -1,12 +1,380 @@
 {
   "title": "Grant Program Accounting System & Financial Capability Questionnaire (FNS-906)",
   "slug": "grant-program-accounting-system-financial-capability-questionnaire-fns-906",
-  "status": "backlog",
+  "status": "in_progress",
   "family": ["SF-424", "SF-424 Mandatory"],
   "category": "Key Personnel & Contact Forms",
   "apps_count": 1608,
   "fid_url": "https://www.grants.gov/forms/form-items-description/fid/832",
   "pdf_url": "https://apply07.grants.gov/apply/forms/readonly/FNS_906-V1.0_F832.pdf",
   "xsd_url": "https://apply07.grants.gov/apply/forms/schemas/FNS_906-V1.0.xsd",
-  "dat_url": "https://apply07.grants.gov/apply/forms/sample/FNS_906-V1.0_F832.xls"
+  "dat_url": "https://apply07.grants.gov/apply/forms/sample/FNS_906-V1.0_F832.xls",
+  "spec_id": "grant-program-accounting-system-financial-capability-questionnaire-fns-906",
+  "omb_number": "0584-0512",
+  "expiration_date": "07/31/2025",
+  "description": "USDA’s Food and Nutrition Service uses this form to assess how an organization manages grant funds. Answer questions about its accounting practices and financial controls. If the organization had an audit in the last five fiscal years, report whether it found any of the three listed issues.",
+  "notes": [
+    "Legal organization name, UEI and authorized representative name, phone and email are read-only values from the SF-424 or SF-424 Mandatory for this application. The preview uses synthetic values. Installation depends on saved same-application answers (HHS #13631).",
+    "The applicant answers the accounting and audit questions. If Audited is Yes, all three findings are required. Reports under the Single Audit Act are identified in Additional information. For other reports, the applicant can provide a link or upload the report on the separate Attachments form.",
+    "The submission service adds the signature and date. The synthetic examples illustrate the resulting values.",
+    "The draft removes the legacy “View Burden Statement” prompt and display of the dated control metadata from the applicant layout. Shared placement is tracked in HHS #13226. Sources retain the metadata.",
+    "The pinned F832 edition prints 07/31/2025. The later OMB collection 0584-0512 is listed through 03/31/2029 (reginfo.gov PRA reference 202511-0584-002). Confirm the active edition and registration date during installation."
+  ],
+  "children": [
+    {
+      "kind": "section",
+      "label": "Organization",
+      "widget": "FieldsetWidget",
+      "children": [
+        {
+          "kind": "field",
+          "label": "Legal Organization Name",
+          "help_text": "Pre-populated from the SF-424 or SF-424 Mandatory for this application.",
+          "required": true,
+          "type": "Text",
+          "widget": "TextWidget",
+          "json_path": "organization_name",
+          "xml_path": "OrganizationName",
+          "dat_field": "2-2",
+          "id": "organization-name",
+          "constraints": "minLength 1, maxLength 60"
+        },
+        {
+          "kind": "field",
+          "label": "UEI Number",
+          "help_text": "Pre-populated from the SF-424 or SF-424 Mandatory for this application.",
+          "required": true,
+          "type": "Text",
+          "widget": "TextWidget",
+          "json_path": "organization_uei",
+          "xml_path": "UEINumber",
+          "dat_field": "2-3",
+          "id": "organization-uei",
+          "constraints": "minLength 12, maxLength 12"
+        }
+      ],
+      "help_text": "Federal grant recipients must maintain accounting systems that meet the standards in 2 CFR § 200.302. FNS uses your answers to evaluate how your organization manages federal funds. Whether your accounting system meets those standards can affect your eligibility for an award. This questionnaire applies to competitive and noncompetitive grant programs."
+    },
+    {
+      "kind": "section",
+      "label": "Accounting system and financial controls",
+      "widget": "FieldsetWidget",
+      "children": [
+        {
+          "kind": "field",
+          "label": "1.  Has your organization received a Federal award within the past 3 years?",
+          "required": true,
+          "type": "Boolean",
+          "widget": "RadioWidget",
+          "json_path": "federal_award",
+          "xml_path": "FederalAward",
+          "dat_field": "3-1-1",
+          "id": "federal-award",
+          "constraints": "YesNoDataType",
+          "help_text": "Select Yes or No."
+        },
+        {
+          "kind": "field",
+          "label": "2.  Does your organization utilize accounting software to manage your financial records?",
+          "required": true,
+          "type": "Boolean",
+          "widget": "RadioWidget",
+          "json_path": "accounting_software",
+          "xml_path": "AccountingSoftware",
+          "dat_field": "3-2-1",
+          "id": "accounting-software",
+          "constraints": "YesNoDataType",
+          "help_text": "Select Yes or No."
+        },
+        {
+          "kind": "field",
+          "label": "3.  Does your accounting system identify the receipt and expenditure of program funds separately for each grant?",
+          "required": true,
+          "type": "Boolean",
+          "widget": "RadioWidget",
+          "json_path": "program_funds",
+          "xml_path": "ProgramFunds",
+          "dat_field": "3-3-1",
+          "id": "program-funds",
+          "constraints": "YesNoDataType",
+          "help_text": "Select Yes or No."
+        },
+        {
+          "kind": "field",
+          "label": "4.  Does your organization have a dedicated individual responsible for monitoring organizational funds, such as an accountant or a finance manager?",
+          "required": true,
+          "type": "Boolean",
+          "widget": "RadioWidget",
+          "json_path": "dedicated_monitoring",
+          "xml_path": "DedicatedMonitoring",
+          "dat_field": "3-4-1",
+          "id": "dedicated-monitoring",
+          "constraints": "YesNoDataType",
+          "help_text": "Select Yes or No."
+        },
+        {
+          "kind": "field",
+          "label": "5.  Does your organization separate the duties for staff handling the approval of transactions and the recording and payment of funds?",
+          "required": true,
+          "type": "Boolean",
+          "widget": "RadioWidget",
+          "json_path": "separate_duties",
+          "xml_path": "SeparateDuties",
+          "dat_field": "3-5-1",
+          "id": "separate-duties",
+          "constraints": "YesNoDataType",
+          "help_text": "Select Yes or No."
+        },
+        {
+          "kind": "field",
+          "label": "6.  Does your organization have the ability to specifically identify and allocate employee effort to an applicable program?",
+          "required": true,
+          "type": "Boolean",
+          "widget": "RadioWidget",
+          "json_path": "allocate_effort",
+          "xml_path": "AllocateEffort",
+          "dat_field": "3-6-1",
+          "id": "allocate-effort",
+          "constraints": "YesNoDataType",
+          "help_text": "Select Yes or No."
+        },
+        {
+          "kind": "field",
+          "label": "7.  Does your organization have a property/inventory management system in place to track location and value of equipment purchased under the award?",
+          "required": true,
+          "type": "Boolean",
+          "widget": "RadioWidget",
+          "json_path": "management_system",
+          "xml_path": "ManagementSystem",
+          "dat_field": "3-7-1",
+          "id": "management-system",
+          "constraints": "YesNoDataType",
+          "help_text": "Select Yes or No."
+        }
+      ]
+    },
+    {
+      "kind": "section",
+      "label": "Audit history",
+      "widget": "FieldsetWidget",
+      "children": [
+        {
+          "kind": "field",
+          "label": "Has your organization been audited within the last five fiscal years?",
+          "help_text": "If yes, answer all three audit findings. For a report issued under the Single Audit Act, say so in Additional information. Otherwise, enter a link to the audit report or upload a copy on the separate Attachments form.",
+          "required": true,
+          "type": "Boolean",
+          "widget": "RadioWidget",
+          "json_path": "audited",
+          "xml_path": "Audited",
+          "dat_field": "4-1-1",
+          "id": "audited",
+          "constraints": "YesNoDataType"
+        },
+        {
+          "kind": "field",
+          "label": "2.  If your organization has been audited within the last 5 fiscal years, was there a “Qualified Opinion” or an “Adverse Opinion”?",
+          "help_text": "Required if the applicant reports an audit in the last five fiscal years.",
+          "required": "Conditional: Audited is Yes",
+          "type": "Boolean",
+          "widget": "RadioWidget",
+          "json_path": "qualified_opinion",
+          "xml_path": "QualifiedOpinion",
+          "dat_field": "4-2-1",
+          "id": "qualified-opinion",
+          "constraints": "YesNoDataType"
+        },
+        {
+          "kind": "field",
+          "label": "3.  If your organization has been audited within the last 5 fiscal years, was there a “Material Weakness” disclosed?",
+          "help_text": "Required if the applicant reports an audit in the last five fiscal years.",
+          "required": "Conditional: Audited is Yes",
+          "type": "Boolean",
+          "widget": "RadioWidget",
+          "json_path": "material_weakness",
+          "xml_path": "MaterialWeakness",
+          "dat_field": "4-3-1",
+          "id": "material-weakness",
+          "constraints": "YesNoDataType"
+        },
+        {
+          "kind": "field",
+          "label": "4.  If your organization has been audited within the last 5 fiscal years, was there a “Significant Deficiency” disclosed?",
+          "help_text": "Required if the applicant reports an audit in the last five fiscal years.",
+          "required": "Conditional: Audited is Yes",
+          "type": "Boolean",
+          "widget": "RadioWidget",
+          "json_path": "significant_deficiency",
+          "xml_path": "SignificantDeficiency",
+          "dat_field": "4-4-1",
+          "id": "significant-deficiency",
+          "constraints": "YesNoDataType"
+        }
+      ]
+    },
+    {
+      "kind": "section",
+      "label": "Additional information",
+      "widget": "FieldsetWidget",
+      "children": [
+        {
+          "kind": "field",
+          "label": "Hyperlink (if available)",
+          "required": false,
+          "type": "Text",
+          "widget": "TextWidget",
+          "json_path": "hyperlink",
+          "xml_path": "Hyperlink",
+          "dat_field": "5-0",
+          "id": "hyperlink",
+          "constraints": "minLength 1, maxLength 200"
+        },
+        {
+          "kind": "field",
+          "label": "Additional information including expanding on responses in previous sections",
+          "required": false,
+          "type": "Text",
+          "widget": "TextAreaWidget",
+          "json_path": "additional_information",
+          "xml_path": "AdditionalInformation",
+          "dat_field": "6-0",
+          "id": "additional-information",
+          "constraints": "minLength 1, maxLength 3000"
+        }
+      ]
+    },
+    {
+      "kind": "section",
+      "label": "Authorized representative and submission",
+      "widget": "FieldsetWidget",
+      "children": [
+        {
+          "kind": "field",
+          "label": "Authorized Representative's Signature",
+          "help_text": "Completed by Grants.gov upon submission.",
+          "required": true,
+          "type": "Text",
+          "widget": "TextWidget",
+          "json_path": "signature",
+          "xml_path": "Signature",
+          "dat_field": "7-2-1",
+          "id": "signature",
+          "constraints": "minLength 1, maxLength 144",
+          "post_populated": "Completed by the submission service"
+        },
+        {
+          "kind": "field",
+          "label": "Date",
+          "help_text": "Completed by Grants.gov upon submission.",
+          "required": true,
+          "type": "Date",
+          "widget": "TextWidget",
+          "json_path": "signature_date",
+          "xml_path": "SignatureDate",
+          "dat_field": "7-2-2",
+          "id": "signature-date",
+          "post_populated": "Completed by the submission service",
+          "constraints": "format date"
+        },
+        {
+          "kind": "section",
+          "label": "Authorized representative",
+          "widget": "FieldsetWidget",
+          "children": [
+            {
+              "kind": "field",
+              "label": "Prefix",
+              "help_text": "From the application cover.",
+              "required": false,
+              "type": "Text",
+              "widget": "TextWidget",
+              "json_path": "authorized_representative.prefix",
+              "xml_path": "AuthorizedRepresentative/PrefixName",
+              "dat_field": "7-3-1",
+              "id": "authorized-representative-prefix",
+              "constraints": "minLength 1, maxLength 10"
+            },
+            {
+              "kind": "field",
+              "label": "First Name",
+              "help_text": "From the application cover.",
+              "required": true,
+              "type": "Text",
+              "widget": "TextWidget",
+              "json_path": "authorized_representative.first_name",
+              "xml_path": "AuthorizedRepresentative/FirstName",
+              "dat_field": "7-3-2",
+              "id": "authorized-representative-first-name",
+              "constraints": "minLength 1, maxLength 35"
+            },
+            {
+              "kind": "field",
+              "label": "Middle Name",
+              "help_text": "From the application cover.",
+              "required": false,
+              "type": "Text",
+              "widget": "TextWidget",
+              "json_path": "authorized_representative.middle_name",
+              "xml_path": "AuthorizedRepresentative/MiddleName",
+              "dat_field": "7-3-3",
+              "id": "authorized-representative-middle-name",
+              "constraints": "minLength 1, maxLength 25"
+            },
+            {
+              "kind": "field",
+              "label": "Last Name",
+              "help_text": "From the application cover.",
+              "required": true,
+              "type": "Text",
+              "widget": "TextWidget",
+              "json_path": "authorized_representative.last_name",
+              "xml_path": "AuthorizedRepresentative/LastName",
+              "dat_field": "7-3-4",
+              "id": "authorized-representative-last-name",
+              "constraints": "minLength 1, maxLength 60"
+            },
+            {
+              "kind": "field",
+              "label": "Suffix",
+              "help_text": "From the application cover.",
+              "required": false,
+              "type": "Text",
+              "widget": "TextWidget",
+              "json_path": "authorized_representative.suffix",
+              "xml_path": "AuthorizedRepresentative/SuffixName",
+              "dat_field": "7-3-5",
+              "id": "authorized-representative-suffix",
+              "constraints": "minLength 1, maxLength 10"
+            }
+          ]
+        },
+        {
+          "kind": "field",
+          "label": "Phone",
+          "help_text": "Pre-populated from the SF-424 or SF-424 Mandatory for this application.",
+          "required": true,
+          "type": "Text",
+          "widget": "TextWidget",
+          "json_path": "phone",
+          "xml_path": "Phone",
+          "dat_field": "7-4",
+          "id": "phone",
+          "constraints": "minLength 1, maxLength 25"
+        },
+        {
+          "kind": "field",
+          "label": "Email",
+          "help_text": "Pre-populated from the SF-424 or SF-424 Mandatory for this application.",
+          "required": true,
+          "type": "Text",
+          "widget": "TextWidget",
+          "json_path": "email",
+          "xml_path": "Email",
+          "dat_field": "7-5",
+          "id": "email",
+          "constraints": "minLength 1, maxLength 60, format email"
+        }
+      ]
+    }
+  ]
 }
