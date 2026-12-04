@@ -12,7 +12,7 @@
   "spec_id": "afri-project-type",
   "omb_number": "0524-0039",
   "expiration_date": "08/31/2025",
-  "description": "Select the project and grant type for an Agriculture and Food Research Initiative application.",
+  "description": "Choose the project and grant type for an Agriculture and Food Research Initiative application. If you choose Food and Agriculture Science Enhancement (FASE), select a subtype and, for Strengthening, an award type. Describe the grant type if you choose Other.",
   "notes": [
     "FASE requires a subtype. Strengthening also requires an award type. Other requires a short description.",
     "Changing the grant type hides questions that no longer apply. Switching back can clear prior answers in the preview. XML includes only details for the current choice.",

@@ -10,7 +10,7 @@
   "xsd_url": "https://apply07.grants.gov/apply/forms/schemas/NEHInstitutionalProfile-V1.0.xsd",
   "dat_url": "https://apply07.grants.gov/apply/forms/sample/NEHInstitutionalProfile-V1.0_F417.xls",
   "spec_id": "neh-institutional-profile",
-  "description": "Report the applicant institution’s budget, staffing, days open and whether it has applied to NEH before.",
+  "description": "The National Endowment for the Humanities asks about the applying institution’s operating budget, staff, volunteers and days open. Indicate whether the institution is applying to NEH for the first time and whether it has applied to this program before.",
   "notes": [
     "Answer for the grant applicant. If a parent organization applies on behalf of another group, give information for the parent organization. If the applicant is part of a larger organization, give information for the applicant’s institutional unit.",
     "The DAT checks the first-time program option automatically when the applicant first applies to NEH. This definition asks the applicant to select both and validates their consistency.",

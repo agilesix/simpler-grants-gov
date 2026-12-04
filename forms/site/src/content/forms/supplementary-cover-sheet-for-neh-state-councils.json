@@ -12,7 +12,7 @@
   "omb_number": "3136-0134",
   "expiration_date": "2027-10-31",
   "spec_id": "supplementary-cover-sheet-for-neh-state-councils",
-  "description": "Identify the project director’s major field, the state humanities council and the fields that best describe the project.",
+  "description": "State humanities councils identify the type of organization applying, the project director’s major field of study and the fields that best describe the project. If you’re applying for a supplement, enter at least one current grant number.",
   "children": [
     {
       "kind": "section",
