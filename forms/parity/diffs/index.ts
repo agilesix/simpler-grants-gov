@@ -3,6 +3,7 @@ import { DIFF as individual } from "./application-for-federal-domestic-assistanc
 import { DIFF as short } from "./application-for-federal-domestic-assistance-short-organizational.ts";
 import { DIFF as attachments } from "./attachments.ts";
 import { DIFF as budgetNarrative } from "./budget-narrative-attachment-form.ts";
+import { DIFF as foreignRelationships } from "./disclosure-of-foreign-relationships.ts";
 import { DIFF as edAbstract } from "./ed-abstract-form.ts";
 import { DIFF as epaKeyContacts } from "./epa-key-contacts.ts";
 import { DIFF as keyContacts } from "./key-contacts.ts";
@@ -52,4 +53,5 @@ export const DIFFS: FormDiff[] = [
   short,
   researchCover,
   researchMultiProjectCover,
+  foreignRelationships,
 ];
