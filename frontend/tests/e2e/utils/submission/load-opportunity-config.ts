@@ -102,6 +102,8 @@ import { SUPP_COVER_SHEET_NEH_OPPORTUNITY_DATA } from "tests/e2e/apply/fixtures/
 import { SUPP_COVER_SHEET_NEH_FORM_CONFIG } from "tests/e2e/apply/fixtures/supp-cover-sheet-neh-grantsprogram-field-definitions";
 import { USDA_AD_1049_GENERATED_OPPORTUNITY_DATA } from "tests/e2e/apply/fixtures/usda-ad-1049-data";
 import { USDA_AD_1049_FORM_CONFIG } from "tests/e2e/apply/fixtures/usda-ad-1049-field-definitions";
+import { USDA_AD_1052_GENERATED_OPPORTUNITY_DATA } from "tests/e2e/apply/fixtures/usda-ad-1052-data";
+import { USDA_AD_1052_FORM_CONFIG } from "tests/e2e/apply/fixtures/usda-ad-1052-field-definitions";
 import type { FillFormConfig } from "tests/e2e/utils/common/types";
 
 import type {
@@ -158,6 +160,7 @@ const PRINT_VIEW_FORM_DATA: PrintViewFormData[] = [
   SFLLL_OPPORTUNITY_DATA,
   SUPP_COVER_SHEET_NEH_OPPORTUNITY_DATA,
   USDA_AD_1049_GENERATED_OPPORTUNITY_DATA,
+  USDA_AD_1052_GENERATED_OPPORTUNITY_DATA,
 ];
 
 /**
@@ -207,6 +210,7 @@ const FORM_CONFIG_REGISTRY: Record<string, FillFormConfig> = {
   sfLLL: SFLLL_FORM_CONFIG,
   suppCoverSheetNEH: SUPP_COVER_SHEET_NEH_FORM_CONFIG,
   usdaAd1049Generated: USDA_AD_1049_FORM_CONFIG,
+  usdaAd1052Generated: USDA_AD_1052_FORM_CONFIG,
 };
 
 /**

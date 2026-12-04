@@ -1,0 +1,96 @@
+{
+  "format": "xml-mapping",
+  "namespaces": {
+    "default": "http://apply.grants.gov/forms/AD_1052_2_0-V2.0",
+    "AD_1052_2_0": "http://apply.grants.gov/forms/AD_1052_2_0-V2.0",
+    "globLib": "http://apply.grants.gov/system/GlobalLibrary-V2.0",
+    "codes": "http://apply.grants.gov/system/UniversalCodes-V2.0"
+  },
+  "xsd_url": "https://apply07.grants.gov/apply/forms/schemas/AD_1052_2_0-V2.0.xsd",
+  "root": {
+    "AD_1052_2_0": {
+      "@AD_1052_2_0:FormVersion": {
+        "$const": "2.0"
+      },
+      "FiscalYear": {
+        "$field": "fiscal_year"
+      },
+      "CertificationType": {
+        "$field": "certification_type"
+      },
+      "PlaceofPerformance": {
+        "$each": {
+          "items": {
+            "$field": "places_of_performance"
+          },
+          "map": {
+            "Street1": {
+              "$field": "street1"
+            },
+            "Street2": {
+              "$field": "street2"
+            },
+            "City": {
+              "$field": "city"
+            },
+            "County": {
+              "$field": "county"
+            },
+            "Country": {
+              "$field": "country"
+            },
+            "State": {
+              "$field": "state"
+            },
+            "Province": {
+              "$field": "province"
+            },
+            "ZipPostalCode": {
+              "$field": "zip_code"
+            }
+          }
+        }
+      },
+      "CheckWorkplaces": {
+        "$transform": {
+          "name": "boolean_to_yes_no",
+          "value": {
+            "$field": "workplaces_not_identified"
+          }
+        }
+      },
+      "AgencyName": {
+        "$field": "organization_name"
+      },
+      "ProjectName": {
+        "$field": "project_name"
+      },
+      "AuthorizedRepresentative": {
+        "globLib:PrefixName": {
+          "$field": "signer.name.prefix"
+        },
+        "globLib:FirstName": {
+          "$field": "signer.name.first_name"
+        },
+        "globLib:MiddleName": {
+          "$field": "signer.name.middle_name"
+        },
+        "globLib:LastName": {
+          "$field": "signer.name.last_name"
+        },
+        "globLib:SuffixName": {
+          "$field": "signer.name.suffix"
+        }
+      },
+      "Title": {
+        "$field": "signer.title"
+      },
+      "AORSignature": {
+        "$field": "signer.signature"
+      },
+      "DateSigned": {
+        "$field": "signer.date_signed"
+      }
+    }
+  }
+}

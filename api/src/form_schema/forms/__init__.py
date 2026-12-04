@@ -4,6 +4,7 @@ from src.db.models.competition_models import Form
 
 from ..registry.form_template_registry import form_template_registry
 from .attachment_form import AttachmentForm_v1_2
+from .usda_ad_1052_generated import FORM as AD1052Generated_v2_0
 from .attachments_generated import FORM as AttachmentsGenerated_v1_2
 from .budget_narrative_attachment import BudgetNarrativeAttachment_v1_2
 from .budget_narrative_generated import FORM as BudgetNarrativeGenerated_v1_2
@@ -103,6 +104,7 @@ _ALL_FORMS: list[Form] = [
     SF424RRGenerated_v5_0,
     SF424RRMultiProjectCoverGenerated_v4_0,
     AD1049Generated_v2_0,
+    AD1052Generated_v2_0,
 ]
 
 # Forms generated from forms/specs that mirror a hand-written form still in _ALL_FORMS.
@@ -137,6 +139,7 @@ GENERATED_FORMS: list[Form] = [
     SF424RRGenerated_v5_0,
     SF424RRMultiProjectCoverGenerated_v4_0,
     AD1049Generated_v2_0,
+    AD1052Generated_v2_0,
 ]
 
 

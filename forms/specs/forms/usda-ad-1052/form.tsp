@@ -16,6 +16,10 @@ namespace Forms.AD1052;
 
 // The data only: how an applicant is shown it is `AD1052Layout`, in layout.tsp.
 /** USDA AD-1052, Grants.gov version 2.0. */
+@Sgg.sync(#{
+  instructions: "fa7fe137-059b-4cc2-82b9-74e07f17000d",
+  xml: "mapping",
+})
 @Meta.form(#{ id: "usda-ad-1052", formName: "USDA AD-1052" })
 @GrantsGov.form(#{
   legacyFormId: 696,
