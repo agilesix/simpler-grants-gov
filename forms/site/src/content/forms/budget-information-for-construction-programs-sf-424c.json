@@ -15,7 +15,7 @@
   "pdf_url": "https://apply07.grants.gov/apply/forms/readonly/SF424C_2_0-V2.0_F408.pdf",
   "xsd_url": "https://apply07.grants.gov/apply/forms/schemas/SF424C_2_0-V2.0.xsd",
   "dat_url": "https://apply07.grants.gov/apply/forms/sample/SF424C_2_0-V2.0_F408.xls",
-  "description": "Enter construction costs, costs ineligible for federal participation, and the federal percentage share.",
+  "description": "Show the costs of a proposed construction project and how much federal funding would cover. Enter the costs by category, the amounts ineligible for federal funding and the requested federal percentage. Simpler.Grants.gov calculates the eligible costs and federal share.",
   "children": [
     {
       "kind": "section",
