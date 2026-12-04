@@ -813,6 +813,13 @@ def _build_custom_test_competitions(forms: dict[str, Form]) -> None:
             "70a20140-6daf-4394-b795-e409f1a628f2",
         ),
         (
+            "AD_1049_2_0_Generated",
+            "E2E-AD1049G",
+            "USDA AD-1049 (Generated)",
+            "1c89b7bf-d9a0-4708-b54e-b080675b9e72",
+            "86b0a97d-780d-4075-90f4-14ecdd758c86",
+        ),
+        (
             "SF424_4_0",
             "E2E-SF424",
             "Application for Federal Assistance (SF-424)",
