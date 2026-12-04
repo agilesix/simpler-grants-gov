@@ -13,7 +13,7 @@
   "sgg_form_id": "epa_form_4700_4",
   "omb_number": "2030-0020",
   "expiration_date": "02/28/2029",
-  "description": "Report EPA civil rights compliance information, including the applicant, contact, construction and accessibility, and certification.",
+  "description": "EPA uses this form to review civil rights compliance before awarding assistance. Report civil rights complaints and reviews, describe the organization’s nondiscrimination practices, and answer accessibility questions if the request includes new construction.",
   "children": [
     {
       "kind": "section",

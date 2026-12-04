@@ -12,7 +12,7 @@
   "spec_id": "grant-program-accounting-system-financial-capability-questionnaire-fns-906",
   "omb_number": "0584-0512",
   "expiration_date": "07/31/2025",
-  "description": "FNS uses this questionnaire to review the organization’s accounting system, internal controls and audit findings.",
+  "description": "USDA’s Food and Nutrition Service uses this form to assess how an organization manages grant funds. Answer questions about its accounting practices and financial controls. If the organization had an audit in the last five fiscal years, report whether it found any of the three listed issues.",
   "notes": [
     "Legal organization name, UEI and authorized representative name, phone and email are read-only values from the SF-424 or SF-424 Mandatory for this application. The preview uses synthetic values. Installation depends on saved same-application answers (HHS #13631).",
     "The applicant answers the accounting and audit questions. If Audited is Yes, all three findings are required. Reports under the Single Audit Act are identified in Additional information. For other reports, the applicant can provide a link or upload the report on the separate Attachments form.",
