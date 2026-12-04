@@ -1,12 +1,94 @@
 {
   "title": "AFRI PROJECT TYPE",
   "slug": "afri-project-type",
-  "status": "backlog",
+  "status": "in_progress",
   "family": ["SF-424", "R&R"],
   "category": "Project Details & Work Plan Forms",
   "apps_count": 13276,
   "fid_url": "https://www.grants.gov/forms/form-items-description/fid/796",
   "pdf_url": "https://apply07.grants.gov/apply/forms/readonly/AFRI_Project_Type_2_0-V2.0_F796.pdf",
   "xsd_url": "https://apply07.grants.gov/apply/forms/schemas/AFRI_Project_Type_2_0-V2.0.xsd",
-  "dat_url": "https://apply07.grants.gov/apply/forms/sample/AFRI_Project_Type_2_0-V2.0_F796.xls"
+  "dat_url": "https://apply07.grants.gov/apply/forms/sample/AFRI_Project_Type_2_0-V2.0_F796.xls",
+  "spec_id": "afri-project-type",
+  "omb_number": "0524-0039",
+  "expiration_date": "08/31/2025",
+  "description": "Choose the project and grant type for an Agriculture and Food Research Initiative application. If you choose Food and Agriculture Science Enhancement (FASE), select a subtype and, for Strengthening, an award type. Describe the grant type if you choose Other.",
+  "notes": [
+    "FASE requires a subtype. Strengthening also requires an award type. Other requires a short description.",
+    "Changing the grant type hides questions that no longer apply. Switching back can clear prior answers in the preview. XML includes only details for the current choice.",
+    "The original edition shows an August 31, 2025 expiration. OMB renewed the NIFA Application Kit collection through December 31, 2028. Confirm the date for this edition before installation."
+  ],
+  "children": [
+    {
+      "kind": "field",
+      "id": "project-type",
+      "label": "Project Type",
+      "dat_field": "05",
+      "required": true,
+      "type": "Enumeration",
+      "widget": "RadioWidget",
+      "json_path": "project_type",
+      "xml_path": "ProjectType",
+      "help_text": "One selection is required.",
+      "constraints": "enum [\"Research\", \"Education\", \"Extension\", \"Integrated\"]"
+    },
+    {
+      "kind": "section",
+      "label": "Grant Type",
+      "children": [
+        {
+          "kind": "field",
+          "id": "grant-type",
+          "label": "Grant Type",
+          "dat_field": "10",
+          "required": true,
+          "type": "Enumeration",
+          "widget": "RadioWidget",
+          "json_path": "grant.type",
+          "xml_path": "GrantType_Group/GrantType",
+          "help_text": "One selection is required.",
+          "constraints": "enum [\"Standard\", \"Coordinated Agricultural Project (CAP)\", \"Planning / Coordination\", \"Conference\", \"Food and Agriculture Science Enhancement (FASE)\", \"Other\"]"
+        },
+        {
+          "kind": "field",
+          "id": "grant-fase-type",
+          "label": "FASE Type",
+          "dat_field": "16",
+          "required": "Conditional: when Grant Type is FASE.",
+          "type": "Enumeration",
+          "widget": "RadioWidget",
+          "json_path": "grant.fase_type",
+          "xml_path": "GrantType_Group/FASEType",
+          "help_text": "Select one option.",
+          "constraints": "enum [\"Predoctoral Fellowship\", \"Postdoctoral Fellowship\", \"New Investigator Seed\", \"New Investigator Standard\", \"Strengthening\"]"
+        },
+        {
+          "kind": "field",
+          "id": "grant-strengthening-type",
+          "label": "Strengthening Type",
+          "dat_field": "22",
+          "required": "Conditional: when Grant Type is FASE and FASE Type is Strengthening.",
+          "type": "Enumeration",
+          "widget": "RadioWidget",
+          "json_path": "grant.strengthening_type",
+          "xml_path": "GrantType_Group/StrengtheningType",
+          "help_text": "Select one option.",
+          "constraints": "enum [\"Sabbatical\", \"Equipment\", \"New Investigator Strengthening Seed\", \"New Investigator Strengthening Standard\", \"Strengthening Seed\", \"Strengthening Standard\", \"Strengthening CAP\", \"Strengthening Conference\"]"
+        },
+        {
+          "kind": "field",
+          "id": "grant-other-description",
+          "label": "Other Description",
+          "dat_field": "32",
+          "required": "Conditional: when Grant Type is Other.",
+          "type": "Text",
+          "widget": "TextWidget",
+          "json_path": "grant.other_description",
+          "xml_path": "GrantType_Group/OtherDescription",
+          "help_text": "Insert the name of the \"Other\" Grant Type. (Refer to the funding opportunity for available options to this field.)",
+          "constraints": "minLength 1, maxLength 60"
+        }
+      ]
+    }
+  ]
 }
