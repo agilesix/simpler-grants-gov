@@ -6,6 +6,7 @@ import { DIFF as budgetNarrative } from "./budget-narrative-attachment-form.ts";
 import { DIFF as foreignRelationships } from "./disclosure-of-foreign-relationships.ts";
 import { DIFF as edAbstract } from "./ed-abstract-form.ts";
 import { DIFF as epaKeyContacts } from "./epa-key-contacts.ts";
+import { DIFF as hudDisclosureReport } from "./hud-applicant-recipient-disclosure-report.ts";
 import { DIFF as keyContacts } from "./key-contacts.ts";
 import { DIFF as nasaPiAndAor } from "./nasa-pi-and-aor.ts";
 import { DIFF as nsfDeviation } from "./nsf-deviation-authorization.ts";
@@ -58,4 +59,5 @@ export const DIFFS: FormDiff[] = [
   foreignRelationships,
   usdaAd1049,
   usdaAd1052,
+  hudDisclosureReport,
 ];

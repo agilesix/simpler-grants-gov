@@ -8,5 +8,803 @@
   "fid_url": "https://www.grants.gov/forms/form-items-description/fid/806",
   "pdf_url": "https://apply07.grants.gov/apply/forms/readonly/HUD_DisclosureUpdateReport_4_0-V4.0_F806.pdf",
   "xsd_url": "https://apply07.grants.gov/apply/forms/schemas/HUD_DisclosureUpdateReport_4_0-V4.0.xsd",
-  "dat_url": "https://apply07.grants.gov/apply/forms/sample/HUD_DisclosureUpdateReport_4_0-V4.0_F806.xls"
+  "dat_url": "https://apply07.grants.gov/apply/forms/sample/HUD_DisclosureUpdateReport_4_0-V4.0_F806.xls",
+  "spec_id": "hud-disclosure-report",
+  "omb_number": "2501-0044",
+  "expiration_date": "02/28/2027",
+  "widgets": [
+    "SelectWidget",
+    "TextWidget",
+    "RadioWidget",
+    "FieldListWidget",
+    "ApplicationAttachmentWidget"
+  ],
+  "description": "HUD's Applicant/Recipient Disclosure/Update Report (HUD-2880). The applicant reports the HUD assistance it requests, whether the project crosses the $200,000 threshold, other government assistance for the project, and the people and organizations with a financial interest in it; Grants.gov fills in the signature and date.",
+  "notes": [
+    "The burden statement, the threshold note, Part II's and Part III's introductions, the certification, and the instructions are quoted exactly as section descriptions.",
+    "Addresses use the question bank's address, laid out in the DAT's order (Zip Code before Country). Its Province field shows only for a country other than the United States.",
+    "Part I's two questions don't hide Parts II and III. Both parts are optional, as in the XSD, so an applicant who answers No to either question leaves them blank, as the DAT says.",
+    "Grants.gov copies the applicant's name, address, phone, EIN, program name, and amount from the SF-424. The API has no rule for that yet (#13670), so the applicant enters them. The UEI is pre-populated by the API's `uei` rule, so the form shows it read-only.",
+    "The interested parties' percentage is stored as a string of up to two decimal places, like the budget amounts, so no value is rounded.",
+    "The XML transform rules leave out the two attachments, since they sit below the root; the XML mapping writes them.",
+    "Signature and Date are filled in by the API on submission (`gg_post_population` rules `signature` and `current_date`), so the form shows them read-only."
+  ],
+  "children": [
+    {
+      "kind": "section",
+      "label": "Applicant/Recipient Information",
+      "children": [
+        {
+          "kind": "field",
+          "id": "applicant-uei",
+          "label": "UEI Number",
+          "dat_field": "0-6-1",
+          "required": true,
+          "type": "Text (read-only)",
+          "help_text": "UEI of the applicant organization. This field is pre-populated from the Application cover sheet.",
+          "constraints": "minLength 12, maxLength 12",
+          "json_path": "applicant.uei",
+          "xml_path": "HUD_DisclosureUpdateReport_4_0:SAMUEI",
+          "pre_populated": "SGG supplies this value from the uei provider."
+        },
+        {
+          "kind": "field",
+          "id": "report-type",
+          "label": "Report Type",
+          "dat_field": "0-6-2",
+          "required": true,
+          "type": "Dropdown",
+          "widget": "SelectWidget",
+          "help_text": "Select the box that indicates if it is the first (Initial) disclosure report submitted by applicant/recipient or an update to a previously submitted report.",
+          "constraints": "enum [\"INITIAL\", \"UPDATE\"]",
+          "json_path": "report_type",
+          "xml_path": "HUD_DisclosureUpdateReport_4_0:ReportType"
+        }
+      ]
+    },
+    {
+      "kind": "section",
+      "label": "1. Applicant/Recipient Name, Address, and Phone (include area code):",
+      "children": [
+        {
+          "kind": "field",
+          "id": "applicant-name",
+          "label": "Applicant Name",
+          "dat_field": "1-1",
+          "required": true,
+          "type": "Text input",
+          "widget": "TextWidget",
+          "help_text": "Enter the legal name of the organization.",
+          "constraints": "minLength 1, maxLength 60",
+          "json_path": "applicant.name",
+          "xml_path": "HUD_DisclosureUpdateReport_4_0:ApplicantInfo/HUD_DisclosureUpdateReport_4_0:ApplicantName"
+        },
+        {
+          "kind": "section",
+          "label": "Address",
+          "children": [
+            {
+              "kind": "field",
+              "id": "applicant-address-street1",
+              "label": "Street 1",
+              "dat_field": "1-2a",
+              "required": true,
+              "type": "Text input",
+              "widget": "TextWidget",
+              "help_text": "Enter the first line of the street address.",
+              "constraints": "minLength 1, maxLength 55",
+              "json_path": "applicant.address.street1",
+              "xml_path": "HUD_DisclosureUpdateReport_4_0:ApplicantInfo/HUD_DisclosureUpdateReport_4_0:ApplicantRecipientAddress/globLib:Street1"
+            },
+            {
+              "kind": "field",
+              "id": "applicant-address-street2",
+              "label": "Street 2",
+              "dat_field": "1-2b",
+              "required": false,
+              "type": "Text input",
+              "widget": "TextWidget",
+              "help_text": "Enter the second line of the street address.",
+              "constraints": "minLength 1, maxLength 55",
+              "json_path": "applicant.address.street2",
+              "xml_path": "HUD_DisclosureUpdateReport_4_0:ApplicantInfo/HUD_DisclosureUpdateReport_4_0:ApplicantRecipientAddress/globLib:Street2"
+            },
+            {
+              "kind": "field",
+              "id": "applicant-address-city",
+              "label": "City",
+              "dat_field": "1-2c",
+              "required": true,
+              "type": "Text input",
+              "widget": "TextWidget",
+              "help_text": "Enter the city.",
+              "constraints": "minLength 1, maxLength 35",
+              "json_path": "applicant.address.city",
+              "xml_path": "HUD_DisclosureUpdateReport_4_0:ApplicantInfo/HUD_DisclosureUpdateReport_4_0:ApplicantRecipientAddress/globLib:City"
+            },
+            {
+              "kind": "field",
+              "id": "applicant-address-county",
+              "label": "County/Parish",
+              "dat_field": "1-2d",
+              "required": false,
+              "type": "Text input",
+              "widget": "TextWidget",
+              "help_text": "Enter the county or parish.",
+              "constraints": "minLength 1, maxLength 30",
+              "json_path": "applicant.address.county",
+              "xml_path": "HUD_DisclosureUpdateReport_4_0:ApplicantInfo/HUD_DisclosureUpdateReport_4_0:ApplicantRecipientAddress/globLib:County"
+            },
+            {
+              "kind": "field",
+              "id": "applicant-address-state",
+              "label": "State",
+              "dat_field": "1-2e",
+              "required": false,
+              "type": "Dropdown",
+              "widget": "SelectWidget",
+              "help_text": "Select the state. This field is required if the country is the United States.",
+              "constraints": "StateCodeDataTypeV3 enumeration",
+              "json_path": "applicant.address.state",
+              "xml_path": "HUD_DisclosureUpdateReport_4_0:ApplicantInfo/HUD_DisclosureUpdateReport_4_0:ApplicantRecipientAddress/globLib:State"
+            },
+            {
+              "kind": "field",
+              "id": "applicant-address-province",
+              "label": "Province",
+              "dat_field": "",
+              "required": false,
+              "type": "Text input",
+              "widget": "TextWidget",
+              "help_text": "Enter the province.",
+              "constraints": "minLength 1, maxLength 30",
+              "json_path": "applicant.address.province",
+              "xml_path": "HUD_DisclosureUpdateReport_4_0:ApplicantInfo/HUD_DisclosureUpdateReport_4_0:ApplicantRecipientAddress/globLib:Province"
+            },
+            {
+              "kind": "field",
+              "id": "applicant-address-zip-code",
+              "label": "Zip / Postal Code",
+              "dat_field": "1-2f",
+              "required": false,
+              "type": "Text input",
+              "widget": "TextWidget",
+              "help_text": "Enter the zip / postal code. This field is required if the country is the United States.",
+              "constraints": "minLength 1, maxLength 30",
+              "json_path": "applicant.address.zip_code",
+              "xml_path": "HUD_DisclosureUpdateReport_4_0:ApplicantInfo/HUD_DisclosureUpdateReport_4_0:ApplicantRecipientAddress/globLib:ZipPostalCode"
+            },
+            {
+              "kind": "field",
+              "id": "applicant-address-country",
+              "label": "Country",
+              "dat_field": "1-2g",
+              "required": true,
+              "type": "Dropdown",
+              "widget": "SelectWidget",
+              "help_text": "Select the country.",
+              "constraints": "CountryCodeDataTypeV3 enumeration",
+              "json_path": "applicant.address.country",
+              "xml_path": "HUD_DisclosureUpdateReport_4_0:ApplicantInfo/HUD_DisclosureUpdateReport_4_0:ApplicantRecipientAddress/globLib:Country"
+            }
+          ]
+        },
+        {
+          "kind": "field",
+          "id": "applicant-phone",
+          "label": "Phone",
+          "dat_field": "1-2h",
+          "required": true,
+          "type": "Text input",
+          "widget": "TextWidget",
+          "help_text": "Enter the daytime telephone number.",
+          "constraints": "minLength 1, maxLength 25",
+          "json_path": "applicant.phone",
+          "xml_path": "HUD_DisclosureUpdateReport_4_0:ApplicantInfo/HUD_DisclosureUpdateReport_4_0:ApplicantTelephoneNumber"
+        },
+        {
+          "kind": "field",
+          "id": "applicant-ein",
+          "label": "2. Employer ID Number (do not include individual social security numbers)",
+          "dat_field": "2-0",
+          "required": false,
+          "type": "Text input",
+          "widget": "TextWidget",
+          "help_text": "Enter either the TIN or EIN assigned by the Internal Revenue Service.",
+          "constraints": "minLength 9, maxLength 30",
+          "json_path": "applicant.ein",
+          "xml_path": "HUD_DisclosureUpdateReport_4_0:ApplicantInfo/HUD_DisclosureUpdateReport_4_0:ApplicantTaxIdentificationNmbr"
+        }
+      ]
+    },
+    {
+      "kind": "section",
+      "label": "Project",
+      "children": [
+        {
+          "kind": "field",
+          "id": "project-program-name",
+          "label": "3. HUD Program Name",
+          "dat_field": "3-0",
+          "required": true,
+          "type": "Text input",
+          "widget": "TextWidget",
+          "help_text": "Enter the formal name of the HUD program under which the assistance is requested.",
+          "constraints": "minLength 1, maxLength 120",
+          "json_path": "project.program_name",
+          "xml_path": "HUD_DisclosureUpdateReport_4_0:ApplicantInfo/HUD_DisclosureUpdateReport_4_0:ProgramName"
+        },
+        {
+          "kind": "field",
+          "id": "project-requested-amount",
+          "label": "4. Amount of HUD Assistance Requested/Received",
+          "dat_field": "4-0",
+          "required": true,
+          "type": "Text input",
+          "widget": "TextWidget",
+          "help_text": "Enter the dollar amount of HUD assistance requested or received.",
+          "constraints": "maxLength 15, pattern ^\\d{1,12}([.]\\d{2})?$",
+          "json_path": "project.requested_amount",
+          "xml_path": "HUD_DisclosureUpdateReport_4_0:ApplicantInfo/HUD_DisclosureUpdateReport_4_0:RequestedFundingAmt"
+        },
+        {
+          "kind": "field",
+          "id": "project-name",
+          "label": "Project Name",
+          "dat_field": "5-1",
+          "required": true,
+          "type": "Text input",
+          "widget": "TextWidget",
+          "help_text": "Enter a description that identifies the project for which assistance is sought. For existing projects, it is recommended to begin with the most appropriate government identifying number (e.g., RFP number, IFB number, grant announcement number, or grant, contract, or loan number). This field is required.",
+          "constraints": "minLength 1, maxLength 60",
+          "json_path": "project.name",
+          "xml_path": "HUD_DisclosureUpdateReport_4_0:ApplicantInfo/HUD_DisclosureUpdateReport_4_0:ProjectName"
+        },
+        {
+          "kind": "section",
+          "label": "5. State the name and location (street address, City and State) of the project or activity:",
+          "children": [
+            {
+              "kind": "field",
+              "id": "project-address-street1",
+              "label": "Street 1",
+              "dat_field": "5-2a",
+              "required": true,
+              "type": "Text input",
+              "widget": "TextWidget",
+              "help_text": "Enter the first line of the street address.",
+              "constraints": "minLength 1, maxLength 55",
+              "json_path": "project.address.street1",
+              "xml_path": "HUD_DisclosureUpdateReport_4_0:ApplicantInfo/HUD_DisclosureUpdateReport_4_0:ProjectAddress/globLib:Street1"
+            },
+            {
+              "kind": "field",
+              "id": "project-address-street2",
+              "label": "Street 2",
+              "dat_field": "5-2b",
+              "required": false,
+              "type": "Text input",
+              "widget": "TextWidget",
+              "help_text": "Enter the second line of the street address.",
+              "constraints": "minLength 1, maxLength 55",
+              "json_path": "project.address.street2",
+              "xml_path": "HUD_DisclosureUpdateReport_4_0:ApplicantInfo/HUD_DisclosureUpdateReport_4_0:ProjectAddress/globLib:Street2"
+            },
+            {
+              "kind": "field",
+              "id": "project-address-city",
+              "label": "City",
+              "dat_field": "5-2c",
+              "required": true,
+              "type": "Text input",
+              "widget": "TextWidget",
+              "help_text": "Enter the city.",
+              "constraints": "minLength 1, maxLength 35",
+              "json_path": "project.address.city",
+              "xml_path": "HUD_DisclosureUpdateReport_4_0:ApplicantInfo/HUD_DisclosureUpdateReport_4_0:ProjectAddress/globLib:City"
+            },
+            {
+              "kind": "field",
+              "id": "project-address-county",
+              "label": "County/Parish",
+              "dat_field": "5-2d",
+              "required": false,
+              "type": "Text input",
+              "widget": "TextWidget",
+              "help_text": "Enter the county or parish.",
+              "constraints": "minLength 1, maxLength 30",
+              "json_path": "project.address.county",
+              "xml_path": "HUD_DisclosureUpdateReport_4_0:ApplicantInfo/HUD_DisclosureUpdateReport_4_0:ProjectAddress/globLib:County"
+            },
+            {
+              "kind": "field",
+              "id": "project-address-state",
+              "label": "State",
+              "dat_field": "5-2e",
+              "required": false,
+              "type": "Dropdown",
+              "widget": "SelectWidget",
+              "help_text": "Select the state. This field is required if the country is the United States.",
+              "constraints": "StateCodeDataTypeV3 enumeration",
+              "json_path": "project.address.state",
+              "xml_path": "HUD_DisclosureUpdateReport_4_0:ApplicantInfo/HUD_DisclosureUpdateReport_4_0:ProjectAddress/globLib:State"
+            },
+            {
+              "kind": "field",
+              "id": "project-address-province",
+              "label": "Province",
+              "dat_field": "",
+              "required": false,
+              "type": "Text input",
+              "widget": "TextWidget",
+              "help_text": "Enter the province.",
+              "constraints": "minLength 1, maxLength 30",
+              "json_path": "project.address.province",
+              "xml_path": "HUD_DisclosureUpdateReport_4_0:ApplicantInfo/HUD_DisclosureUpdateReport_4_0:ProjectAddress/globLib:Province"
+            },
+            {
+              "kind": "field",
+              "id": "project-address-zip-code",
+              "label": "Zip / Postal Code",
+              "dat_field": "5-2f",
+              "required": false,
+              "type": "Text input",
+              "widget": "TextWidget",
+              "help_text": "Enter the zip / postal code. This field is required if the country is the United States.",
+              "constraints": "minLength 1, maxLength 30",
+              "json_path": "project.address.zip_code",
+              "xml_path": "HUD_DisclosureUpdateReport_4_0:ApplicantInfo/HUD_DisclosureUpdateReport_4_0:ProjectAddress/globLib:ZipPostalCode"
+            },
+            {
+              "kind": "field",
+              "id": "project-address-country",
+              "label": "Country",
+              "dat_field": "5-2g",
+              "required": true,
+              "type": "Dropdown",
+              "widget": "SelectWidget",
+              "help_text": "Select the country.",
+              "constraints": "CountryCodeDataTypeV3 enumeration",
+              "json_path": "project.address.country",
+              "xml_path": "HUD_DisclosureUpdateReport_4_0:ApplicantInfo/HUD_DisclosureUpdateReport_4_0:ProjectAddress/globLib:Country"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "section",
+      "label": "Part I Threshold Determinations",
+      "children": [
+        {
+          "kind": "field",
+          "id": "thresholds-specific-project",
+          "label": "1. Are you applying for assistance for a specific project or activity? These terms do not include formula grants, such as public housing operating subsidy or CDBG block grants. For further information see 24 CFR Sec. 4.3.",
+          "dat_field": "P1-1",
+          "required": true,
+          "type": "Radio (Yes/No)",
+          "widget": "RadioWidget",
+          "help_text": "Select Yes or No to indicate if the application is for a specific project or activity.",
+          "constraints": "YesNoDataType enumeration",
+          "json_path": "thresholds.specific_project",
+          "xml_path": "HUD_DisclosureUpdateReport_4_0:ThresholdDeterminations/HUD_DisclosureUpdateReport_4_0:SpecificProjectIndicator"
+        },
+        {
+          "kind": "field",
+          "id": "thresholds-exceeds200000",
+          "label": "2. Have you received or do you expect to receive assistance within the jurisdiction of the Department (HUD), involving the project or activity in this application, in excess of $200,000 during this fiscal year (Oct. 1-Sep. 30)? For further information, see 24 CFR 4.9.",
+          "dat_field": "P1-2",
+          "required": true,
+          "type": "Radio (Yes/No)",
+          "widget": "RadioWidget",
+          "help_text": "Select Yes or No to indicate if the funding amount requested or received during a fiscal year is in excess of $200,000.",
+          "constraints": "YesNoDataType enumeration",
+          "json_path": "thresholds.exceeds200000",
+          "xml_path": "HUD_DisclosureUpdateReport_4_0:ThresholdDeterminations/HUD_DisclosureUpdateReport_4_0:Excess200000Indicator"
+        }
+      ]
+    },
+    {
+      "kind": "section",
+      "label": "Part II Other Government Assistance Provided or Requested/Expected Sources and Use of Funds.",
+      "children": [
+        {
+          "kind": "section",
+          "label": "Department/State/Local Agency Name",
+          "widget": "FieldListWidget",
+          "min_items": 0,
+          "max_items": 2,
+          "json_path": "other_government_assistance.sources",
+          "xml_path": "HUD_DisclosureUpdateReport_4_0:OtherGovFunds/HUD_DisclosureUpdateReport_4_0:FundSources/HUD_DisclosureUpdateReport_4_0:FundSource",
+          "children": [
+            {
+              "kind": "field",
+              "id": "other-government-assistance-sources-agency-name",
+              "label": "Government Agency Name",
+              "dat_field": "P2-1-1",
+              "required": "Conditional (when this government agency entry is supplied)",
+              "type": "Text input",
+              "widget": "TextWidget",
+              "help_text": "Enter the name of the other government agency (federal, state, local) that is or expected to make available assistance to the project or activity.",
+              "constraints": "minLength 1, maxLength 60",
+              "json_path": "other_government_assistance.sources[].agency_name",
+              "xml_path": "HUD_DisclosureUpdateReport_4_0:OtherGovFunds/HUD_DisclosureUpdateReport_4_0:FundSources/HUD_DisclosureUpdateReport_4_0:FundSource/HUD_DisclosureUpdateReport_4_0:GovernmentAgencyName"
+            },
+            {
+              "kind": "section",
+              "label": "Government Agency Address",
+              "children": [
+                {
+                  "kind": "field",
+                  "id": "other-government-assistance-sources-agency-address-street1",
+                  "label": "Street 1",
+                  "dat_field": "P2-1-2a",
+                  "required": "Conditional (when this government agency entry is supplied)",
+                  "type": "Text input",
+                  "widget": "TextWidget",
+                  "help_text": "Enter the first line of the street address.",
+                  "constraints": "minLength 1, maxLength 55",
+                  "json_path": "other_government_assistance.sources[].agency_address.street1",
+                  "xml_path": "HUD_DisclosureUpdateReport_4_0:OtherGovFunds/HUD_DisclosureUpdateReport_4_0:FundSources/HUD_DisclosureUpdateReport_4_0:FundSource/HUD_DisclosureUpdateReport_4_0:GovernmentAgencyAddress/globLib:Street1"
+                },
+                {
+                  "kind": "field",
+                  "id": "other-government-assistance-sources-agency-address-street2",
+                  "label": "Street 2",
+                  "dat_field": "P2-1-2b",
+                  "required": false,
+                  "type": "Text input",
+                  "widget": "TextWidget",
+                  "help_text": "Enter the second line of the street address.",
+                  "constraints": "minLength 1, maxLength 55",
+                  "json_path": "other_government_assistance.sources[].agency_address.street2",
+                  "xml_path": "HUD_DisclosureUpdateReport_4_0:OtherGovFunds/HUD_DisclosureUpdateReport_4_0:FundSources/HUD_DisclosureUpdateReport_4_0:FundSource/HUD_DisclosureUpdateReport_4_0:GovernmentAgencyAddress/globLib:Street2"
+                },
+                {
+                  "kind": "field",
+                  "id": "other-government-assistance-sources-agency-address-city",
+                  "label": "City",
+                  "dat_field": "P2-1-2c",
+                  "required": "Conditional (when this government agency entry is supplied)",
+                  "type": "Text input",
+                  "widget": "TextWidget",
+                  "help_text": "Enter the city.",
+                  "constraints": "minLength 1, maxLength 35",
+                  "json_path": "other_government_assistance.sources[].agency_address.city",
+                  "xml_path": "HUD_DisclosureUpdateReport_4_0:OtherGovFunds/HUD_DisclosureUpdateReport_4_0:FundSources/HUD_DisclosureUpdateReport_4_0:FundSource/HUD_DisclosureUpdateReport_4_0:GovernmentAgencyAddress/globLib:City"
+                },
+                {
+                  "kind": "field",
+                  "id": "other-government-assistance-sources-agency-address-county",
+                  "label": "County/Parish",
+                  "dat_field": "P2-1-2d",
+                  "required": false,
+                  "type": "Text input",
+                  "widget": "TextWidget",
+                  "help_text": "Enter the county or parish.",
+                  "constraints": "minLength 1, maxLength 30",
+                  "json_path": "other_government_assistance.sources[].agency_address.county",
+                  "xml_path": "HUD_DisclosureUpdateReport_4_0:OtherGovFunds/HUD_DisclosureUpdateReport_4_0:FundSources/HUD_DisclosureUpdateReport_4_0:FundSource/HUD_DisclosureUpdateReport_4_0:GovernmentAgencyAddress/globLib:County"
+                },
+                {
+                  "kind": "field",
+                  "id": "other-government-assistance-sources-agency-address-state",
+                  "label": "State",
+                  "dat_field": "P2-1-2e",
+                  "required": false,
+                  "type": "Dropdown",
+                  "widget": "SelectWidget",
+                  "help_text": "Select the state. This field is required if the country is the United States.",
+                  "constraints": "StateCodeDataTypeV3 enumeration",
+                  "json_path": "other_government_assistance.sources[].agency_address.state",
+                  "xml_path": "HUD_DisclosureUpdateReport_4_0:OtherGovFunds/HUD_DisclosureUpdateReport_4_0:FundSources/HUD_DisclosureUpdateReport_4_0:FundSource/HUD_DisclosureUpdateReport_4_0:GovernmentAgencyAddress/globLib:State"
+                },
+                {
+                  "kind": "field",
+                  "id": "other-government-assistance-sources-agency-address-province",
+                  "label": "Province",
+                  "dat_field": "",
+                  "required": false,
+                  "type": "Text input",
+                  "widget": "TextWidget",
+                  "help_text": "Enter the province.",
+                  "constraints": "minLength 1, maxLength 30",
+                  "json_path": "other_government_assistance.sources[].agency_address.province",
+                  "xml_path": "HUD_DisclosureUpdateReport_4_0:OtherGovFunds/HUD_DisclosureUpdateReport_4_0:FundSources/HUD_DisclosureUpdateReport_4_0:FundSource/HUD_DisclosureUpdateReport_4_0:GovernmentAgencyAddress/globLib:Province"
+                },
+                {
+                  "kind": "field",
+                  "id": "other-government-assistance-sources-agency-address-zip-code",
+                  "label": "Zip / Postal Code",
+                  "dat_field": "P2-1-2f",
+                  "required": false,
+                  "type": "Text input",
+                  "widget": "TextWidget",
+                  "help_text": "Enter the zip / postal code. This field is required if the country is the United States.",
+                  "constraints": "minLength 1, maxLength 30",
+                  "json_path": "other_government_assistance.sources[].agency_address.zip_code",
+                  "xml_path": "HUD_DisclosureUpdateReport_4_0:OtherGovFunds/HUD_DisclosureUpdateReport_4_0:FundSources/HUD_DisclosureUpdateReport_4_0:FundSource/HUD_DisclosureUpdateReport_4_0:GovernmentAgencyAddress/globLib:ZipPostalCode"
+                },
+                {
+                  "kind": "field",
+                  "id": "other-government-assistance-sources-agency-address-country",
+                  "label": "Country",
+                  "dat_field": "P2-1-2g",
+                  "required": "Conditional (when this government agency entry is supplied)",
+                  "type": "Dropdown",
+                  "widget": "SelectWidget",
+                  "help_text": "Select the country.",
+                  "constraints": "CountryCodeDataTypeV3 enumeration",
+                  "json_path": "other_government_assistance.sources[].agency_address.country",
+                  "xml_path": "HUD_DisclosureUpdateReport_4_0:OtherGovFunds/HUD_DisclosureUpdateReport_4_0:FundSources/HUD_DisclosureUpdateReport_4_0:FundSource/HUD_DisclosureUpdateReport_4_0:GovernmentAgencyAddress/globLib:Country"
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "id": "other-government-assistance-sources-type",
+              "label": "Type of Assistance",
+              "dat_field": "P2-1-3",
+              "required": "Conditional (when this government agency entry is supplied)",
+              "type": "Text input",
+              "widget": "TextWidget",
+              "help_text": "Enter the type of other government (e.g., loan, grant, loan insurance).",
+              "constraints": "minLength 1, maxLength 15",
+              "json_path": "other_government_assistance.sources[].type",
+              "xml_path": "HUD_DisclosureUpdateReport_4_0:OtherGovFunds/HUD_DisclosureUpdateReport_4_0:FundSources/HUD_DisclosureUpdateReport_4_0:FundSource/HUD_DisclosureUpdateReport_4_0:AssistanceType"
+            },
+            {
+              "kind": "field",
+              "id": "other-government-assistance-sources-amount",
+              "label": "Amount Requested/Provided",
+              "dat_field": "P2-1-4",
+              "required": "Conditional (when this government agency entry is supplied)",
+              "type": "Text input",
+              "widget": "TextWidget",
+              "help_text": "Enter the dollar amount of the other government assistance that is, or is expected to be, made available with respect to the project or activities for which the HUD assistance sought (applicants) or has been provided (recipients).",
+              "constraints": "maxLength 15, pattern ^\\d{1,12}([.]\\d{2})?$",
+              "json_path": "other_government_assistance.sources[].amount",
+              "xml_path": "HUD_DisclosureUpdateReport_4_0:OtherGovFunds/HUD_DisclosureUpdateReport_4_0:FundSources/HUD_DisclosureUpdateReport_4_0:FundSource/HUD_DisclosureUpdateReport_4_0:AssistanceAmount"
+            },
+            {
+              "kind": "field",
+              "id": "other-government-assistance-sources-expected-use",
+              "label": "Expected Uses of the Funds",
+              "dat_field": "P2-1-5",
+              "required": "Conditional (when this government agency entry is supplied)",
+              "type": "Text input",
+              "widget": "TextWidget",
+              "help_text": "Enter each reportable use of funds, must clearly identify the purpose to which they are to be put. Reasonable aggregations may be used, such as \"total structure\" to include a number of structural costs, such as roof, elevators, exterior masonry, etc.",
+              "constraints": "minLength 1, maxLength 80",
+              "json_path": "other_government_assistance.sources[].expected_use",
+              "xml_path": "HUD_DisclosureUpdateReport_4_0:OtherGovFunds/HUD_DisclosureUpdateReport_4_0:FundSources/HUD_DisclosureUpdateReport_4_0:FundSource/HUD_DisclosureUpdateReport_4_0:FundExpectedUse"
+            }
+          ]
+        },
+        {
+          "kind": "field",
+          "id": "other-government-assistance-additional-information",
+          "label": "Additional Information",
+          "dat_field": "P2-2",
+          "required": false,
+          "type": "Uploaded attachment ID (UUID string)",
+          "widget": "ApplicationAttachmentWidget",
+          "help_text": "Attach a file containing text providing additional information on Other Government Support.",
+          "constraints": "format uuid",
+          "json_path": "other_government_assistance.additional_information",
+          "xml_path": "HUD_DisclosureUpdateReport_4_0:OtherGovFunds/HUD_DisclosureUpdateReport_4_0:AdditionalInfo"
+        }
+      ]
+    },
+    {
+      "kind": "section",
+      "label": "Part III Interested Parties",
+      "children": [
+        {
+          "kind": "section",
+          "label": "Developers, Contractors, or Consultants",
+          "widget": "FieldListWidget",
+          "min_items": 0,
+          "max_items": 5,
+          "json_path": "interested_parties.organizations",
+          "xml_path": "HUD_DisclosureUpdateReport_4_0:InterestedParties1/HUD_DisclosureUpdateReport_4_0:InterestedParty",
+          "help_text": "1. All developers, contractors, or consultants involved in the application for assistance or in the planning, development, or implementation of the project or activity.\n\nAlphabetical list of all persons with a reportable financial interest in the project or activity (for individuals, give the last name first)",
+          "children": [
+            {
+              "kind": "field",
+              "id": "interested-parties-organizations-name",
+              "label": "Name",
+              "dat_field": "P3-1-4-1",
+              "required": "Conditional (when this organization entry is supplied)",
+              "type": "Text input",
+              "widget": "TextWidget",
+              "help_text": "Enter the full name. For individuals, give the last name first.",
+              "constraints": "minLength 1, maxLength 30",
+              "json_path": "interested_parties.organizations[].name",
+              "xml_path": "HUD_DisclosureUpdateReport_4_0:InterestedParties1/HUD_DisclosureUpdateReport_4_0:InterestedParty/HUD_DisclosureUpdateReport_4_0:InterestedPartyOrgName"
+            },
+            {
+              "kind": "field",
+              "id": "interested-parties-organizations-uei",
+              "label": "Unique Entity ID",
+              "dat_field": "P3-1-4-2",
+              "required": false,
+              "type": "Text input",
+              "widget": "TextWidget",
+              "help_text": "Enter the Unique Entity Identifier (UEI), for non-individuals, or city of residence, for individuals, for each organization and person listed. This field is optional.",
+              "constraints": "minLength 12, maxLength 12",
+              "json_path": "interested_parties.organizations[].uei",
+              "xml_path": "HUD_DisclosureUpdateReport_4_0:InterestedParties1/HUD_DisclosureUpdateReport_4_0:InterestedParty/HUD_DisclosureUpdateReport_4_0:InterestedPartyUEI"
+            },
+            {
+              "kind": "field",
+              "id": "interested-parties-organizations-participation-type",
+              "label": "Type of Participation in Project/Activity",
+              "dat_field": "P3-1-4-3",
+              "required": "Conditional (when this organization entry is supplied)",
+              "type": "Text input",
+              "widget": "TextWidget",
+              "help_text": "Enter the type of participation in the project or activity for each person listed: i.e. , the person’s specific role in the project or activity (e.g. contractor, consultant, planner, investor).",
+              "constraints": "minLength 1, maxLength 120",
+              "json_path": "interested_parties.organizations[].participation_type",
+              "xml_path": "HUD_DisclosureUpdateReport_4_0:InterestedParties1/HUD_DisclosureUpdateReport_4_0:InterestedParty/HUD_DisclosureUpdateReport_4_0:InterestedPartyPrtcptnType"
+            },
+            {
+              "kind": "field",
+              "id": "interested-parties-organizations-amount",
+              "label": "Financial Interest in Project/Activity ($)",
+              "dat_field": "P3-1-4-5",
+              "required": "Conditional (when this organization entry is supplied)",
+              "type": "Text input",
+              "widget": "TextWidget",
+              "help_text": "Enter the financial interest in the project or activity expressed as a dollar amount.",
+              "constraints": "maxLength 15, pattern ^\\d{1,12}([.]\\d{2})?$",
+              "json_path": "interested_parties.organizations[].amount",
+              "xml_path": "HUD_DisclosureUpdateReport_4_0:InterestedParties1/HUD_DisclosureUpdateReport_4_0:InterestedParty/HUD_DisclosureUpdateReport_4_0:InterestedPartyDollarAmount"
+            },
+            {
+              "kind": "field",
+              "id": "interested-parties-organizations-percent",
+              "label": "Financial Interest in Project/Activity (%)",
+              "dat_field": "P3-1-4-6",
+              "required": "Conditional (when this organization entry is supplied)",
+              "type": "Text input",
+              "widget": "TextWidget",
+              "help_text": "Enter the financial interest in the project or activity expressed as a percentage of the amount of the HUD assistance involved.",
+              "constraints": "maxLength 6, pattern ^(100([.]0{1,2})?|[0-9]{1,2}([.][0-9]{1,2})?)$",
+              "json_path": "interested_parties.organizations[].percent",
+              "xml_path": "HUD_DisclosureUpdateReport_4_0:InterestedParties1/HUD_DisclosureUpdateReport_4_0:InterestedParty/HUD_DisclosureUpdateReport_4_0:InterestedPartyFinancialPct"
+            }
+          ]
+        },
+        {
+          "kind": "section",
+          "label": "Other Persons with a Financial Interest",
+          "widget": "FieldListWidget",
+          "min_items": 0,
+          "max_items": 5,
+          "json_path": "interested_parties.persons",
+          "xml_path": "HUD_DisclosureUpdateReport_4_0:InterestedParties2/HUD_DisclosureUpdateReport_4_0:InterestedParty",
+          "help_text": "2. Any other person who has a financial interest in the project or activity for which the assistance is sought that exceeds $50,000 or 10 percent of the assistance (whichever is lower).\n\nAlphabetical list of all persons with a reportable financial interest in the project or activity (For individuals, give the last name first)",
+          "children": [
+            {
+              "kind": "field",
+              "id": "interested-parties-persons-name",
+              "label": "Name",
+              "dat_field": "P3-2-4-1",
+              "required": "Conditional (when this person entry is supplied)",
+              "type": "Text input",
+              "widget": "TextWidget",
+              "help_text": "Enter the full name. For individuals, give the last name first.",
+              "constraints": "minLength 1, maxLength 30",
+              "json_path": "interested_parties.persons[].name",
+              "xml_path": "HUD_DisclosureUpdateReport_4_0:InterestedParties2/HUD_DisclosureUpdateReport_4_0:InterestedParty/HUD_DisclosureUpdateReport_4_0:InterestedPartyOrgName"
+            },
+            {
+              "kind": "field",
+              "id": "interested-parties-persons-city",
+              "label": "City of Residence",
+              "dat_field": "P3-2-4-2",
+              "required": false,
+              "type": "Text input",
+              "widget": "TextWidget",
+              "help_text": "Enter the Unique Entity Identifier (UEI), for non-individuals, or city of residence, for individuals, for each organization and person listed. This field is optional.",
+              "constraints": "minLength 1, maxLength 35",
+              "json_path": "interested_parties.persons[].city",
+              "xml_path": "HUD_DisclosureUpdateReport_4_0:InterestedParties2/HUD_DisclosureUpdateReport_4_0:InterestedParty/HUD_DisclosureUpdateReport_4_0:InterestedPartyCity"
+            },
+            {
+              "kind": "field",
+              "id": "interested-parties-persons-participation-type",
+              "label": "Type of Participation in Project/Activity",
+              "dat_field": "P3-2-4-3",
+              "required": "Conditional (when this person entry is supplied)",
+              "type": "Text input",
+              "widget": "TextWidget",
+              "help_text": "Enter the type of participation in the project or activity for each person listed: i.e. , the person's specific role in the project or activity (e.g. contractor, consultant, planner, investor).",
+              "constraints": "minLength 1, maxLength 120",
+              "json_path": "interested_parties.persons[].participation_type",
+              "xml_path": "HUD_DisclosureUpdateReport_4_0:InterestedParties2/HUD_DisclosureUpdateReport_4_0:InterestedParty/HUD_DisclosureUpdateReport_4_0:InterestedPartyPrtcptnType"
+            },
+            {
+              "kind": "field",
+              "id": "interested-parties-persons-amount",
+              "label": "Financial Interest in Project/Activity ($)",
+              "dat_field": "P3-2-4-5",
+              "required": "Conditional (when this person entry is supplied)",
+              "type": "Text input",
+              "widget": "TextWidget",
+              "help_text": "Enter the financial interest in the project or activity expressed as a dollar amount.",
+              "constraints": "maxLength 15, pattern ^\\d{1,12}([.]\\d{2})?$",
+              "json_path": "interested_parties.persons[].amount",
+              "xml_path": "HUD_DisclosureUpdateReport_4_0:InterestedParties2/HUD_DisclosureUpdateReport_4_0:InterestedParty/HUD_DisclosureUpdateReport_4_0:InterestedPartyDollarAmount"
+            },
+            {
+              "kind": "field",
+              "id": "interested-parties-persons-percent",
+              "label": "Financial Interest in Project/Activity (%)",
+              "dat_field": "P3-2-4-6",
+              "required": "Conditional (when this person entry is supplied)",
+              "type": "Text input",
+              "widget": "TextWidget",
+              "help_text": "Enter the financial interest in the project or activity expressed as a percentage of the amount of the HUD assistance involved.",
+              "constraints": "maxLength 6, pattern ^(100([.]0{1,2})?|[0-9]{1,2}([.][0-9]{1,2})?)$",
+              "json_path": "interested_parties.persons[].percent",
+              "xml_path": "HUD_DisclosureUpdateReport_4_0:InterestedParties2/HUD_DisclosureUpdateReport_4_0:InterestedParty/HUD_DisclosureUpdateReport_4_0:InterestedPartyFinancialPct"
+            }
+          ]
+        },
+        {
+          "kind": "field",
+          "id": "interested-parties-additional-information",
+          "label": "Additional Information",
+          "dat_field": "P3-3",
+          "required": false,
+          "type": "Uploaded attachment ID (UUID string)",
+          "widget": "ApplicationAttachmentWidget",
+          "help_text": "Attach a file containing text providing additional information on Interested Parties.",
+          "constraints": "format uuid",
+          "json_path": "interested_parties.additional_information",
+          "xml_path": "HUD_DisclosureUpdateReport_4_0:AdditionalInfo1"
+        }
+      ]
+    },
+    {
+      "kind": "section",
+      "label": "Certification",
+      "children": [
+        {
+          "kind": "field",
+          "id": "signature",
+          "label": "Signature",
+          "dat_field": "P3-6",
+          "required": "No (completed by Grants.gov upon submission)",
+          "type": "Text (read-only)",
+          "help_text": "Completed by Grants.gov upon submission.",
+          "constraints": "minLength 1, maxLength 144",
+          "post_populated": "signature",
+          "json_path": "signature",
+          "xml_path": "HUD_DisclosureUpdateReport_4_0:ApplicantSignature"
+        },
+        {
+          "kind": "field",
+          "id": "date-signed",
+          "label": "Date",
+          "dat_field": "P3-7",
+          "required": "No (completed by Grants.gov upon submission)",
+          "type": "Date (read-only)",
+          "help_text": "Completed by Grants.gov upon submission.",
+          "constraints": "format date",
+          "post_populated": "current_date",
+          "json_path": "date_signed",
+          "xml_path": "HUD_DisclosureUpdateReport_4_0:ApplicantSignatureDate"
+        }
+      ]
+    },
+    {
+      "kind": "section",
+      "label": "Instructions",
+      "children": []
+    }
+  ]
 }
