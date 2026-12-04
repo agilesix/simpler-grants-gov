@@ -10,7 +10,7 @@
   "xsd_url": "https://apply07.grants.gov/apply/forms/schemas/ForeignDisclosure-V1.0.xsd",
   "dat_url": "https://apply07.grants.gov/apply/forms/sample/ForeignDisclosure-V1.0_F820.xls",
   "spec_id": "disclosure-of-foreign-relationships",
-  "description": "Disclose covered foreign relationships, investments and transfers for the applicant or awardee.",
+  "description": "Small businesses disclose foreign relationships connected to research and technology awards. Report covered funding, ownership, investments and business ties. If you can’t determine whether an investor has a covered foreign affiliation, explain what you know.",
   "notes": [
     "The saved application cover supplies the applicant name and identifier. Same-application population is tracked in #13631.",
     "Details apply only when the corresponding answer requires disclosure. For foreign affiliation, Yes and Unable to determine require details.",

@@ -15,7 +15,7 @@
   "pdf_url": "https://apply07.grants.gov/apply/forms/readonly/SFLLL_2_0-V2.0_F670.pdf",
   "xsd_url": "https://apply07.grants.gov/apply/forms/schemas/SFLLL_2_0-V2.0.xsd",
   "dat_url": "https://apply07.grants.gov/apply/forms/sample/SFLLL_2_0-V2.0_F670.xls",
-  "description": "Disclose lobbying activities for a covered federal action as a prime recipient or subawardee.",
+  "description": "Prime recipients and subawardees report lobbying related to a federal contract, grant or other covered action. Identify the federal action, the organization registered to lobby and the people who did the lobbying. If you’re reporting a material change, give the details of the earlier report.",
   "children": [
     {
       "kind": "section",
