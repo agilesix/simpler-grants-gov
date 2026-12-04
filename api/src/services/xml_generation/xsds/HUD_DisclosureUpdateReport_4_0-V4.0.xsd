@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:att="http://apply.grants.gov/system/Attachments-V1.0" xmlns:globLib="http://apply.grants.gov/system/GlobalLibrary-V2.0" xmlns:glob="http://apply.grants.gov/system/Global-V1.0" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:HUD_DisclosureUpdateReport_4_0="http://apply.grants.gov/forms/HUD_DisclosureUpdateReport_4_0-V4.0" targetNamespace="http://apply.grants.gov/forms/HUD_DisclosureUpdateReport_4_0-V4.0" elementFormDefault="qualified" attributeFormDefault="qualified" version="4.0">
+	<xs:import namespace="http://apply.grants.gov/system/Global-V1.0" schemaLocation="https://apply07.grants.gov/apply/system/schemas/Global-V1.0.xsd"/>
+	<xs:import namespace="http://apply.grants.gov/system/GlobalLibrary-V2.0" schemaLocation="https://apply07.grants.gov/apply/system/schemas/GlobalLibrary-V2.0.xsd"/>
+	<xs:import namespace="http://apply.grants.gov/system/Attachments-V1.0" schemaLocation="https://apply07.grants.gov/apply/system/schemas/Attachments-V1.0.xsd"/>
+	<xs:element name="HUD_DisclosureUpdateReport_4_0">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="ReportType">
+					<xs:simpleType>
+						<xs:restriction base="xs:string">
+							<xs:enumeration value="INITIAL"/>
+							<xs:enumeration value="UPDATE"/>
+						</xs:restriction>
+					</xs:simpleType>
+				</xs:element>
+				<xs:element name="SAMUEI" type="globLib:SAMUEIDataType"/>
+				<xs:element name="ApplicantInfo">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="ApplicantName" type="globLib:OrganizationNameDataType"/>
+							<xs:element name="ApplicantRecipientAddress" type="globLib:AddressDataTypeV3"/>
+							<xs:element name="ApplicantTelephoneNumber" type="globLib:TelephoneNumberDataType"/>
+							<xs:element name="ApplicantTaxIdentificationNmbr" type="globLib:EmployerIDDataType" minOccurs="0"/>
+							<xs:element name="ProgramName" type="globLib:ProgramActivityTitleDataType"/>
+							<xs:element name="RequestedFundingAmt" type="globLib:BudgetAmountDataType"/>
+							<xs:element name="ProjectName" type="globLib:ProjectNameDataType"/>
+							<xs:element name="ProjectAddress" type="globLib:AddressDataTypeV3"/>
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+				<xs:element name="ThresholdDeterminations">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="SpecificProjectIndicator" type="globLib:YesNoDataType"/>
+							<xs:element name="Excess200000Indicator" type="globLib:YesNoDataType"/>
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+				<xs:element name="OtherGovFunds" minOccurs="0">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="FundSources" minOccurs="0">
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="FundSource" type="HUD_DisclosureUpdateReport_4_0:ItemDataType" minOccurs="0" maxOccurs="2"/>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="AdditionalInfo" type="att:AttachedFileDataType" minOccurs="0"/>
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+				<xs:element name="InterestedParties1" minOccurs="0">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="InterestedParty" type="HUD_DisclosureUpdateReport_4_0:InterestedParties1DataType" minOccurs="0" maxOccurs="5"/>
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+				<xs:element name="InterestedParties2" minOccurs="0">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="InterestedParty" type="HUD_DisclosureUpdateReport_4_0:InterestedParties2DataType" minOccurs="0" maxOccurs="5"/>
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+				<xs:element name="AdditionalInfo1" type="att:AttachedFileDataType" minOccurs="0"/>
+				<xs:element name="ApplicantSignature" type="globLib:SignatureDataType"/>
+				<xs:element name="ApplicantSignatureDate" type="xs:date"/>
+			</xs:sequence>
+			<xs:attribute name="FormVersion" type="globLib:FormVersionDataType" use="required" fixed="4.0"/>
+		</xs:complexType>
+	</xs:element>
+	<xs:complexType name="ItemDataType">
+		<xs:sequence>
+			<xs:element name="GovernmentAgencyName" type="globLib:OrganizationNameDataType"/>
+			<xs:element name="GovernmentAgencyAddress" type="globLib:AddressDataTypeV3"/>
+			<xs:element name="AssistanceType">
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:minLength value="0"/>
+						<xs:maxLength value="15"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="AssistanceAmount" type="globLib:BudgetAmountDataType"/>
+			<xs:element name="FundExpectedUse">
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:minLength value="0"/>
+						<xs:maxLength value="80"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="InterestedParties1DataType">
+		<xs:sequence>
+			<xs:element name="InterestedPartyOrgName">
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:minLength value="0"/>
+						<xs:maxLength value="30"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="InterestedPartyUEI" type="globLib:SAMUEIDataType" minOccurs="0"/>
+			<xs:element name="InterestedPartyPrtcptnType" type="globLib:ProgramActivityTitleDataType"/>
+			<xs:element name="InterestedPartyFinancialPct" type="globLib:PercentageDecimalDataType"/>
+			<xs:element name="InterestedPartyDollarAmount" type="globLib:BudgetAmountDataType"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="InterestedParties2DataType">
+		<xs:sequence>
+			<xs:element name="InterestedPartyOrgName">
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:minLength value="0"/>
+						<xs:maxLength value="30"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="InterestedPartyCity" type="globLib:CityDataType" minOccurs="0"/>
+			<xs:element name="InterestedPartyPrtcptnType" type="globLib:ProgramActivityTitleDataType"/>
+			<xs:element name="InterestedPartyFinancialPct" type="globLib:PercentageDecimalDataType"/>
+			<xs:element name="InterestedPartyDollarAmount" type="globLib:BudgetAmountDataType"/>
+		</xs:sequence>
+	</xs:complexType>
+</xs:schema>

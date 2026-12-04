@@ -1,0 +1,33 @@
+{
+  "applicant": {
+    "uei": {
+      "gg_pre_population": {
+        "rule": "uei"
+      }
+    }
+  },
+  "other_government_assistance": {
+    "additional_information": {
+      "gg_validation": {
+        "rule": "attachment"
+      }
+    }
+  },
+  "interested_parties": {
+    "additional_information": {
+      "gg_validation": {
+        "rule": "attachment"
+      }
+    }
+  },
+  "signature": {
+    "gg_post_population": {
+      "rule": "signature"
+    }
+  },
+  "date_signed": {
+    "gg_post_population": {
+      "rule": "current_date"
+    }
+  }
+}

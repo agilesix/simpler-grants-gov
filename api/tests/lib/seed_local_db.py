@@ -834,6 +834,13 @@ def _build_custom_test_competitions(forms: dict[str, Form]) -> None:
             "640a6ea6-34ec-401a-8fa1-b5a7787d1fe7",
         ),
         (
+            "HUD_DisclosureUpdateReport_4_0_Generated",
+            "E2E-HUDDRG",
+            "HUD Applicant/Recipient Disclosure/Update Report (Generated)",
+            "e8e88c5e-ba77-461d-be8e-58f42cf4593a",
+            "e58d40e3-7145-4704-a54b-c4c0e2010e11",
+        ),
+        (
             "SF424_4_0",
             "E2E-SF424",
             "Application for Federal Assistance (SF-424)",

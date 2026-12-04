@@ -14,6 +14,7 @@ from .epa_key_contacts import EPA_KEY_CONTACT_v2_0
 from .epa_key_contacts_generated import FORM as EPAKeyContactsGenerated_v2_0
 from .foreign_relationships_generated import FORM as ForeignRelationshipsGenerated_v1_0
 from .gg_lobbying_form import GG_LobbyingForm_v1_1
+from .hud_disclosure_report_generated import FORM as HUDDisclosureReportGenerated_v4_0
 from .key_contacts import KeyContacts_v2_0
 from .key_contacts_generated import FORM as KeyContactsGenerated_v2_0
 from .nasa_pi_and_aor_generated import FORM as NasaPIAndAORGenerated_v1_0
@@ -107,6 +108,7 @@ _ALL_FORMS: list[Form] = [
     AD1049Generated_v2_0,
     AD1052Generated_v2_0,
     ForeignRelationshipsGenerated_v1_0,
+    HUDDisclosureReportGenerated_v4_0,
 ]
 
 # Forms generated from forms/specs that mirror a hand-written form still in _ALL_FORMS.
@@ -143,6 +145,7 @@ GENERATED_FORMS: list[Form] = [
     AD1049Generated_v2_0,
     AD1052Generated_v2_0,
     ForeignRelationshipsGenerated_v1_0,
+    HUDDisclosureReportGenerated_v4_0,
 ]
 
 

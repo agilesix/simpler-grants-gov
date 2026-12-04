@@ -16,6 +16,7 @@ from src.form_schema.forms import (
     EPAKeyContactsGenerated_v2_0,
     ForeignRelationshipsGenerated_v1_0,
     GG_LobbyingForm_v1_1,
+    HUDDisclosureReportGenerated_v4_0,
     KeyContacts_v2_0,
     KeyContactsGenerated_v2_0,
     NasaPIAndAORGenerated_v1_0,
@@ -334,6 +335,11 @@ def usda_ad_1052_generated_v2_0():
 @pytest.fixture(scope="session")
 def foreign_relationships_generated_v1_0():
     return setup_resolved_form(ForeignRelationshipsGenerated_v1_0)
+
+
+@pytest.fixture(scope="session")
+def hud_disclosure_report_generated_v4_0():
+    return setup_resolved_form(HUDDisclosureReportGenerated_v4_0)
 
 
 @pytest.fixture(scope="session")

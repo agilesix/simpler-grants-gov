@@ -22,6 +22,8 @@ import { FOREIGN_RELATIONSHIPS_GENERATED_OPPORTUNITY_DATA } from "tests/e2e/appl
 import { FOREIGN_RELATIONSHIPS_FORM_CONFIG } from "tests/e2e/apply/fixtures/foreign-relationships-field-definitions";
 import { GRANTSGOV_LOBBYING_OPPORTUNITY_DATA } from "tests/e2e/apply/fixtures/grantsgov-lobbying-data";
 import { GRANTSGOV_LOBBYING_FORM_CONFIG } from "tests/e2e/apply/fixtures/grantsgov-lobbying-field-definitions";
+import { HUD_DISCLOSURE_REPORT_GENERATED_OPPORTUNITY_DATA } from "tests/e2e/apply/fixtures/hud-disclosure-report-data";
+import { HUD_DISCLOSURE_REPORT_FORM_CONFIG } from "tests/e2e/apply/fixtures/hud-disclosure-report-field-definitions";
 import {
   KEY_CONTACTS_GENERATED_OPPORTUNITY_DATA,
   KEY_CONTACTS_OPPORTUNITY_DATA,
@@ -164,6 +166,7 @@ const PRINT_VIEW_FORM_DATA: PrintViewFormData[] = [
   USDA_AD_1049_GENERATED_OPPORTUNITY_DATA,
   USDA_AD_1052_GENERATED_OPPORTUNITY_DATA,
   FOREIGN_RELATIONSHIPS_GENERATED_OPPORTUNITY_DATA,
+  HUD_DISCLOSURE_REPORT_GENERATED_OPPORTUNITY_DATA,
 ];
 
 /**
@@ -215,6 +218,7 @@ const FORM_CONFIG_REGISTRY: Record<string, FillFormConfig> = {
   usdaAd1049Generated: USDA_AD_1049_FORM_CONFIG,
   usdaAd1052Generated: USDA_AD_1052_FORM_CONFIG,
   foreignRelationshipsGenerated: FOREIGN_RELATIONSHIPS_FORM_CONFIG,
+  hudDisclosureReportGenerated: HUD_DISCLOSURE_REPORT_FORM_CONFIG,
 };
 
 /**

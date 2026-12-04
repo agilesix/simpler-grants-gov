@@ -166,6 +166,11 @@ EXPECTED_FORM_DATA = {
         "omb_number": None,
         "expiration_date": "09/30/2025",
     },
+    806: {
+        "form_name": "HUD Applicant/Recipient Disclosure/Update Report",
+        "omb_number": "2501-0044",
+        "expiration_date": "02/28/2027",
+    },
     308: {
         "form_name": "NSF Suggested Reviewers",
         "omb_number": "3145-0058",
@@ -548,6 +553,19 @@ def test_usda_ad_1052_generated_v2_0(usda_ad_1052_generated_v2_0):
 
 def test_foreign_relationships_generated_v1_0(foreign_relationships_generated_v1_0):
     form = foreign_relationships_generated_v1_0
+    expected_values = EXPECTED_FORM_DATA.get(form.legacy_form_id)
+    assert form.form_name == expected_values["form_name"]
+    assert form.omb_number == expected_values["omb_number"]
+    assert (
+        form.expiration_date
+        == datetime.strptime(expected_values["expiration_date"], "%m/%d/%Y").date()
+    )
+    assert form.sgg_version == "1.0"
+    assert form.form_instruction_id is not None
+
+
+def test_hud_disclosure_report_generated_v4_0(hud_disclosure_report_generated_v4_0):
+    form = hud_disclosure_report_generated_v4_0
     expected_values = EXPECTED_FORM_DATA.get(form.legacy_form_id)
     assert form.form_name == expected_values["form_name"]
     assert form.omb_number == expected_values["omb_number"]

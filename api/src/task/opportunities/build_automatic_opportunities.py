@@ -42,6 +42,7 @@ from src.form_schema.forms import (
     EPAKeyContactsGenerated_v2_0,
     ForeignRelationshipsGenerated_v1_0,
     GG_LobbyingForm_v1_1,
+    HUDDisclosureReportGenerated_v4_0,
     KeyContacts_v2_0,
     KeyContactsGenerated_v2_0,
     NasaPIAndAORGenerated_v1_0,
@@ -849,6 +850,12 @@ class BuildAutomaticOpportunitiesTask(Task):
                 "Disclosure of Foreign Relationships (Generated)",
                 ForeignRelationshipsGenerated_v1_0.form_id,
                 "35c1a802-1eca-4df3-86f8-d192b1428856",
+            ),
+            (
+                "E2E-HUDDRG",
+                "HUD Applicant/Recipient Disclosure/Update Report (Generated)",
+                HUDDisclosureReportGenerated_v4_0.form_id,
+                "e8e88c5e-ba77-461d-be8e-58f42cf4593a",
             ),
             (
                 "E2E-SF424",

@@ -1,0 +1,248 @@
+{
+  "format": "xml-mapping",
+  "namespaces": {
+    "default": "http://apply.grants.gov/forms/HUD_DisclosureUpdateReport_4_0-V4.0",
+    "HUD_DisclosureUpdateReport_4_0": "http://apply.grants.gov/forms/HUD_DisclosureUpdateReport_4_0-V4.0",
+    "globLib": "http://apply.grants.gov/system/GlobalLibrary-V2.0",
+    "att": "http://apply.grants.gov/system/Attachments-V1.0"
+  },
+  "xsd_url": "https://apply07.grants.gov/apply/forms/schemas/HUD_DisclosureUpdateReport_4_0-V4.0.xsd",
+  "root": {
+    "HUD_DisclosureUpdateReport_4_0": {
+      "@HUD_DisclosureUpdateReport_4_0:FormVersion": {
+        "$const": "4.0"
+      },
+      "ReportType": {
+        "$field": "report_type"
+      },
+      "SAMUEI": {
+        "$field": "applicant.uei"
+      },
+      "ApplicantInfo": {
+        "ApplicantName": {
+          "$field": "applicant.name"
+        },
+        "ApplicantRecipientAddress": {
+          "globLib:Street1": {
+            "$field": "applicant.address.street1"
+          },
+          "globLib:Street2": {
+            "$field": "applicant.address.street2"
+          },
+          "globLib:City": {
+            "$field": "applicant.address.city"
+          },
+          "globLib:County": {
+            "$field": "applicant.address.county"
+          },
+          "globLib:State": {
+            "$field": "applicant.address.state"
+          },
+          "globLib:Province": {
+            "$field": "applicant.address.province"
+          },
+          "globLib:ZipPostalCode": {
+            "$field": "applicant.address.zip_code"
+          },
+          "globLib:Country": {
+            "$field": "applicant.address.country"
+          }
+        },
+        "ApplicantTelephoneNumber": {
+          "$field": "applicant.phone"
+        },
+        "ApplicantTaxIdentificationNmbr": {
+          "$field": "applicant.ein"
+        },
+        "ProgramName": {
+          "$field": "project.program_name"
+        },
+        "RequestedFundingAmt": {
+          "$transform": {
+            "name": "currency_format",
+            "value": {
+              "$field": "project.requested_amount"
+            }
+          }
+        },
+        "ProjectName": {
+          "$field": "project.name"
+        },
+        "ProjectAddress": {
+          "globLib:Street1": {
+            "$field": "project.address.street1"
+          },
+          "globLib:Street2": {
+            "$field": "project.address.street2"
+          },
+          "globLib:City": {
+            "$field": "project.address.city"
+          },
+          "globLib:County": {
+            "$field": "project.address.county"
+          },
+          "globLib:State": {
+            "$field": "project.address.state"
+          },
+          "globLib:Province": {
+            "$field": "project.address.province"
+          },
+          "globLib:ZipPostalCode": {
+            "$field": "project.address.zip_code"
+          },
+          "globLib:Country": {
+            "$field": "project.address.country"
+          }
+        }
+      },
+      "ThresholdDeterminations": {
+        "SpecificProjectIndicator": {
+          "$transform": {
+            "name": "boolean_to_yes_no",
+            "value": {
+              "$field": "thresholds.specific_project"
+            }
+          }
+        },
+        "Excess200000Indicator": {
+          "$transform": {
+            "name": "boolean_to_yes_no",
+            "value": {
+              "$field": "thresholds.exceeds200000"
+            }
+          }
+        }
+      },
+      "OtherGovFunds": {
+        "FundSources": {
+          "FundSource": {
+            "$each": {
+              "items": {
+                "$field": "other_government_assistance.sources"
+              },
+              "map": {
+                "GovernmentAgencyName": {
+                  "$field": "agency_name"
+                },
+                "GovernmentAgencyAddress": {
+                  "globLib:Street1": {
+                    "$field": "agency_address.street1"
+                  },
+                  "globLib:Street2": {
+                    "$field": "agency_address.street2"
+                  },
+                  "globLib:City": {
+                    "$field": "agency_address.city"
+                  },
+                  "globLib:County": {
+                    "$field": "agency_address.county"
+                  },
+                  "globLib:State": {
+                    "$field": "agency_address.state"
+                  },
+                  "globLib:Province": {
+                    "$field": "agency_address.province"
+                  },
+                  "globLib:ZipPostalCode": {
+                    "$field": "agency_address.zip_code"
+                  },
+                  "globLib:Country": {
+                    "$field": "agency_address.country"
+                  }
+                },
+                "AssistanceType": {
+                  "$field": "type"
+                },
+                "AssistanceAmount": {
+                  "$transform": {
+                    "name": "currency_format",
+                    "value": {
+                      "$field": "amount"
+                    }
+                  }
+                },
+                "FundExpectedUse": {
+                  "$field": "expected_use"
+                }
+              }
+            }
+          }
+        },
+        "AdditionalInfo": {
+          "$attachment": "other_government_assistance.additional_information"
+        }
+      },
+      "InterestedParties1": {
+        "InterestedParty": {
+          "$each": {
+            "items": {
+              "$field": "interested_parties.organizations"
+            },
+            "map": {
+              "InterestedPartyOrgName": {
+                "$field": "name"
+              },
+              "InterestedPartyUEI": {
+                "$field": "uei"
+              },
+              "InterestedPartyPrtcptnType": {
+                "$field": "participation_type"
+              },
+              "InterestedPartyFinancialPct": {
+                "$field": "percent"
+              },
+              "InterestedPartyDollarAmount": {
+                "$transform": {
+                  "name": "currency_format",
+                  "value": {
+                    "$field": "amount"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "InterestedParties2": {
+        "InterestedParty": {
+          "$each": {
+            "items": {
+              "$field": "interested_parties.persons"
+            },
+            "map": {
+              "InterestedPartyOrgName": {
+                "$field": "name"
+              },
+              "InterestedPartyCity": {
+                "$field": "city"
+              },
+              "InterestedPartyPrtcptnType": {
+                "$field": "participation_type"
+              },
+              "InterestedPartyFinancialPct": {
+                "$field": "percent"
+              },
+              "InterestedPartyDollarAmount": {
+                "$transform": {
+                  "name": "currency_format",
+                  "value": {
+                    "$field": "amount"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "AdditionalInfo1": {
+        "$attachment": "interested_parties.additional_information"
+      },
+      "ApplicantSignature": {
+        "$field": "signature"
+      },
+      "ApplicantSignatureDate": {
+        "$field": "date_signed"
+      }
+    }
+  }
+}

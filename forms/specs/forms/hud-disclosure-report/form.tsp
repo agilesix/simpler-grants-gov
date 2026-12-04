@@ -15,6 +15,10 @@ namespace Forms.HUDDisclosureReport;
 
 // The data only: how an applicant is shown it is `HUDDisclosureReportLayout`, in layout.tsp.
 /** HUD Applicant/Recipient Disclosure/Update Report (HUD-2880), Grants.gov version 4.0. */
+@Sgg.sync(#{
+  instructions: "e9975d78-7ec0-4fe1-a152-028f7cbd72b6",
+  xml: "mapping",
+})
 @Meta.form(#{
   id: "hud-disclosure-report",
   formName: "HUD Applicant/Recipient Disclosure/Update Report",

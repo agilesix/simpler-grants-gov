@@ -1,0 +1,1093 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "report_type": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/ReportType"
+        }
+      ],
+      "description": "Select the box that indicates if it is the first (Initial) disclosure report submitted by applicant/recipient or an update to a previously submitted report.",
+      "title": "Report Type"
+    },
+    "applicant": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/Applicant"
+        }
+      ],
+      "properties": {
+        "uei": {
+          "readOnly": true
+        }
+      }
+    },
+    "project": {
+      "$ref": "#/$defs/Project"
+    },
+    "thresholds": {
+      "$ref": "#/$defs/Thresholds"
+    },
+    "other_government_assistance": {
+      "$ref": "#/$defs/OtherGovernmentAssistance"
+    },
+    "interested_parties": {
+      "$ref": "#/$defs/InterestedParties"
+    },
+    "signature": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/certification.signature"
+        }
+      ],
+      "description": "Completed by Grants.gov upon submission.",
+      "title": "Signature",
+      "readOnly": true
+    },
+    "date_signed": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/certification.date-signed"
+        }
+      ],
+      "description": "Completed by Grants.gov upon submission.",
+      "title": "Date",
+      "readOnly": true
+    }
+  },
+  "required": [
+    "report_type",
+    "applicant",
+    "project",
+    "thresholds"
+  ],
+  "examples": [
+    {
+      "report_type": "UPDATE",
+      "applicant": {
+        "uei": "ABCDEFGHJKLM",
+        "name": "Riverside Housing Authority",
+        "address": {
+          "street1": "200 Main Street",
+          "city": "Dayton",
+          "county": "Montgomery",
+          "state": "OH: Ohio",
+          "zip_code": "45402",
+          "country": "USA: UNITED STATES"
+        },
+        "phone": "937-555-0100",
+        "ein": "311234567"
+      },
+      "project": {
+        "program_name": "HOME Investment Partnerships Program",
+        "requested_amount": "1250000.00",
+        "name": "RFP No. 2027-14 Riverfront Apartments",
+        "address": {
+          "street1": "10 River Road",
+          "street2": "Building B",
+          "city": "Dayton",
+          "state": "OH: Ohio",
+          "zip_code": "45402",
+          "country": "USA: UNITED STATES"
+        }
+      },
+      "thresholds": {
+        "specific_project": true,
+        "exceeds200000": true
+      },
+      "other_government_assistance": {
+        "sources": [
+          {
+            "agency_name": "Ohio Housing Finance Agency",
+            "agency_address": {
+              "street1": "2000 Broad Street",
+              "city": "Columbus",
+              "state": "OH: Ohio",
+              "zip_code": "43215",
+              "country": "USA: UNITED STATES"
+            },
+            "type": "Tax credit",
+            "amount": "800000.00",
+            "expected_use": "Total structure"
+          }
+        ]
+      },
+      "interested_parties": {
+        "organizations": [
+          {
+            "name": "Miami Valley Builders LLC",
+            "uei": "MNPQRSTUVWXY",
+            "participation_type": "Contractor",
+            "amount": "900000.00",
+            "percent": "72"
+          }
+        ],
+        "persons": [
+          {
+            "name": "Okafor, Grace",
+            "city": "Dayton",
+            "participation_type": "Investor",
+            "amount": "60000.00",
+            "percent": "4.8"
+          }
+        ]
+      }
+    },
+    {
+      "report_type": "INITIAL",
+      "applicant": {
+        "uei": "ABCDEFGHJKLM",
+        "name": "Riverside Housing Authority",
+        "address": {
+          "street1": "200 Main Street",
+          "city": "Dayton",
+          "county": "Montgomery",
+          "state": "OH: Ohio",
+          "zip_code": "45402",
+          "country": "USA: UNITED STATES"
+        },
+        "phone": "937-555-0100",
+        "ein": "311234567"
+      },
+      "project": {
+        "program_name": "Community Development Block Grant",
+        "requested_amount": "150000.00",
+        "name": "Eastside Senior Center Repairs",
+        "address": {
+          "street1": "45 Oak Avenue",
+          "city": "Dayton",
+          "state": "OH: Ohio",
+          "zip_code": "45403",
+          "country": "USA: UNITED STATES"
+        }
+      },
+      "thresholds": {
+        "specific_project": true,
+        "exceeds200000": false
+      }
+    }
+  ],
+  "description": "HUD Applicant/Recipient Disclosure/Update Report (HUD-2880), Grants.gov version 4.0.",
+  "$defs": {
+    "ReportType": {
+      "type": "string",
+      "enum": [
+        "INITIAL",
+        "UPDATE"
+      ],
+      "description": "Whether this is the first report or an update."
+    },
+    "Applicant": {
+      "type": "object",
+      "properties": {
+        "uei": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/organization.uei"
+            }
+          ],
+          "description": "UEI of the applicant organization. This field is pre-populated from the Application cover sheet.",
+          "title": "UEI Number",
+          "readOnly": true
+        },
+        "name": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/organization.name"
+            }
+          ],
+          "title": "Applicant Name"
+        },
+        "address": {
+          "$ref": "#/$defs/types.address"
+        },
+        "phone": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/types.contact-info.phone-number"
+            }
+          ],
+          "title": "Phone"
+        },
+        "ein": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/organization.ein"
+            }
+          ],
+          "title": "2. Employer ID Number (do not include individual social security numbers)"
+        }
+      },
+      "required": [
+        "uei",
+        "name",
+        "address",
+        "phone"
+      ],
+      "description": "The applicant or recipient.",
+      "title": "Applicant/Recipient"
+    },
+    "Project": {
+      "type": "object",
+      "properties": {
+        "program_name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Enter the formal name of the HUD program under which the assistance is requested.",
+          "title": "3. HUD Program Name"
+        },
+        "requested_amount": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/types.budget-amount"
+            }
+          ],
+          "description": "Enter the dollar amount of HUD assistance requested or received.",
+          "title": "4. Amount of HUD Assistance Requested/Received"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Enter a description that identifies the project for which assistance is sought. For existing projects, it is recommended to begin with the most appropriate government identifying number (e.g., RFP number, IFB number, grant announcement number, or grant, contract, or loan number). This field is required.",
+          "title": "Project Name"
+        },
+        "address": {
+          "$ref": "#/$defs/types.address"
+        }
+      },
+      "required": [
+        "program_name",
+        "requested_amount",
+        "name",
+        "address"
+      ],
+      "description": "The project or activity the HUD assistance is for.",
+      "title": "Project"
+    },
+    "Thresholds": {
+      "type": "object",
+      "properties": {
+        "specific_project": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/types.yes-no"
+            }
+          ],
+          "description": "Select Yes or No to indicate if the application is for a specific project or activity.",
+          "title": "1. Are you applying for assistance for a specific project or activity? These terms do not include formula grants, such as public housing operating subsidy or CDBG block grants. For further information see 24 CFR Sec. 4.3."
+        },
+        "exceeds200000": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/types.yes-no"
+            }
+          ],
+          "description": "Select Yes or No to indicate if the funding amount requested or received during a fiscal year is in excess of $200,000.",
+          "title": "2. Have you received or do you expect to receive assistance within the jurisdiction of the Department (HUD), involving the project or activity in this application, in excess of $200,000 during this fiscal year (Oct. 1-Sep. 30)? For further information, see 24 CFR 4.9."
+        }
+      },
+      "required": [
+        "specific_project",
+        "exceeds200000"
+      ],
+      "description": "Part I's two questions. A No to either means Parts II and III can be left blank.",
+      "title": "Threshold Determinations"
+    },
+    "FundSource": {
+      "type": "object",
+      "properties": {
+        "agency_name": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/organization.name"
+            }
+          ],
+          "description": "Enter the name of the other government agency (federal, state, local) that is or expected to make available assistance to the project or activity.",
+          "title": "Government Agency Name"
+        },
+        "agency_address": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/types.address"
+            }
+          ],
+          "title": "Government Agency Address"
+        },
+        "type": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 15,
+          "description": "Enter the type of other government (e.g., loan, grant, loan insurance).",
+          "title": "Type of Assistance"
+        },
+        "amount": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/types.budget-amount"
+            }
+          ],
+          "description": "Enter the dollar amount of the other government assistance that is, or is expected to be, made available with respect to the project or activities for which the HUD assistance sought (applicants) or has been provided (recipients).",
+          "title": "Amount Requested/Provided"
+        },
+        "expected_use": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Enter each reportable use of funds, must clearly identify the purpose to which they are to be put. Reasonable aggregations may be used, such as \"total structure\" to include a number of structural costs, such as roof, elevators, exterior masonry, etc.",
+          "title": "Expected Uses of the Funds"
+        }
+      },
+      "required": [
+        "agency_name",
+        "agency_address",
+        "type",
+        "amount",
+        "expected_use"
+      ],
+      "description": "One other government agency that provides, or is expected to provide, assistance."
+    },
+    "OtherGovernmentAssistance": {
+      "type": "object",
+      "properties": {
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/FundSource"
+          },
+          "maxItems": 2
+        },
+        "additional_information": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/types.attachment"
+            }
+          ],
+          "description": "Attach a file containing text providing additional information on Other Government Support.",
+          "title": "Additional Information"
+        }
+      },
+      "description": "Part II: other government assistance, and the expected sources and uses of funds."
+    },
+    "PartyName": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 30,
+      "description": "Enter the full name. For individuals, give the last name first."
+    },
+    "ParticipationType": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120,
+      "description": "Enter the type of participation in the project or activity: the person's specific role (e.g. contractor, consultant, planner, investor)."
+    },
+    "Percentage": {
+      "type": "string",
+      "maxLength": 6,
+      "pattern": "^(100([.]0{1,2})?|[0-9]{1,2}([.][0-9]{1,2})?)$",
+      "description": "Enter the financial interest in the project or activity expressed as a percentage of the amount of the HUD assistance involved."
+    },
+    "InterestedOrganization": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/PartyName"
+            }
+          ],
+          "title": "Name"
+        },
+        "uei": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/organization.uei"
+            }
+          ],
+          "description": "Enter the Unique Entity Identifier (UEI), for non-individuals, or city of residence, for individuals, for each organization and person listed. This field is optional.",
+          "title": "Unique Entity ID"
+        },
+        "participation_type": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/ParticipationType"
+            }
+          ],
+          "description": "Enter the type of participation in the project or activity for each person listed: i.e. , the person’s specific role in the project or activity (e.g. contractor, consultant, planner, investor).",
+          "title": "Type of Participation in Project/Activity"
+        },
+        "amount": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/types.budget-amount"
+            }
+          ],
+          "description": "Enter the financial interest in the project or activity expressed as a dollar amount.",
+          "title": "Financial Interest in Project/Activity ($)"
+        },
+        "percent": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/Percentage"
+            }
+          ],
+          "title": "Financial Interest in Project/Activity (%)"
+        }
+      },
+      "required": [
+        "name",
+        "participation_type",
+        "amount",
+        "percent"
+      ],
+      "description": "A developer, contractor, or consultant involved in the application or the project."
+    },
+    "InterestedPerson": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/PartyName"
+            }
+          ],
+          "title": "Name"
+        },
+        "city": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/types.address.city"
+            }
+          ],
+          "description": "Enter the Unique Entity Identifier (UEI), for non-individuals, or city of residence, for individuals, for each organization and person listed. This field is optional.",
+          "title": "City of Residence"
+        },
+        "participation_type": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/ParticipationType"
+            }
+          ],
+          "description": "Enter the type of participation in the project or activity for each person listed: i.e. , the person's specific role in the project or activity (e.g. contractor, consultant, planner, investor).",
+          "title": "Type of Participation in Project/Activity"
+        },
+        "amount": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/types.budget-amount"
+            }
+          ],
+          "description": "Enter the financial interest in the project or activity expressed as a dollar amount.",
+          "title": "Financial Interest in Project/Activity ($)"
+        },
+        "percent": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/Percentage"
+            }
+          ],
+          "title": "Financial Interest in Project/Activity (%)"
+        }
+      },
+      "required": [
+        "name",
+        "participation_type",
+        "amount",
+        "percent"
+      ],
+      "description": "Any other person whose financial interest exceeds $50,000 or 10 percent of the assistance."
+    },
+    "InterestedParties": {
+      "type": "object",
+      "properties": {
+        "organizations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/InterestedOrganization"
+          },
+          "maxItems": 5
+        },
+        "persons": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/InterestedPerson"
+          },
+          "maxItems": 5
+        },
+        "additional_information": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/types.attachment"
+            }
+          ],
+          "description": "Attach a file containing text providing additional information on Interested Parties.",
+          "title": "Additional Information"
+        }
+      },
+      "description": "Part III: the people and organizations with a financial interest in the project."
+    },
+    "certification.signature": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 144,
+      "description": "The signer's name, completed upon submission.",
+      "title": "Signature"
+    },
+    "certification.date-signed": {
+      "type": "string",
+      "format": "date",
+      "description": "The date signed, completed upon submission.",
+      "title": "Date Signed"
+    },
+    "organization.uei": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 12,
+      "description": "Enter the organization's Unique Entity Identifier (UEI) from SAM.gov.",
+      "title": "Organization UEI"
+    },
+    "organization.name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60,
+      "description": "Enter the legal name of the organization.",
+      "title": "Organization Name"
+    },
+    "types.address": {
+      "type": "object",
+      "properties": {
+        "street1": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/types.address.street-1"
+            }
+          ],
+          "description": "Enter the first line of the street address.",
+          "title": "Street 1"
+        },
+        "street2": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/types.address.street-2"
+            }
+          ],
+          "description": "Enter the second line of the street address.",
+          "title": "Street 2"
+        },
+        "city": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/types.address.city"
+            }
+          ],
+          "description": "Enter the city.",
+          "title": "City"
+        },
+        "county": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/types.address.county"
+            }
+          ],
+          "description": "Enter the county or parish.",
+          "title": "County/Parish"
+        },
+        "state": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/StateCode"
+            }
+          ],
+          "description": "Select the state. This field is required if the country is the United States.",
+          "title": "State"
+        },
+        "province": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/types.address.province"
+            }
+          ],
+          "description": "Enter the province.",
+          "title": "Province"
+        },
+        "country": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/CountryCode"
+            }
+          ],
+          "description": "Select the country.",
+          "title": "Country"
+        },
+        "zip_code": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/types.address.zip-code"
+            }
+          ],
+          "description": "Enter the zip / postal code. This field is required if the country is the United States.",
+          "title": "Zip / Postal Code"
+        }
+      },
+      "required": [
+        "street1",
+        "city",
+        "country"
+      ],
+      "description": "Enter an address.",
+      "title": "Address",
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "country": {
+                "const": "USA: UNITED STATES"
+              }
+            },
+            "required": [
+              "country"
+            ]
+          },
+          "then": {
+            "required": [
+              "zip_code"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "country": {
+                "const": "USA: UNITED STATES"
+              }
+            },
+            "required": [
+              "country"
+            ]
+          },
+          "then": {
+            "required": [
+              "state"
+            ]
+          }
+        }
+      ]
+    },
+    "StateCode": {
+      "type": "string",
+      "enum": [
+        "AL: Alabama",
+        "AK: Alaska",
+        "AZ: Arizona",
+        "AR: Arkansas",
+        "CA: California",
+        "CO: Colorado",
+        "CT: Connecticut",
+        "DE: Delaware",
+        "DC: District of Columbia",
+        "FL: Florida",
+        "GA: Georgia",
+        "HI: Hawaii",
+        "ID: Idaho",
+        "IL: Illinois",
+        "IN: Indiana",
+        "IA: Iowa",
+        "KS: Kansas",
+        "KY: Kentucky",
+        "LA: Louisiana",
+        "ME: Maine",
+        "MD: Maryland",
+        "MA: Massachusetts",
+        "MI: Michigan",
+        "MN: Minnesota",
+        "MS: Mississippi",
+        "MO: Missouri",
+        "MT: Montana",
+        "NE: Nebraska",
+        "NV: Nevada",
+        "NH: New Hampshire",
+        "NJ: New Jersey",
+        "NM: New Mexico",
+        "NY: New York",
+        "NC: North Carolina",
+        "ND: North Dakota",
+        "OH: Ohio",
+        "OK: Oklahoma",
+        "OR: Oregon",
+        "PA: Pennsylvania",
+        "RI: Rhode Island",
+        "SC: South Carolina",
+        "SD: South Dakota",
+        "TN: Tennessee",
+        "TX: Texas",
+        "UT: Utah",
+        "VT: Vermont",
+        "VA: Virginia",
+        "WA: Washington",
+        "WV: West Virginia",
+        "WI: Wisconsin",
+        "WY: Wyoming",
+        "AS: American Samoa",
+        "FM: Federated States of Micronesia",
+        "GU: Guam",
+        "MH: Marshall Islands",
+        "MP: Northern Mariana Islands",
+        "PW: Palau",
+        "PR: Puerto Rico",
+        "VI: Virgin Islands",
+        "FQ: Baker Island",
+        "HQ: Howland Island",
+        "DQ: Jarvis Island",
+        "JQ: Johnston Atoll",
+        "KQ: Kingman Reef",
+        "MQ: Midway Islands",
+        "BQ: Navassa Island",
+        "LQ: Palmyra Atoll",
+        "WQ: Wake Island",
+        "AA: Armed Forces Americas (except Canada)",
+        "AE: Armed Forces Europe, the Middle East, and Canada",
+        "AP: Armed Forces Pacific"
+      ],
+      "description": "US State or Territory Code",
+      "title": "State"
+    },
+    "CountryCode": {
+      "type": "string",
+      "enum": [
+        "AFG: AFGHANISTAN",
+        "XQZ: AKROTIRI",
+        "ALB: ALBANIA",
+        "DZA: ALGERIA",
+        "AND: ANDORRA",
+        "AGO: ANGOLA",
+        "AIA: ANGUILLA",
+        "ATA: ANTARCTICA",
+        "ATG: ANTIGUA AND BARBUDA",
+        "ARG: ARGENTINA",
+        "ARM: ARMENIA",
+        "ABW: ARUBA",
+        "XAC: ASHMORE AND CARTIER ISLANDS",
+        "AUS: AUSTRALIA",
+        "AUT: AUSTRIA",
+        "AZE: AZERBAIJAN",
+        "BHS: BAHAMAS, THE",
+        "BHR: BAHRAIN",
+        "BGD: BANGLADESH",
+        "BRB: BARBADOS",
+        "XBI: BASSAS DA INDIA",
+        "BLR: BELARUS",
+        "BEL: BELGIUM",
+        "BLZ: BELIZE",
+        "BEN: BENIN",
+        "BMU: BERMUDA",
+        "BTN: BHUTAN",
+        "BOL: BOLIVIA",
+        "BES: BONAIRE, SINT EUSTATIUS, AND SABA",
+        "BIH: BOSNIA AND HERZEGOVINA",
+        "BWA: BOTSWANA",
+        "BVT: BOUVET ISLAND",
+        "BRA: BRAZIL",
+        "IOT: BRITISH INDIAN OCEAN TERRITORY",
+        "BRN: BRUNEI",
+        "BGR: BULGARIA",
+        "BFA: BURKINA FASO",
+        "MMR: BURMA",
+        "BDI: BURUNDI",
+        "CPV: CABO VERDE",
+        "KHM: CAMBODIA",
+        "CMR: CAMEROON",
+        "CAN: CANADA",
+        "CYM: CAYMAN ISLANDS",
+        "CAF: CENTRAL AFRICAN REPUBLIC",
+        "TCD: CHAD",
+        "CHL: CHILE",
+        "CHN: CHINA",
+        "CXR: CHRISTMAS ISLAND",
+        "CPT: CLIPPERTON ISLAND",
+        "CCK: COCOS (KEELING) ISLANDS",
+        "COL: COLOMBIA",
+        "COM: COMOROS",
+        "COG: CONGO (BRAZZAVILLE)",
+        "COD: CONGO (KINSHASA)",
+        "COK: COOK ISLANDS",
+        "XCS: CORAL SEA ISLANDS",
+        "CRI: COSTA RICA",
+        "CIV: CÔTE D’IVOIRE",
+        "HRV: CROATIA",
+        "CUB: CUBA",
+        "CUW: CURAÇAO",
+        "CYP: CYPRUS",
+        "CZE: CZECHIA",
+        "DNK: DENMARK",
+        "XXD: DHEKELIA",
+        "DGA: DIEGO GARCIA",
+        "DJI: DJIBOUTI",
+        "DMA: DOMINICA",
+        "DOM: DOMINICAN REPUBLIC",
+        "ECU: ECUADOR",
+        "EGY: EGYPT",
+        "SLV: EL SALVADOR",
+        "XAZ: ENTITY 1",
+        "XCR: ENTITY 2",
+        "XCY: ENTITY 3",
+        "XKM: ENTITY 4",
+        "XKN: ENTITY 5",
+        "AX3: ENTITY 6",
+        "GNQ: EQUATORIAL GUINEA",
+        "ERI: ERITREA",
+        "EST: ESTONIA",
+        "SWZ: ESWATINI",
+        "ETH: ETHIOPIA",
+        "XEU: EUROPA ISLAND",
+        "FLK: FALKLAND ISLANDS (ISLAS MALVINAS)",
+        "FRO: FAROE ISLANDS",
+        "FJI: FIJI",
+        "FIN: FINLAND",
+        "FRA: FRANCE",
+        "GUF: FRENCH GUIANA",
+        "PYF: FRENCH POLYNESIA",
+        "ATF: FRENCH SOUTHERN AND ANTARCTIC LANDS",
+        "GAB: GABON",
+        "GMB: GAMBIA, THE",
+        "XGZ: GAZA STRIP",
+        "GEO: GEORGIA",
+        "DEU: GERMANY",
+        "GHA: GHANA",
+        "GIB: GIBRALTAR",
+        "XGL: GLORIOSO ISLANDS",
+        "GRC: GREECE",
+        "GRL: GREENLAND",
+        "GRD: GRENADA",
+        "GLP: GUADELOUPE",
+        "GTM: GUATEMALA",
+        "GGY: GUERNSEY",
+        "GIN: GUINEA",
+        "GNB: GUINEA-BISSAU",
+        "GUY: GUYANA",
+        "HTI: HAITI",
+        "HMD: HEARD ISLAND AND MCDONALD ISLANDS",
+        "HND: HONDURAS",
+        "HKG: HONG KONG",
+        "HUN: HUNGARY",
+        "ISL: ICELAND",
+        "IND: INDIA",
+        "IDN: INDONESIA",
+        "IRN: IRAN",
+        "IRQ: IRAQ",
+        "IRL: IRELAND",
+        "IMN: ISLE OF MAN",
+        "ISR: ISRAEL",
+        "ITA: ITALY",
+        "JAM: JAMAICA",
+        "XJM: JAN MAYEN",
+        "JPN: JAPAN",
+        "JEY: JERSEY",
+        "JOR: JORDAN",
+        "XJN: JUAN DE NOVA ISLAND",
+        "KAZ: KAZAKHSTAN",
+        "KEN: KENYA",
+        "KIR: KIRIBATI",
+        "PRK: KOREA, NORTH",
+        "KOR: KOREA, SOUTH",
+        "XKS: KOSOVO",
+        "KWT: KUWAIT",
+        "KGZ: KYRGYZSTAN",
+        "LAO: LAOS",
+        "LVA: LATVIA",
+        "LBN: LEBANON",
+        "LSO: LESOTHO",
+        "LBR: LIBERIA",
+        "LBY: LIBYA",
+        "LIE: LIECHTENSTEIN",
+        "LTU: LITHUANIA",
+        "LUX: LUXEMBOURG",
+        "MAC: MACAU",
+        "MDG: MADAGASCAR",
+        "MWI: MALAWI",
+        "MYS: MALAYSIA",
+        "MDV: MALDIVES",
+        "MLI: MALI",
+        "MLT: MALTA",
+        "MTQ: MARTINIQUE",
+        "MRT: MAURITANIA",
+        "MUS: MAURITIUS",
+        "MYT: MAYOTTE",
+        "MEX: MEXICO",
+        "MDA: MOLDOVA",
+        "MCO: MONACO",
+        "MNG: MONGOLIA",
+        "MNE: MONTENEGRO",
+        "MSR: MONTSERRAT",
+        "MAR: MOROCCO",
+        "MOZ: MOZAMBIQUE",
+        "NAM: NAMIBIA",
+        "NRU: NAURU",
+        "NPL: NEPAL",
+        "NLD: NETHERLANDS",
+        "NCL: NEW CALEDONIA",
+        "NZL: NEW ZEALAND",
+        "NIC: NICARAGUA",
+        "NER: NIGER",
+        "NGA: NIGERIA",
+        "NIU: NIUE",
+        "NFK: NORFOLK ISLAND",
+        "MKD: NORTH MACEDONIA",
+        "NOR: NORWAY",
+        "OMN: OMAN",
+        "PAK: PAKISTAN",
+        "PAN: PANAMA",
+        "PNG: PAPUA NEW GUINEA",
+        "XPR: PARACEL ISLANDS",
+        "PRY: PARAGUAY",
+        "PER: PERU",
+        "PHL: PHILIPPINES",
+        "PCN: PITCAIRN ISLANDS",
+        "POL: POLAND",
+        "PRT: PORTUGAL",
+        "QAT: QATAR",
+        "REU: REUNION",
+        "ROU: ROMANIA",
+        "RUS: RUSSIA",
+        "RWA: RWANDA",
+        "BLM: SAINT BARTHELEMY",
+        "SHN: SAINT HELENA, ASCENSION, AND TRISTAN DA CUNHA",
+        "KNA: SAINT KITTS AND NEVIS",
+        "LCA: SAINT LUCIA",
+        "MAF: SAINT MARTIN",
+        "SPM: SAINT PIERRE AND MIQUELON",
+        "VCT: SAINT VINCENT AND THE GRENADINES",
+        "WSM: SAMOA",
+        "SMR: SAN MARINO",
+        "STP: SAO TOME AND PRINCIPE",
+        "SAU: SAUDI ARABIA",
+        "SEN: SENEGAL",
+        "SRB: SERBIA",
+        "SYC: SEYCHELLES",
+        "SLE: SIERRA LEONE",
+        "SGP: SINGAPORE",
+        "SXM: SINT MAARTEN",
+        "SVK: SLOVAKIA",
+        "SVN: SLOVENIA",
+        "SLB: SOLOMON ISLANDS",
+        "SOM: SOMALIA",
+        "ZAF: SOUTH AFRICA",
+        "SGS: SOUTH GEORGIA AND SOUTH SANDWICH ISLANDS",
+        "SSD: SOUTH SUDAN",
+        "ESP: SPAIN",
+        "XSP: SPRATLY ISLANDS",
+        "LKA: SRI LANKA",
+        "SDN: SUDAN",
+        "SUR: SURINAME",
+        "XSV: SVALBARD",
+        "SWE: SWEDEN",
+        "CHE: SWITZERLAND",
+        "SYR: SYRIA",
+        "TWN: TAIWAN",
+        "TJK: TAJIKISTAN",
+        "TZA: TANZANIA",
+        "THA: THAILAND",
+        "TLS: TIMOR-LESTE",
+        "TGO: TOGO",
+        "TKL: TOKELAU",
+        "TON: TONGA",
+        "TTO: TRINIDAD AND TOBAGO",
+        "XTR: TROMELIN ISLAND",
+        "TUN: TUNISIA",
+        "TUR: TURKEY",
+        "TKM: TURKMENISTAN",
+        "TCA: TURKS AND CAICOS ISLANDS",
+        "TUV: TUVALU",
+        "UGA: UGANDA",
+        "UKR: UKRAINE",
+        "ARE: UNITED ARAB EMIRATES",
+        "GBR: UNITED KINGDOM",
+        "USA: UNITED STATES",
+        "URY: URUGUAY",
+        "UZB: UZBEKISTAN",
+        "VUT: VANUATU",
+        "VAT: VATICAN CITY",
+        "VEN: VENEZUELA",
+        "VNM: VIETNAM",
+        "VGB: VIRGIN ISLANDS, BRITISH",
+        "WLF: WALLIS AND FUTUNA",
+        "XWB: WEST BANK",
+        "ESH: WESTERN SAHARA",
+        "YEM: YEMEN",
+        "ZMB: ZAMBIA",
+        "ZWE: ZIMBABWE"
+      ],
+      "description": "Country Code",
+      "title": "Country"
+    },
+    "types.address.street-1": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 55,
+      "description": "Enter the first line of the street address."
+    },
+    "types.address.street-2": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 55,
+      "description": "Enter the second line of the street address."
+    },
+    "types.address.city": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 35,
+      "description": "Enter the city."
+    },
+    "types.address.county": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 30,
+      "description": "Enter the county or parish."
+    },
+    "types.address.province": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 30,
+      "description": "Enter the province."
+    },
+    "types.address.zip-code": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 30,
+      "description": "Enter the zip / postal code."
+    },
+    "types.contact-info.phone-number": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 25,
+      "description": "Enter the daytime telephone number.",
+      "title": "Phone Number"
+    },
+    "organization.ein": {
+      "type": "string",
+      "minLength": 9,
+      "maxLength": 30,
+      "description": "Enter either the TIN or EIN assigned by the Internal Revenue Service.",
+      "title": "EIN/TIN"
+    },
+    "types.budget-amount": {
+      "type": "string",
+      "maxLength": 15,
+      "pattern": "^\\d{1,12}([.]\\d{2})?$",
+      "description": "Enter the amount in dollars, with cents if any.",
+      "title": "Amount"
+    },
+    "types.yes-no": {
+      "type": "boolean",
+      "description": "Select Yes or No.",
+      "title": "Yes or No"
+    },
+    "types.attachment": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Attach a file.",
+      "title": "Attachment"
+    }
+  }
+}

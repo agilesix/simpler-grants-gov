@@ -1,0 +1,101 @@
+<?xml version='1.0' encoding='utf-8'?>
+<HUD_DisclosureUpdateReport_4_0:HUD_DisclosureUpdateReport_4_0 xmlns:HUD_DisclosureUpdateReport_4_0="http://apply.grants.gov/forms/HUD_DisclosureUpdateReport_4_0-V4.0" xmlns:globLib="http://apply.grants.gov/system/GlobalLibrary-V2.0" xmlns:att="http://apply.grants.gov/system/Attachments-V1.0" HUD_DisclosureUpdateReport_4_0:FormVersion="4.0">
+  <HUD_DisclosureUpdateReport_4_0:ReportType>INITIAL</HUD_DisclosureUpdateReport_4_0:ReportType>
+  <HUD_DisclosureUpdateReport_4_0:SAMUEI>ABCDEFGHJKLM</HUD_DisclosureUpdateReport_4_0:SAMUEI>
+  <HUD_DisclosureUpdateReport_4_0:ApplicantInfo>
+    <HUD_DisclosureUpdateReport_4_0:ApplicantName>Riverside Housing Authority</HUD_DisclosureUpdateReport_4_0:ApplicantName>
+    <HUD_DisclosureUpdateReport_4_0:ApplicantRecipientAddress>
+      <globLib:Street1>200 Main Street</globLib:Street1>
+      <globLib:Street2>Suite 5</globLib:Street2>
+      <globLib:City>Dayton</globLib:City>
+      <globLib:County>Montgomery</globLib:County>
+      <globLib:State>OH: Ohio</globLib:State>
+      <globLib:ZipPostalCode>45402</globLib:ZipPostalCode>
+      <globLib:Country>USA: UNITED STATES</globLib:Country>
+    </HUD_DisclosureUpdateReport_4_0:ApplicantRecipientAddress>
+    <HUD_DisclosureUpdateReport_4_0:ApplicantTelephoneNumber>937-555-0100</HUD_DisclosureUpdateReport_4_0:ApplicantTelephoneNumber>
+    <HUD_DisclosureUpdateReport_4_0:ApplicantTaxIdentificationNmbr>311234567</HUD_DisclosureUpdateReport_4_0:ApplicantTaxIdentificationNmbr>
+    <HUD_DisclosureUpdateReport_4_0:ProgramName>HOME Investment Partnerships Program</HUD_DisclosureUpdateReport_4_0:ProgramName>
+    <HUD_DisclosureUpdateReport_4_0:RequestedFundingAmt>1250000.00</HUD_DisclosureUpdateReport_4_0:RequestedFundingAmt>
+    <HUD_DisclosureUpdateReport_4_0:ProjectName>Riverfront Apartments</HUD_DisclosureUpdateReport_4_0:ProjectName>
+    <HUD_DisclosureUpdateReport_4_0:ProjectAddress>
+      <globLib:Street1>10 River Road</globLib:Street1>
+      <globLib:Street2>Suite 5</globLib:Street2>
+      <globLib:City>Dayton</globLib:City>
+      <globLib:County>Montgomery</globLib:County>
+      <globLib:State>OH: Ohio</globLib:State>
+      <globLib:ZipPostalCode>45402</globLib:ZipPostalCode>
+      <globLib:Country>USA: UNITED STATES</globLib:Country>
+    </HUD_DisclosureUpdateReport_4_0:ProjectAddress>
+  </HUD_DisclosureUpdateReport_4_0:ApplicantInfo>
+  <HUD_DisclosureUpdateReport_4_0:ThresholdDeterminations>
+    <HUD_DisclosureUpdateReport_4_0:SpecificProjectIndicator>Y: Yes</HUD_DisclosureUpdateReport_4_0:SpecificProjectIndicator>
+    <HUD_DisclosureUpdateReport_4_0:Excess200000Indicator>Y: Yes</HUD_DisclosureUpdateReport_4_0:Excess200000Indicator>
+  </HUD_DisclosureUpdateReport_4_0:ThresholdDeterminations>
+  <HUD_DisclosureUpdateReport_4_0:OtherGovFunds>
+    <HUD_DisclosureUpdateReport_4_0:FundSources>
+      <HUD_DisclosureUpdateReport_4_0:FundSource>
+        <HUD_DisclosureUpdateReport_4_0:GovernmentAgencyName>Ohio Housing Finance Agency</HUD_DisclosureUpdateReport_4_0:GovernmentAgencyName>
+        <HUD_DisclosureUpdateReport_4_0:GovernmentAgencyAddress>
+          <globLib:Street1>200 Main Street</globLib:Street1>
+          <globLib:Street2>Suite 5</globLib:Street2>
+          <globLib:City>Columbus</globLib:City>
+          <globLib:County>Montgomery</globLib:County>
+          <globLib:State>OH: Ohio</globLib:State>
+          <globLib:ZipPostalCode>43215</globLib:ZipPostalCode>
+          <globLib:Country>USA: UNITED STATES</globLib:Country>
+        </HUD_DisclosureUpdateReport_4_0:GovernmentAgencyAddress>
+        <HUD_DisclosureUpdateReport_4_0:AssistanceType>Tax credit</HUD_DisclosureUpdateReport_4_0:AssistanceType>
+        <HUD_DisclosureUpdateReport_4_0:AssistanceAmount>800000.00</HUD_DisclosureUpdateReport_4_0:AssistanceAmount>
+        <HUD_DisclosureUpdateReport_4_0:FundExpectedUse>Total structure</HUD_DisclosureUpdateReport_4_0:FundExpectedUse>
+      </HUD_DisclosureUpdateReport_4_0:FundSource>
+      <HUD_DisclosureUpdateReport_4_0:FundSource>
+        <HUD_DisclosureUpdateReport_4_0:GovernmentAgencyName>City of Dayton</HUD_DisclosureUpdateReport_4_0:GovernmentAgencyName>
+        <HUD_DisclosureUpdateReport_4_0:GovernmentAgencyAddress>
+          <globLib:Street1>101 West Third Street</globLib:Street1>
+          <globLib:Street2>Suite 5</globLib:Street2>
+          <globLib:City>Dayton</globLib:City>
+          <globLib:County>Montgomery</globLib:County>
+          <globLib:State>OH: Ohio</globLib:State>
+          <globLib:ZipPostalCode>45402</globLib:ZipPostalCode>
+          <globLib:Country>USA: UNITED STATES</globLib:Country>
+        </HUD_DisclosureUpdateReport_4_0:GovernmentAgencyAddress>
+        <HUD_DisclosureUpdateReport_4_0:AssistanceType>Grant</HUD_DisclosureUpdateReport_4_0:AssistanceType>
+        <HUD_DisclosureUpdateReport_4_0:AssistanceAmount>50000.00</HUD_DisclosureUpdateReport_4_0:AssistanceAmount>
+        <HUD_DisclosureUpdateReport_4_0:FundExpectedUse>Site work</HUD_DisclosureUpdateReport_4_0:FundExpectedUse>
+      </HUD_DisclosureUpdateReport_4_0:FundSource>
+    </HUD_DisclosureUpdateReport_4_0:FundSources>
+    <HUD_DisclosureUpdateReport_4_0:AdditionalInfo>
+      <att:FileName>assistance.pdf</att:FileName>
+      <att:MimeType>application/pdf</att:MimeType>
+      <att:FileLocation att:href="assistance.pdf"/>
+      <ns0:HashValue xmlns:ns0="http://apply.grants.gov/system/Global-V1.0" ns0:hashAlgorithm="SHA-1">nooB8ljuYJMKInHMMdqcHpTc4BA=</ns0:HashValue>
+    </HUD_DisclosureUpdateReport_4_0:AdditionalInfo>
+  </HUD_DisclosureUpdateReport_4_0:OtherGovFunds>
+  <HUD_DisclosureUpdateReport_4_0:InterestedParties1>
+    <HUD_DisclosureUpdateReport_4_0:InterestedParty>
+      <HUD_DisclosureUpdateReport_4_0:InterestedPartyOrgName>Miami Valley Builders LLC</HUD_DisclosureUpdateReport_4_0:InterestedPartyOrgName>
+      <HUD_DisclosureUpdateReport_4_0:InterestedPartyUEI>MNPQRSTUVWXY</HUD_DisclosureUpdateReport_4_0:InterestedPartyUEI>
+      <HUD_DisclosureUpdateReport_4_0:InterestedPartyPrtcptnType>Contractor</HUD_DisclosureUpdateReport_4_0:InterestedPartyPrtcptnType>
+      <HUD_DisclosureUpdateReport_4_0:InterestedPartyFinancialPct>72</HUD_DisclosureUpdateReport_4_0:InterestedPartyFinancialPct>
+      <HUD_DisclosureUpdateReport_4_0:InterestedPartyDollarAmount>900000.00</HUD_DisclosureUpdateReport_4_0:InterestedPartyDollarAmount>
+    </HUD_DisclosureUpdateReport_4_0:InterestedParty>
+  </HUD_DisclosureUpdateReport_4_0:InterestedParties1>
+  <HUD_DisclosureUpdateReport_4_0:InterestedParties2>
+    <HUD_DisclosureUpdateReport_4_0:InterestedParty>
+      <HUD_DisclosureUpdateReport_4_0:InterestedPartyOrgName>Okafor, Grace</HUD_DisclosureUpdateReport_4_0:InterestedPartyOrgName>
+      <HUD_DisclosureUpdateReport_4_0:InterestedPartyCity>Dayton</HUD_DisclosureUpdateReport_4_0:InterestedPartyCity>
+      <HUD_DisclosureUpdateReport_4_0:InterestedPartyPrtcptnType>Investor</HUD_DisclosureUpdateReport_4_0:InterestedPartyPrtcptnType>
+      <HUD_DisclosureUpdateReport_4_0:InterestedPartyFinancialPct>4.8</HUD_DisclosureUpdateReport_4_0:InterestedPartyFinancialPct>
+      <HUD_DisclosureUpdateReport_4_0:InterestedPartyDollarAmount>60000.00</HUD_DisclosureUpdateReport_4_0:InterestedPartyDollarAmount>
+    </HUD_DisclosureUpdateReport_4_0:InterestedParty>
+  </HUD_DisclosureUpdateReport_4_0:InterestedParties2>
+  <HUD_DisclosureUpdateReport_4_0:AdditionalInfo1>
+    <att:FileName>parties.pdf</att:FileName>
+    <att:MimeType>application/pdf</att:MimeType>
+    <att:FileLocation att:href="parties.pdf"/>
+    <ns1:HashValue xmlns:ns1="http://apply.grants.gov/system/Global-V1.0" ns1:hashAlgorithm="SHA-1">wrgrkdALWtjfEwDnfeE5SZUWqy8=</ns1:HashValue>
+  </HUD_DisclosureUpdateReport_4_0:AdditionalInfo1>
+  <HUD_DisclosureUpdateReport_4_0:ApplicantSignature>Pat Rivera</HUD_DisclosureUpdateReport_4_0:ApplicantSignature>
+  <HUD_DisclosureUpdateReport_4_0:ApplicantSignatureDate>2026-11-02</HUD_DisclosureUpdateReport_4_0:ApplicantSignatureDate>
+</HUD_DisclosureUpdateReport_4_0:HUD_DisclosureUpdateReport_4_0>
