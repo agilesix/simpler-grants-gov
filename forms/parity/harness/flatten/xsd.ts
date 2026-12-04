@@ -47,6 +47,7 @@ interface Schema {
   simpleTypes: Map<string, XNode>;
   complexTypes: Map<string, XNode>;
   elements: Map<string, XNode>;
+  attributes: Map<string, XNode>;
 }
 
 /** A named declaration and the schema it was declared in, for resolving its own references. */
@@ -82,6 +83,7 @@ class Schemas {
       simpleTypes: new Map(),
       complexTypes: new Map(),
       elements: new Map(),
+      attributes: new Map(),
     };
     if (this.byNamespace.has(schema.targetNamespace))
       return this.byNamespace.get(schema.targetNamespace)!;
@@ -94,7 +96,8 @@ class Schemas {
       } else if (kind === "simpleType") schema.simpleTypes.set(name, child);
       else if (kind === "complexType") schema.complexTypes.set(name, child);
       else if (kind === "element") schema.elements.set(name, child);
-      else if (kind !== "annotation" && kind !== "attribute")
+      else if (kind === "attribute") schema.attributes.set(name, child);
+      else if (kind !== "annotation")
         throw new Error(`unsupported top-level xs:${kind} in ${url}`);
     }
     return schema;
@@ -116,7 +119,7 @@ class Schemas {
   }
 
   find(
-    table: "simpleTypes" | "complexTypes" | "elements",
+    table: "simpleTypes" | "complexTypes" | "elements" | "attributes",
     qname: string,
     from: Schema,
   ): Declared | undefined {
@@ -386,19 +389,30 @@ class Walker {
         this.attribute(child, schema, path, required);
   }
 
-  attribute(node: XNode, schema: Schema, path: Path, required: boolean) {
-    const { name, type, use, fixed } = attrs(node);
+  attribute(node: XNode, schema: Schema, path: Path, required: boolean): void {
+    const declared = attrs(node);
+    if (declared.ref) {
+      const attribute = this.schemas.find("attributes", declared.ref, schema);
+      if (!attribute) throw new Error(`unknown attribute ${declared.ref}`);
+      const merged = {
+        ...attribute.node,
+        ":@": { ...attrs(attribute.node), ...declared, ref: undefined },
+      };
+      return this.attribute(merged, attribute.schema, path, required);
+    }
+    const { name, type, use, fixed } = declared;
     if (fixed !== undefined) return;
     const named =
       type && !this.schemas.isBuiltin(type, schema)
         ? this.schemas.find("simpleTypes", type, schema)
         : undefined;
-    this.leaf(
-      `${path}/@${name}`,
-      required && use === "required",
-      named ? this.simpleRules(named.node, named.schema, named.name) : {},
-      false,
-    );
+    const inline = childNamed(node, "simpleType");
+    const rules = inline
+      ? this.simpleRules(inline, schema)
+      : named
+        ? this.simpleRules(named.node, named.schema, named.name)
+        : {};
+    this.leaf(`${path}/@${name}`, required && use === "required", rules, false);
   }
 }
 
@@ -406,18 +420,28 @@ class Walker {
  * Flattens the form XSD at `url`, reading it and every schema it imports through `read`.
  * Elements and attributes with a `fixed` value are constants, not answers, and are left out.
  */
-export function xsdFields(url: string, read: (url: string) => string): Fields {
+export function xsdFields(
+  url: string,
+  read: (url: string) => string,
+  rootName?: string,
+): Fields {
   const schemas = new Schemas(read);
   const schema = schemas.load(url);
   const roots = [...schema.elements.values()];
-  if (roots.length !== 1)
+  if (!rootName && roots.length !== 1)
     throw new Error(
       `expected one root element in ${url}, found ${roots.length}`,
     );
+  const root = rootName ? schema.elements.get(rootName) : roots[0];
+  if (!root) throw new Error(`no root element named ${rootName} in ${url}`);
   const walker = new Walker(schemas);
-  const complex = childNamed(roots[0], "complexType");
-  if (!complex)
-    throw new Error(`root element of ${url} has no inline complex type`);
-  walker.complex(complex, schema, "", true);
+  const { type } = attrs(root);
+  const named =
+    type && !schemas.isBuiltin(type, schema)
+      ? schemas.find("complexTypes", type, schema)
+      : undefined;
+  const complex = childNamed(root, "complexType") ?? named?.node;
+  if (!complex) throw new Error(`root element of ${url} has no complex type`);
+  walker.complex(complex, named?.schema ?? schema, "", true);
   return walker.fields;
 }

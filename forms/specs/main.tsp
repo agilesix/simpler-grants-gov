@@ -24,3 +24,6 @@ import "./forms/sf424-short/index.tsp";
 import "./forms/sf424/index.tsp";
 import "./forms/sf424-r-r/index.tsp";
 import "./forms/sf424-r-r-multi-project-cover/index.tsp";
+import "./forms/assurances-for-construction-programs-sf-424d-mandatory/index.tsp";
+import "./forms/assurances-for-non-construction-programs-sf-424b-individual/index.tsp";
+import "./forms/assurances-for-non-construction-programs-sf-424b-mandatory/index.tsp";
