@@ -8,5 +8,325 @@
   "fid_url": "https://www.grants.gov/forms/form-items-description/fid/695",
   "pdf_url": "https://apply07.grants.gov/apply/forms/readonly/AD_1049_2_0-V2.0_F695.pdf",
   "xsd_url": "https://apply07.grants.gov/apply/forms/schemas/AD_1049_2_0-V2.0.xsd",
-  "dat_url": "https://apply07.grants.gov/apply/forms/sample/AD_1049_2_0-V2.0_F695.xls"
+  "dat_url": "https://apply07.grants.gov/apply/forms/sample/AD_1049_2_0-V2.0_F695.xls",
+  "spec_id": "usda-ad-1049",
+  "omb_number": "0505-0027",
+  "expiration_date": "09/30/2025",
+  "widgets": [
+    "FieldListWidget",
+    "TextWidget",
+    "SelectWidget",
+    "CheckboxWidget"
+  ],
+  "description": "Certification regarding a drug-free workplace for grantees other than individuals. The applicant lists up to 10 places of performance, names its organization, the award or project, and its authorized representative; Grants.gov fills in the signature and date.",
+  "children": [
+    {
+      "kind": "section",
+      "label": "Certification",
+      "children": []
+    },
+    {
+      "kind": "section",
+      "label": "Place of Performance (Street Address, City, County, State, Zip Code)",
+      "children": [
+        {
+          "kind": "section",
+          "label": "Place of Performance",
+          "widget": "FieldListWidget",
+          "min_items": 0,
+          "max_items": 10,
+          "json_path": "places_of_performance",
+          "xml_path": "AD_1049_2_0:PlaceofPerformance",
+          "dat_field": "03",
+          "help_text": "Enter up to 10 places of performance.",
+          "children": [
+            {
+              "kind": "field",
+              "id": "places-of-performance-street1",
+              "label": "Street 1",
+              "help_text": "Enter the first line of the street address.",
+              "required": "Conditional (when this place of performance is supplied)",
+              "type": "Text input",
+              "widget": "TextWidget",
+              "json_path": "places_of_performance[].street1",
+              "xml_path": "AD_1049_2_0:PlaceofPerformance/AD_1049_2_0:Street1",
+              "dat_field": "03-02",
+              "constraints": "minLength 1, maxLength 55"
+            },
+            {
+              "kind": "field",
+              "id": "places-of-performance-street2",
+              "label": "Street 2",
+              "help_text": "Enter the second line of the street address.",
+              "required": false,
+              "type": "Text input",
+              "widget": "TextWidget",
+              "json_path": "places_of_performance[].street2",
+              "xml_path": "AD_1049_2_0:PlaceofPerformance/AD_1049_2_0:Street2",
+              "dat_field": "03-03",
+              "constraints": "minLength 1, maxLength 55"
+            },
+            {
+              "kind": "field",
+              "id": "places-of-performance-city",
+              "label": "City",
+              "help_text": "Enter the city.",
+              "required": "Conditional (when this place of performance is supplied)",
+              "type": "Text input",
+              "widget": "TextWidget",
+              "json_path": "places_of_performance[].city",
+              "xml_path": "AD_1049_2_0:PlaceofPerformance/AD_1049_2_0:City",
+              "dat_field": "03-04",
+              "constraints": "minLength 1, maxLength 35"
+            },
+            {
+              "kind": "field",
+              "id": "places-of-performance-county",
+              "label": "County/Parish",
+              "help_text": "Enter the county or parish.",
+              "required": false,
+              "type": "Text input",
+              "widget": "TextWidget",
+              "json_path": "places_of_performance[].county",
+              "xml_path": "AD_1049_2_0:PlaceofPerformance/AD_1049_2_0:County",
+              "dat_field": "03-05",
+              "constraints": "minLength 1, maxLength 30"
+            },
+            {
+              "kind": "field",
+              "id": "places-of-performance-country",
+              "label": "Country",
+              "help_text": "Select the country.",
+              "required": "Conditional (when this place of performance is supplied)",
+              "type": "Dropdown",
+              "widget": "SelectWidget",
+              "json_path": "places_of_performance[].country",
+              "xml_path": "AD_1049_2_0:PlaceofPerformance/AD_1049_2_0:Country",
+              "dat_field": "03-06",
+              "constraints": "CountryCodeDataTypeV3 enumeration"
+            },
+            {
+              "kind": "field",
+              "id": "places-of-performance-state",
+              "label": "State",
+              "help_text": "Select the state. This field is required if the country is the United States.",
+              "required": "Conditional (when this place of performance exists and its country is USA: UNITED STATES)",
+              "type": "Dropdown",
+              "widget": "SelectWidget",
+              "json_path": "places_of_performance[].state",
+              "xml_path": "AD_1049_2_0:PlaceofPerformance/AD_1049_2_0:State",
+              "dat_field": "03-07",
+              "constraints": "StateCodeDataTypeV3 enumeration"
+            },
+            {
+              "kind": "field",
+              "id": "places-of-performance-province",
+              "label": "Province",
+              "help_text": "Enter the province.",
+              "required": false,
+              "type": "Text input",
+              "widget": "TextWidget",
+              "json_path": "places_of_performance[].province",
+              "xml_path": "AD_1049_2_0:PlaceofPerformance/AD_1049_2_0:Province",
+              "dat_field": "03-08",
+              "constraints": "minLength 1, maxLength 30"
+            },
+            {
+              "kind": "field",
+              "id": "places-of-performance-zip-code",
+              "label": "Zip / Postal Code",
+              "help_text": "Enter the zip / postal code. This field is required if the country is the United States.",
+              "required": "Conditional (when this place of performance exists and its country is USA: UNITED STATES)",
+              "type": "Text input",
+              "widget": "TextWidget",
+              "json_path": "places_of_performance[].zip_code",
+              "xml_path": "AD_1049_2_0:PlaceofPerformance/AD_1049_2_0:ZipPostalCode",
+              "dat_field": "03-09",
+              "constraints": "minLength 1, maxLength 30"
+            }
+          ]
+        },
+        {
+          "kind": "field",
+          "id": "workplaces-not-identified",
+          "label": "Check if there are workplaces on file that are not identified here.",
+          "dat_field": "04-1",
+          "required": false,
+          "type": "Checkbox (boolean; XML YesNoDataType)",
+          "widget": "CheckboxWidget",
+          "help_text": "Check to select.",
+          "constraints": "YesNoDataType enumeration",
+          "json_path": "workplaces_not_identified",
+          "xml_path": "AD_1049_2_0:CheckWorkplaces"
+        }
+      ]
+    },
+    {
+      "kind": "section",
+      "label": "Organization",
+      "children": [
+        {
+          "kind": "field",
+          "id": "organization-name",
+          "label": "Organization Name",
+          "dat_field": "05-1",
+          "required": true,
+          "type": "Text input",
+          "widget": "TextWidget",
+          "help_text": "Enter the legal name of the organization.",
+          "constraints": "minLength 1, maxLength 60",
+          "json_path": "organization_name",
+          "xml_path": "AD_1049_2_0:OrganizationName"
+        },
+        {
+          "kind": "field",
+          "id": "project-name",
+          "label": "PR/Award Number or Project Name",
+          "dat_field": "05-2",
+          "required": true,
+          "type": "Text input",
+          "widget": "TextWidget",
+          "help_text": "Enter the PR/Award Number or Project Name. This field is required.",
+          "constraints": "minLength 1, maxLength 60",
+          "json_path": "project_name",
+          "xml_path": "AD_1049_2_0:ProjectName"
+        }
+      ]
+    },
+    {
+      "kind": "section",
+      "label": "Name(s) and Title(s) of Authorized Representative(s)",
+      "children": [
+        {
+          "kind": "field",
+          "id": "authorized-representative-prefix",
+          "label": "Prefix",
+          "dat_field": "06-2",
+          "required": false,
+          "type": "Text input",
+          "widget": "TextWidget",
+          "help_text": "Enter the prefix.",
+          "constraints": "minLength 1, maxLength 10",
+          "json_path": "signer.name.prefix",
+          "xml_path": "AD_1049_2_0:AuthorizedRepresentative/globLib:PrefixName"
+        },
+        {
+          "kind": "field",
+          "id": "authorized-representative-first-name",
+          "label": "First Name",
+          "dat_field": "06-3",
+          "required": true,
+          "type": "Text input",
+          "widget": "TextWidget",
+          "help_text": "Enter the first name.",
+          "constraints": "minLength 1, maxLength 35",
+          "json_path": "signer.name.first_name",
+          "xml_path": "AD_1049_2_0:AuthorizedRepresentative/globLib:FirstName"
+        },
+        {
+          "kind": "field",
+          "id": "authorized-representative-middle-name",
+          "label": "Middle Name",
+          "dat_field": "06-4",
+          "required": false,
+          "type": "Text input",
+          "widget": "TextWidget",
+          "help_text": "Enter the middle name.",
+          "constraints": "minLength 1, maxLength 25",
+          "json_path": "signer.name.middle_name",
+          "xml_path": "AD_1049_2_0:AuthorizedRepresentative/globLib:MiddleName"
+        },
+        {
+          "kind": "field",
+          "id": "authorized-representative-last-name",
+          "label": "Last Name",
+          "dat_field": "06-5",
+          "required": true,
+          "type": "Text input",
+          "widget": "TextWidget",
+          "help_text": "Enter the last name.",
+          "constraints": "minLength 1, maxLength 60",
+          "json_path": "signer.name.last_name",
+          "xml_path": "AD_1049_2_0:AuthorizedRepresentative/globLib:LastName"
+        },
+        {
+          "kind": "field",
+          "id": "authorized-representative-suffix",
+          "label": "Suffix",
+          "dat_field": "06-6",
+          "required": false,
+          "type": "Text input",
+          "widget": "TextWidget",
+          "help_text": "Enter the suffix.",
+          "constraints": "minLength 1, maxLength 10",
+          "json_path": "signer.name.suffix",
+          "xml_path": "AD_1049_2_0:AuthorizedRepresentative/globLib:SuffixName"
+        },
+        {
+          "kind": "field",
+          "id": "title",
+          "label": "Title",
+          "dat_field": "06-7",
+          "required": true,
+          "type": "Text input",
+          "widget": "TextWidget",
+          "help_text": "Enter the position title.",
+          "constraints": "minLength 1, maxLength 45",
+          "json_path": "signer.title",
+          "xml_path": "AD_1049_2_0:Title"
+        }
+      ]
+    },
+    {
+      "kind": "section",
+      "label": "Signature",
+      "children": [
+        {
+          "kind": "field",
+          "id": "signature",
+          "label": "Signature(s)",
+          "dat_field": "07-1",
+          "required": "No (completed by Grants.gov upon submission)",
+          "type": "Text (read-only)",
+          "help_text": "Completed by Grants.gov upon submission.",
+          "constraints": "minLength 1, maxLength 144",
+          "post_populated": "signature",
+          "json_path": "signer.signature",
+          "xml_path": "AD_1049_2_0:AORSignature"
+        },
+        {
+          "kind": "field",
+          "id": "date-signed",
+          "label": "Date",
+          "dat_field": "07-2",
+          "required": "No (completed by Grants.gov upon submission)",
+          "type": "Date (read-only)",
+          "help_text": "Completed by Grants.gov upon submission.",
+          "constraints": "format date",
+          "post_populated": "current_date",
+          "json_path": "signer.date_signed",
+          "xml_path": "AD_1049_2_0:DateSigned"
+        }
+      ]
+    },
+    {
+      "kind": "section",
+      "label": "USDA Civil Rights Statement",
+      "children": []
+    },
+    {
+      "kind": "section",
+      "label": "Instructions for Certification",
+      "children": []
+    }
+  ],
+  "notes": [
+    "The Privacy Act and Paperwork Reduction Act statements, the certification, the civil rights statement and the instructions for certification are quoted exactly as section descriptions. The certification's numbered paragraphs and lettered subparagraphs render as nested lists, and the civil rights statement links its complaint page and email address, as the DAT asks.",
+    "Places of performance use the question bank's address, laid out in the DAT's order (Country before State).",
+    "Signature and Date are filled in by the API on submission (`gg_post_population` rules `signature` and `current_date`), so the form shows them read-only.",
+    "The organization name and the authorized representative are copied from the SF-424 by Grants.gov. The API has no rule for that yet (#13670), so the applicant enters them."
+  ],
+  "risks": [
+    "reginfo.gov lists OMB control number 0505-0027 as discontinued on 09/30/2025, the expiration date the DAT and PDF give. Grants.gov may retire this form, so confirm it's still in use before it goes to production."
+  ]
 }
