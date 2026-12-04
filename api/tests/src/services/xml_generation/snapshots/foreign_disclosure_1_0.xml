@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ForeignDisclosure:ForeignDisclosure xmlns:ForeignDisclosure="http://apply.grants.gov/forms/ForeignDisclosure-V1.0" xmlns:globLib="http://apply.grants.gov/system/GlobalLibrary-V2.0" ForeignDisclosure:FormVersion="1.0">
+  <ForeignDisclosure:ApplicantName>Harbor Robotics LLC</ForeignDisclosure:ApplicantName>
+  <ForeignDisclosure:EIN>987654321</ForeignDisclosure:EIN>
+  <ForeignDisclosure:ForeignTalentRecruitment>Y: Yes</ForeignDisclosure:ForeignTalentRecruitment>
+  <ForeignDisclosure:ForeignTalentRecruitmentDetails>Details for talent_recruitment.</ForeignDisclosure:ForeignTalentRecruitmentDetails>
+  <ForeignDisclosure:ForeignFunding>Y: Yes</ForeignDisclosure:ForeignFunding>
+  <ForeignDisclosure:ForeignFundingDetails>Details for foreign_funding.</ForeignDisclosure:ForeignFundingDetails>
+  <ForeignDisclosure:ForeignOwned>Y: Yes</ForeignDisclosure:ForeignOwned>
+  <ForeignDisclosure:ForeignOwnedDetails>Details for foreign_owned.</ForeignDisclosure:ForeignOwnedDetails>
+  <ForeignDisclosure:WhollyForeignOwned>Y: Yes</ForeignDisclosure:WhollyForeignOwned>
+  <ForeignDisclosure:WhollyForeignOwnedDetails>Details for wholly_foreign_owned.</ForeignDisclosure:WhollyForeignOwnedDetails>
+  <ForeignDisclosure:VentureCapital>Y: Yes</ForeignDisclosure:VentureCapital>
+  <ForeignDisclosure:ForeignAffiliation>Unable to determine</ForeignDisclosure:ForeignAffiliation>
+  <ForeignDisclosure:ForeignAffiliationDetails>Example Ventures LP: 12% ownership, equity investment.</ForeignDisclosure:ForeignAffiliationDetails>
+  <ForeignDisclosure:SalesTransfers>Y: Yes</ForeignDisclosure:SalesTransfers>
+  <ForeignDisclosure:SalesTransfersDetails>Details for sales_transfers.</ForeignDisclosure:SalesTransfersDetails>
+  <ForeignDisclosure:RelatedForeignBusiness>Y: Yes</ForeignDisclosure:RelatedForeignBusiness>
+  <ForeignDisclosure:RelatedForeignBusinessDetails>Details for related_foreign_business.</ForeignDisclosure:RelatedForeignBusinessDetails>
+  <ForeignDisclosure:ForeignInstitution>Y: Yes</ForeignDisclosure:ForeignInstitution>
+  <ForeignDisclosure:ForeignInstitutionDetails>Details for foreign_institution.</ForeignDisclosure:ForeignInstitutionDetails>
+</ForeignDisclosure:ForeignDisclosure>

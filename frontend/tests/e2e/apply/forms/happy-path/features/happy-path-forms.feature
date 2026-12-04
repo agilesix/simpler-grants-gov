@@ -68,6 +68,7 @@ Feature: Apply - Application Form Happy Path
       | SF-424 Individual (Generated)      |
       | USDA AD-1049 (Generated)           |
       | USDA AD-1052 (Generated)           |
+      | Disclosure of Foreign Relationships (Generated) |
       | SF-424 Short                       |
       | SF424 Mandatory (Generated)        |
       | SF-424 (R&R) (Generated)           |

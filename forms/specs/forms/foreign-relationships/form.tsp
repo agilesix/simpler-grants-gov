@@ -14,6 +14,10 @@ namespace Forms.ForeignRelationships;
 
 // The data only: how an applicant is shown it is `ForeignRelationshipsLayout`, in layout.tsp.
 /** Disclosure of Foreign Relationships, Grants.gov version 1.0. */
+@Sgg.sync(#{
+  instructions: "5d309c5a-ba05-435f-b55a-6db1d9b1002d",
+  xml: "mapping",
+})
 @Meta.form(#{
   id: "foreign-relationships",
   formName: "Disclosure of Foreign Relationships",

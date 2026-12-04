@@ -1,0 +1,122 @@
+{
+  "format": "xml-mapping",
+  "namespaces": {
+    "default": "http://apply.grants.gov/forms/ForeignDisclosure-V1.0",
+    "ForeignDisclosure": "http://apply.grants.gov/forms/ForeignDisclosure-V1.0",
+    "globLib": "http://apply.grants.gov/system/GlobalLibrary-V2.0"
+  },
+  "xsd_url": "https://apply07.grants.gov/apply/forms/schemas/ForeignDisclosure-V1.0.xsd",
+  "root": {
+    "ForeignDisclosure": {
+      "@ForeignDisclosure:FormVersion": {
+        "$const": "1.0"
+      },
+      "ApplicantName": {
+        "$field": "organization_name"
+      },
+      "EIN": {
+        "$field": "ein"
+      },
+      "ForeignTalentRecruitment": {
+        "$transform": {
+          "name": "boolean_to_yes_no",
+          "value": {
+            "$field": "disclosures.talent_recruitment.answer"
+          }
+        }
+      },
+      "ForeignTalentRecruitmentDetails": {
+        "$field": "disclosures.talent_recruitment.details"
+      },
+      "ForeignFunding": {
+        "$transform": {
+          "name": "boolean_to_yes_no",
+          "value": {
+            "$field": "disclosures.foreign_funding.answer"
+          }
+        }
+      },
+      "ForeignFundingDetails": {
+        "$field": "disclosures.foreign_funding.details"
+      },
+      "ForeignOwned": {
+        "$transform": {
+          "name": "boolean_to_yes_no",
+          "value": {
+            "$field": "disclosures.foreign_owned.answer"
+          }
+        }
+      },
+      "ForeignOwnedDetails": {
+        "$field": "disclosures.foreign_owned.details"
+      },
+      "WhollyForeignOwned": {
+        "$transform": {
+          "name": "boolean_to_yes_no",
+          "value": {
+            "$field": "disclosures.wholly_foreign_owned.answer"
+          }
+        }
+      },
+      "WhollyForeignOwnedDetails": {
+        "$field": "disclosures.wholly_foreign_owned.details"
+      },
+      "VentureCapital": {
+        "$transform": {
+          "name": "boolean_to_yes_no",
+          "value": {
+            "$field": "disclosures.venture_capital.answer"
+          }
+        }
+      },
+      "ForeignAffiliation": {
+        "$match": {
+          "value": {
+            "$field": "disclosures.venture_capital.foreign_affiliation"
+          },
+          "case": {
+            "Yes": "Y: Yes",
+            "No": "N: No",
+            "Unable to determine": "Unable to determine"
+          }
+        }
+      },
+      "ForeignAffiliationDetails": {
+        "$field": "disclosures.venture_capital.details"
+      },
+      "SalesTransfers": {
+        "$transform": {
+          "name": "boolean_to_yes_no",
+          "value": {
+            "$field": "disclosures.sales_transfers.answer"
+          }
+        }
+      },
+      "SalesTransfersDetails": {
+        "$field": "disclosures.sales_transfers.details"
+      },
+      "RelatedForeignBusiness": {
+        "$transform": {
+          "name": "boolean_to_yes_no",
+          "value": {
+            "$field": "disclosures.related_foreign_business.answer"
+          }
+        }
+      },
+      "RelatedForeignBusinessDetails": {
+        "$field": "disclosures.related_foreign_business.details"
+      },
+      "ForeignInstitution": {
+        "$transform": {
+          "name": "boolean_to_yes_no",
+          "value": {
+            "$field": "disclosures.foreign_institution.answer"
+          }
+        }
+      },
+      "ForeignInstitutionDetails": {
+        "$field": "disclosures.foreign_institution.details"
+      }
+    }
+  }
+}

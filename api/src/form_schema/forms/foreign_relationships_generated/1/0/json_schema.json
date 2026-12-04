@@ -1,0 +1,524 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "organization_name": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/organization.name"
+        }
+      ],
+      "description": "Enter the legal name of the organization.",
+      "title": "Applicant or awardee Name"
+    },
+    "ein": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/organization.ein"
+        }
+      ],
+      "description": "Enter the Employer Identification Number (EIN), or the UEI if there is no EIN.",
+      "title": "Applicant or awardee EIN (UEI if EIN is unavailable)"
+    },
+    "disclosures": {
+      "$ref": "#/$defs/Disclosures"
+    }
+  },
+  "required": [
+    "organization_name",
+    "ein",
+    "disclosures"
+  ],
+  "examples": [
+    {
+      "organization_name": "Harbor Robotics LLC",
+      "ein": "987654321",
+      "disclosures": {
+        "talent_recruitment": {
+          "answer": true,
+          "details": "Jane Doe, covered individual: Example Talent Program."
+        },
+        "foreign_funding": {
+          "answer": true,
+          "details": "Harbor Robotics GmbH, 1 Hafenstrasse, Hamburg, Germany: subsidiary."
+        },
+        "foreign_owned": {
+          "answer": true,
+          "details": "Example State Enterprise: contractual supply agreement for sensor parts."
+        },
+        "wholly_foreign_owned": {
+          "answer": true,
+          "details": "Germany."
+        },
+        "venture_capital": {
+          "answer": true,
+          "foreign_affiliation": "Unable to determine",
+          "details": "Example Ventures LP: 12% ownership, equity investment."
+        },
+        "sales_transfers": {
+          "answer": true,
+          "details": "Example Institute, 5 Example Road, Example City, Example Country."
+        },
+        "related_foreign_business": {
+          "answer": true,
+          "details": "Harbor Offshore Ltd.: offshore entity, holds patents, Example Country."
+        },
+        "foreign_institution": {
+          "answer": true,
+          "details": "John Roe, officer: Example University, Example Country."
+        }
+      }
+    },
+    {
+      "organization_name": "Prairie Sensors, Inc.",
+      "ein": "123456789",
+      "disclosures": {
+        "talent_recruitment": {
+          "answer": false
+        },
+        "foreign_funding": {
+          "answer": false
+        },
+        "foreign_owned": {
+          "answer": false
+        },
+        "wholly_foreign_owned": {
+          "answer": false
+        },
+        "venture_capital": {
+          "answer": false
+        },
+        "sales_transfers": {
+          "answer": false
+        },
+        "related_foreign_business": {
+          "answer": false
+        },
+        "foreign_institution": {
+          "answer": false
+        }
+      }
+    }
+  ],
+  "description": "Disclosure of Foreign Relationships, Grants.gov version 1.0.",
+  "$defs": {
+    "Details": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1000
+    },
+    "TalentRecruitment": {
+      "type": "object",
+      "properties": {
+        "answer": {
+          "$ref": "#/$defs/types.yes-no"
+        },
+        "details": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/Details"
+            }
+          ],
+          "description": "Required if you answered Yes. Enter up to 1,000 characters."
+        }
+      },
+      "required": [
+        "answer"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "answer": {
+                "const": true
+              }
+            },
+            "required": [
+              "answer"
+            ]
+          },
+          "then": {
+            "required": [
+              "details"
+            ]
+          }
+        }
+      ]
+    },
+    "ForeignFunding": {
+      "type": "object",
+      "properties": {
+        "answer": {
+          "$ref": "#/$defs/types.yes-no"
+        },
+        "details": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/Details"
+            }
+          ],
+          "description": "Required if you answered Yes. Enter up to 1,000 characters."
+        }
+      },
+      "required": [
+        "answer"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "answer": {
+                "const": true
+              }
+            },
+            "required": [
+              "answer"
+            ]
+          },
+          "then": {
+            "required": [
+              "details"
+            ]
+          }
+        }
+      ]
+    },
+    "ForeignOwned": {
+      "type": "object",
+      "properties": {
+        "answer": {
+          "$ref": "#/$defs/types.yes-no"
+        },
+        "details": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/Details"
+            }
+          ],
+          "description": "Required if you answered Yes. Enter up to 1,000 characters."
+        }
+      },
+      "required": [
+        "answer"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "answer": {
+                "const": true
+              }
+            },
+            "required": [
+              "answer"
+            ]
+          },
+          "then": {
+            "required": [
+              "details"
+            ]
+          }
+        }
+      ]
+    },
+    "WhollyForeignOwned": {
+      "type": "object",
+      "properties": {
+        "answer": {
+          "$ref": "#/$defs/types.yes-no"
+        },
+        "details": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/Details"
+            }
+          ],
+          "description": "Required if you answered Yes. Enter up to 1,000 characters."
+        }
+      },
+      "required": [
+        "answer"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "answer": {
+                "const": true
+              }
+            },
+            "required": [
+              "answer"
+            ]
+          },
+          "then": {
+            "required": [
+              "details"
+            ]
+          }
+        }
+      ]
+    },
+    "ForeignAffiliation": {
+      "type": "string",
+      "enum": [
+        "Yes",
+        "No",
+        "Unable to determine"
+      ],
+      "description": "Select Yes, No, or Unable to determine."
+    },
+    "VentureCapital": {
+      "type": "object",
+      "properties": {
+        "answer": {
+          "$ref": "#/$defs/types.yes-no"
+        },
+        "foreign_affiliation": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/ForeignAffiliation"
+            }
+          ],
+          "description": "Required if you answered Yes to question 5."
+        },
+        "details": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/Details"
+            }
+          ],
+          "description": "Required if you answered Yes or Unable to determine to question 5a. Enter up to 1,000 characters."
+        }
+      },
+      "required": [
+        "answer"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "answer": {
+                "const": true
+              }
+            },
+            "required": [
+              "answer"
+            ]
+          },
+          "then": {
+            "required": [
+              "foreign_affiliation"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "foreign_affiliation": {
+                "const": "Unable to determine"
+              }
+            },
+            "required": [
+              "foreign_affiliation"
+            ]
+          },
+          "then": {
+            "required": [
+              "details"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "foreign_affiliation": {
+                "const": "Yes"
+              }
+            },
+            "required": [
+              "foreign_affiliation"
+            ]
+          },
+          "then": {
+            "required": [
+              "details"
+            ]
+          }
+        }
+      ]
+    },
+    "SalesTransfers": {
+      "type": "object",
+      "properties": {
+        "answer": {
+          "$ref": "#/$defs/types.yes-no"
+        },
+        "details": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/Details"
+            }
+          ],
+          "description": "Required if you answered Yes. Enter up to 1,000 characters."
+        }
+      },
+      "required": [
+        "answer"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "answer": {
+                "const": true
+              }
+            },
+            "required": [
+              "answer"
+            ]
+          },
+          "then": {
+            "required": [
+              "details"
+            ]
+          }
+        }
+      ]
+    },
+    "RelatedForeignBusiness": {
+      "type": "object",
+      "properties": {
+        "answer": {
+          "$ref": "#/$defs/types.yes-no"
+        },
+        "details": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/Details"
+            }
+          ],
+          "description": "Required if you answered Yes. Enter up to 1,000 characters."
+        }
+      },
+      "required": [
+        "answer"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "answer": {
+                "const": true
+              }
+            },
+            "required": [
+              "answer"
+            ]
+          },
+          "then": {
+            "required": [
+              "details"
+            ]
+          }
+        }
+      ]
+    },
+    "ForeignInstitution": {
+      "type": "object",
+      "properties": {
+        "answer": {
+          "$ref": "#/$defs/types.yes-no"
+        },
+        "details": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/Details"
+            }
+          ],
+          "description": "Required if you answered Yes. Enter up to 1,000 characters."
+        }
+      },
+      "required": [
+        "answer"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "answer": {
+                "const": true
+              }
+            },
+            "required": [
+              "answer"
+            ]
+          },
+          "then": {
+            "required": [
+              "details"
+            ]
+          }
+        }
+      ]
+    },
+    "Disclosures": {
+      "type": "object",
+      "properties": {
+        "talent_recruitment": {
+          "$ref": "#/$defs/TalentRecruitment"
+        },
+        "foreign_funding": {
+          "$ref": "#/$defs/ForeignFunding"
+        },
+        "foreign_owned": {
+          "$ref": "#/$defs/ForeignOwned"
+        },
+        "wholly_foreign_owned": {
+          "$ref": "#/$defs/WhollyForeignOwned"
+        },
+        "venture_capital": {
+          "$ref": "#/$defs/VentureCapital"
+        },
+        "sales_transfers": {
+          "$ref": "#/$defs/SalesTransfers"
+        },
+        "related_foreign_business": {
+          "$ref": "#/$defs/RelatedForeignBusiness"
+        },
+        "foreign_institution": {
+          "$ref": "#/$defs/ForeignInstitution"
+        }
+      },
+      "required": [
+        "talent_recruitment",
+        "foreign_funding",
+        "foreign_owned",
+        "wholly_foreign_owned",
+        "venture_capital",
+        "sales_transfers",
+        "related_foreign_business",
+        "foreign_institution"
+      ]
+    },
+    "organization.name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60,
+      "description": "Enter the legal name of the organization.",
+      "title": "Organization Name"
+    },
+    "organization.ein": {
+      "type": "string",
+      "minLength": 9,
+      "maxLength": 30,
+      "description": "Enter either the TIN or EIN assigned by the Internal Revenue Service.",
+      "title": "EIN/TIN"
+    },
+    "types.yes-no": {
+      "type": "boolean",
+      "description": "Select Yes or No.",
+      "title": "Yes or No"
+    }
+  }
+}

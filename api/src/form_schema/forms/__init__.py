@@ -4,7 +4,6 @@ from src.db.models.competition_models import Form
 
 from ..registry.form_template_registry import form_template_registry
 from .attachment_form import AttachmentForm_v1_2
-from .usda_ad_1052_generated import FORM as AD1052Generated_v2_0
 from .attachments_generated import FORM as AttachmentsGenerated_v1_2
 from .budget_narrative_attachment import BudgetNarrativeAttachment_v1_2
 from .budget_narrative_generated import FORM as BudgetNarrativeGenerated_v1_2
@@ -13,6 +12,7 @@ from .ed_abstract_form_generated import FORM as EDAbstractGenerated_v1_1
 from .epa_form_4700_4 import EPA_FORM_4700_4_v5_0
 from .epa_key_contacts import EPA_KEY_CONTACT_v2_0
 from .epa_key_contacts_generated import FORM as EPAKeyContactsGenerated_v2_0
+from .foreign_relationships_generated import FORM as ForeignRelationshipsGenerated_v1_0
 from .gg_lobbying_form import GG_LobbyingForm_v1_1
 from .key_contacts import KeyContacts_v2_0
 from .key_contacts_generated import FORM as KeyContactsGenerated_v2_0
@@ -54,6 +54,7 @@ from .sf424d import SF424d_v1_1
 from .sflll import SFLLL_v2_0
 from .supplementary_neh_cover_sheet import SupplementaryNEHCoverSheet_v3_0
 from .usda_ad_1049_generated import FORM as AD1049Generated_v2_0
+from .usda_ad_1052_generated import FORM as AD1052Generated_v2_0
 
 logger = logging.getLogger(__name__)
 
@@ -105,6 +106,7 @@ _ALL_FORMS: list[Form] = [
     SF424RRMultiProjectCoverGenerated_v4_0,
     AD1049Generated_v2_0,
     AD1052Generated_v2_0,
+    ForeignRelationshipsGenerated_v1_0,
 ]
 
 # Forms generated from forms/specs that mirror a hand-written form still in _ALL_FORMS.
@@ -140,6 +142,7 @@ GENERATED_FORMS: list[Form] = [
     SF424RRMultiProjectCoverGenerated_v4_0,
     AD1049Generated_v2_0,
     AD1052Generated_v2_0,
+    ForeignRelationshipsGenerated_v1_0,
 ]
 
 

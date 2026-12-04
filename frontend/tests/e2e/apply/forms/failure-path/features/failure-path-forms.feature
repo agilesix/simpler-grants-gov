@@ -59,6 +59,7 @@ Feature: Apply - Application Form Failure Path
 			| sf424-individual                     | SF-424 Individual                           | required fields left empty                        |
 			| usda-ad-1049                         | USDA AD-1049                                | required fields left empty                        |
 			| usda-ad-1052                         | USDA AD-1052                                | required fields left empty                        |
+			| foreign-relationships                | Disclosure of Foreign Relationships         | required fields left empty                        |
 			| sf424-mandatory                      | SF424 Mandatory Form                        | required fields left empty                        |
 			| sf424-r-r                            | SF-424 (R&R)                                | required fields left empty                        |
 			| sf424-r-r-multi-project-cover        | SF-424 R&R Multi-Project Cover              | required fields left empty                        |

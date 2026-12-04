@@ -18,6 +18,8 @@ import {
   EPA_KEY_CONTACTS_OPPORTUNITY_DATA,
 } from "tests/e2e/apply/fixtures/epa-key-contacts-data";
 import { EPA_KEY_CONTACTS_FORM_CONFIG } from "tests/e2e/apply/fixtures/epa-key-contacts-field-definitions";
+import { FOREIGN_RELATIONSHIPS_GENERATED_OPPORTUNITY_DATA } from "tests/e2e/apply/fixtures/foreign-relationships-data";
+import { FOREIGN_RELATIONSHIPS_FORM_CONFIG } from "tests/e2e/apply/fixtures/foreign-relationships-field-definitions";
 import { GRANTSGOV_LOBBYING_OPPORTUNITY_DATA } from "tests/e2e/apply/fixtures/grantsgov-lobbying-data";
 import { GRANTSGOV_LOBBYING_FORM_CONFIG } from "tests/e2e/apply/fixtures/grantsgov-lobbying-field-definitions";
 import {
@@ -161,6 +163,7 @@ const PRINT_VIEW_FORM_DATA: PrintViewFormData[] = [
   SUPP_COVER_SHEET_NEH_OPPORTUNITY_DATA,
   USDA_AD_1049_GENERATED_OPPORTUNITY_DATA,
   USDA_AD_1052_GENERATED_OPPORTUNITY_DATA,
+  FOREIGN_RELATIONSHIPS_GENERATED_OPPORTUNITY_DATA,
 ];
 
 /**
@@ -211,6 +214,7 @@ const FORM_CONFIG_REGISTRY: Record<string, FillFormConfig> = {
   suppCoverSheetNEH: SUPP_COVER_SHEET_NEH_FORM_CONFIG,
   usdaAd1049Generated: USDA_AD_1049_FORM_CONFIG,
   usdaAd1052Generated: USDA_AD_1052_FORM_CONFIG,
+  foreignRelationshipsGenerated: FOREIGN_RELATIONSHIPS_FORM_CONFIG,
 };
 
 /**

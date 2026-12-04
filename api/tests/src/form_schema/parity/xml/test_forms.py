@@ -21,6 +21,7 @@ from tests.src.form_schema.parity.xml.diffs import (
     ed_abstract_form_generated,
     epa_key_contacts,
     epa_key_contacts_generated,
+    foreign_relationships_generated,
     key_contacts,
     key_contacts_generated,
     nasa_pi_and_aor_generated,
@@ -94,6 +95,7 @@ DIFFS = [
     sf424_r_r_multi_project_cover_generated.DIFF,
     usda_ad_1049_generated.DIFF,
     usda_ad_1052_generated.DIFF,
+    foreign_relationships_generated.DIFF,
 ]
 
 
