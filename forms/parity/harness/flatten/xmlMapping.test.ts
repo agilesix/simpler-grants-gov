@@ -41,6 +41,49 @@ describe("xmlMappingFields", () => {
     ]);
   });
 
+  describe("attributes", () => {
+    const attributes = {
+      root: {
+        Form: {
+          "@f:FormVersion": { $const: "1.0" },
+          Entity: {
+            "@f:EntityType": {
+              $match: {
+                value: { $field: "entity_type" },
+                case: { Prime: "Prime", Subawardee: "SubAwardee" },
+              },
+            },
+            Name: { $field: "entity_name" },
+          },
+        },
+      },
+    };
+
+    it("keys a field's attribute as `@` and its unprefixed name", () => {
+      expect([...xmlMappingFields(attributes).byLink.keys()]).toEqual([
+        "entity_type -> Entity/@EntityType",
+        "entity_name -> Entity/Name",
+      ]);
+    });
+
+    it("keys an attribute on the root element as `/@` and its name", () => {
+      const root = {
+        root: {
+          Form: { "@f:Kind": { $field: "kind" }, Name: { $field: "name" } },
+        },
+      };
+      expect([...xmlMappingFields(root).byLink.keys()]).toEqual([
+        "kind -> /@Kind",
+        "name -> Name",
+      ]);
+    });
+
+    it("leaves attributes out of field order", () => {
+      const fields = xmlMappingFields(attributes);
+      expect(fields.byXmlPath.get("Entity/@EntityType")?.order).toBeUndefined();
+    });
+  });
+
   it("compares scalar attachment and value lists at their repeated leaves", () => {
     const lists = {
       root: {

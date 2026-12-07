@@ -7,7 +7,7 @@ import { link, type XmlTransformFields } from "./xmlTransform.ts";
  *
  * The mapping is shaped like the XML, so the element path is the path of keys to a value,
  * without namespace prefixes; the JSON path is the value's `field` or `attachment`, below
- * any `each` it sits in (`[]` for the list's items). Attributes aren't fields, and both
+ * any `each` it sits in (`[]` for the list's items). An attribute is `@` and its name, and both
  * branches of a `when` are walked.
  */
 export function xmlMappingFields(mapping: Json): XmlTransformFields {
@@ -19,7 +19,10 @@ export function xmlMappingFields(mapping: Json): XmlTransformFields {
   let order = 0;
 
   const add = (jsonPath: string, xmlPath: string) => {
-    const field = { order: order++, rules: {} };
+    // XML doesn't order attributes, so an attribute has no position to compare.
+    const field = xmlPath.split("/").at(-1)?.startsWith("@")
+      ? { rules: {} }
+      : { order: order++, rules: {} };
     fields.byJsonPath.set(jsonPath, field);
     fields.byXmlPath.set(xmlPath, field);
     fields.byLink.set(link(jsonPath, xmlPath), field);
@@ -57,7 +60,9 @@ export function xmlMappingFields(mapping: Json): XmlTransformFields {
   const visit = (value: unknown, xml: string[], item: string[]): void => {
     if (!value || typeof value !== "object") return; // a literal `case` entry
     const v = value as Json;
-    const xmlPath = xml.join("/");
+    // The XSD flattener writes the root element's attributes as `/@Name`.
+    const xmlPath =
+      xml.length === 1 && xml[0].startsWith("@") ? `/${xml[0]}` : xml.join("/");
     if (typeof v.$field === "string") return add(json(item, v.$field), xmlPath);
     if (typeof v.$attachment === "string")
       return add(json(item, v.$attachment), xmlPath);
@@ -88,8 +93,11 @@ export function xmlMappingFields(mapping: Json): XmlTransformFields {
       return;
     }
     for (const [key, child] of Object.entries(v)) {
-      if (key.startsWith("@")) continue;
-      visit(child, [...xml, key.replace(/^[^:]*:/, "")], item);
+      // An attribute keeps its `@` without the prefix, as the XSD's attribute paths do.
+      const name = key.startsWith("@")
+        ? `@${key.slice(1).replace(/^[^:]*:/, "")}`
+        : key.replace(/^[^:]*:/, "");
+      visit(child, [...xml, name], item);
     }
   };
 
