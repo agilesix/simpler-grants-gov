@@ -102,6 +102,8 @@ import {
 } from "tests/e2e/apply/fixtures/sf424short-field-definitions";
 import { SFLLL_OPPORTUNITY_DATA } from "tests/e2e/apply/fixtures/sfLLL-data";
 import { SFLLL_FORM_CONFIG } from "tests/e2e/apply/fixtures/sfLLL-field-definitions";
+import { SFLLL_GENERATED_OPPORTUNITY_DATA } from "tests/e2e/apply/fixtures/sflll-generated-data";
+import { SFLLL_GENERATED_FORM_CONFIG } from "tests/e2e/apply/fixtures/sflll-generated-field-definitions";
 import { SUPP_COVER_SHEET_NEH_OPPORTUNITY_DATA } from "tests/e2e/apply/fixtures/supp-cover-sheet-neh-grantsprogram-data";
 import { SUPP_COVER_SHEET_NEH_FORM_CONFIG } from "tests/e2e/apply/fixtures/supp-cover-sheet-neh-grantsprogram-field-definitions";
 import { USDA_AD_1049_GENERATED_OPPORTUNITY_DATA } from "tests/e2e/apply/fixtures/usda-ad-1049-data";
@@ -167,6 +169,7 @@ const PRINT_VIEW_FORM_DATA: PrintViewFormData[] = [
   USDA_AD_1052_GENERATED_OPPORTUNITY_DATA,
   FOREIGN_RELATIONSHIPS_GENERATED_OPPORTUNITY_DATA,
   HUD_DISCLOSURE_REPORT_GENERATED_OPPORTUNITY_DATA,
+  SFLLL_GENERATED_OPPORTUNITY_DATA,
 ];
 
 /**
@@ -219,6 +222,7 @@ const FORM_CONFIG_REGISTRY: Record<string, FillFormConfig> = {
   usdaAd1052Generated: USDA_AD_1052_FORM_CONFIG,
   foreignRelationshipsGenerated: FOREIGN_RELATIONSHIPS_FORM_CONFIG,
   hudDisclosureReportGenerated: HUD_DISCLOSURE_REPORT_FORM_CONFIG,
+  sflllGenerated: SFLLL_GENERATED_FORM_CONFIG,
 };
 
 /**

@@ -1,0 +1,352 @@
+{
+  "format": "xml-mapping",
+  "namespaces": {
+    "default": "http://apply.grants.gov/forms/SFLLL_2_0-V2.0",
+    "SFLLL_2_0": "http://apply.grants.gov/forms/SFLLL_2_0-V2.0",
+    "globLib": "http://apply.grants.gov/system/GlobalLibrary-V2.0"
+  },
+  "xsd_url": "https://apply07.grants.gov/apply/forms/schemas/SFLLL_2_0-V2.0.xsd",
+  "root": {
+    "LobbyingActivitiesDisclosure_2_0": {
+      "@SFLLL_2_0:FormVersion": {
+        "$const": "2.0"
+      },
+      "FederalActionType": {
+        "$match": {
+          "value": {
+            "$field": "federal_action.type"
+          },
+          "case": {
+            "Contract": "Contract",
+            "Grant": "Grant",
+            "Cooperative Agreement": "CoopAgree",
+            "Loan": "Loan",
+            "Loan Guarantee": "LoanGuarantee",
+            "Loan Insurance": "LoanInsurance"
+          }
+        }
+      },
+      "FederalActionStatus": {
+        "$match": {
+          "value": {
+            "$field": "federal_action.status"
+          },
+          "case": {
+            "Bid/Offer/Application": "BidOffer",
+            "Initial Award": "InitialAward",
+            "Post-Award": "PostAward"
+          }
+        }
+      },
+      "ReportType": {
+        "$match": {
+          "value": {
+            "$field": "report.type"
+          },
+          "case": {
+            "Initial Filing": "InitialFiling",
+            "Material Change": "MaterialChange"
+          }
+        }
+      },
+      "MaterialChangeSupplement": {
+        "$when": {
+          "condition": {
+            "field": "report.type",
+            "operator": "equals",
+            "value": "Material Change"
+          },
+          "then": {
+            "$when": {
+              "condition": {
+                "field": "report.material_change",
+                "operator": "exists"
+              },
+              "then": {
+                "@SFLLL_2_0:ReportType": {
+                  "$const": "MaterialChange"
+                },
+                "MaterialChangeYear": {
+                  "$field": "report.material_change.year"
+                },
+                "MaterialChangeQuarter": {
+                  "$field": "report.material_change.quarter"
+                },
+                "LastReportDate": {
+                  "$field": "report.material_change.last_report_date"
+                }
+              }
+            }
+          }
+        }
+      },
+      "ReportEntity": {
+        "@SFLLL_2_0:ReportEntityType": {
+          "$match": {
+            "value": {
+              "$field": "reporting_entity.entity_type"
+            },
+            "case": {
+              "Prime": "Prime",
+              "Subawardee": "SubAwardee"
+            }
+          }
+        },
+        "ReportEntityIsPrime": {
+          "$match": {
+            "value": {
+              "$field": "reporting_entity.entity_type"
+            },
+            "case": {
+              "Prime": "Y: Yes",
+              "Subawardee": "N: No"
+            }
+          }
+        },
+        "ReportingEntity": {
+          "EntityType": {
+            "$match": {
+              "value": {
+                "$field": "reporting_entity.entity_type"
+              },
+              "case": {
+                "Prime": "Prime",
+                "Subawardee": "SubAwardee"
+              }
+            }
+          },
+          "OrganizationName": {
+            "$field": "reporting_entity.awardee.name"
+          },
+          "Address": {
+            "Street1": {
+              "$field": "reporting_entity.awardee.address.street1"
+            },
+            "Street2": {
+              "$field": "reporting_entity.awardee.address.street2"
+            },
+            "City": {
+              "$field": "reporting_entity.awardee.address.city"
+            },
+            "State": {
+              "$field": "reporting_entity.awardee.address.state"
+            },
+            "ZipPostalCode": {
+              "$field": "reporting_entity.awardee.address.zip_code"
+            }
+          },
+          "CongressionalDistrict": {
+            "$field": "reporting_entity.awardee.congressional_district"
+          }
+        },
+        "PrimeIfSubawardee": {
+          "$when": {
+            "condition": {
+              "field": "reporting_entity.entity_type",
+              "operator": "equals",
+              "value": "Subawardee"
+            },
+            "then": {
+              "$when": {
+                "condition": {
+                  "field": "reporting_entity.prime",
+                  "operator": "exists"
+                },
+                "then": {
+                  "EntityType": {
+                    "$const": "Prime"
+                  },
+                  "OrganizationName": {
+                    "$field": "reporting_entity.prime.name"
+                  },
+                  "Address": {
+                    "Street1": {
+                      "$field": "reporting_entity.prime.address.street1"
+                    },
+                    "Street2": {
+                      "$field": "reporting_entity.prime.address.street2"
+                    },
+                    "City": {
+                      "$field": "reporting_entity.prime.address.city"
+                    },
+                    "State": {
+                      "$field": "reporting_entity.prime.address.state"
+                    },
+                    "ZipPostalCode": {
+                      "$field": "reporting_entity.prime.address.zip_code"
+                    }
+                  },
+                  "CongressionalDistrict": {
+                    "$field": "reporting_entity.prime.congressional_district"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "Tier": {
+          "$when": {
+            "condition": {
+              "all": [
+                {
+                  "field": "reporting_entity.entity_type",
+                  "operator": "equals",
+                  "value": "Subawardee"
+                },
+                {
+                  "field": "reporting_entity.tier",
+                  "operator": "exists"
+                }
+              ]
+            },
+            "then": {
+              "@SFLLL_2_0:ReportEntityType": {
+                "$match": {
+                  "value": {
+                    "$field": "reporting_entity.entity_type"
+                  },
+                  "case": {
+                    "Prime": "Prime",
+                    "Subawardee": "SubAwardee"
+                  }
+                }
+              },
+              "TierValue": {
+                "$field": "reporting_entity.tier"
+              }
+            }
+          }
+        }
+      },
+      "FederalAgencyDepartment": {
+        "$field": "federal_agency"
+      },
+      "FederalProgramName": {
+        "FederalProgramName": {
+          "$field": "federal_program_name"
+        },
+        "CFDANumber": {
+          "$field": "assistance_listing_number"
+        }
+      },
+      "FederalActionNumber": {
+        "$field": "federal_action_number"
+      },
+      "AwardAmount": {
+        "$field": "award_amount"
+      },
+      "LobbyingRegistrant": {
+        "IndividualName": {
+          "globLib:PrefixName": {
+            "$field": "lobbying_registrant.name.prefix"
+          },
+          "globLib:FirstName": {
+            "$field": "lobbying_registrant.name.first_name"
+          },
+          "globLib:MiddleName": {
+            "$field": "lobbying_registrant.name.middle_name"
+          },
+          "globLib:LastName": {
+            "$field": "lobbying_registrant.name.last_name"
+          },
+          "globLib:SuffixName": {
+            "$field": "lobbying_registrant.name.suffix"
+          }
+        },
+        "Address": {
+          "Street1": {
+            "$field": "lobbying_registrant.address.street1"
+          },
+          "Street2": {
+            "$field": "lobbying_registrant.address.street2"
+          },
+          "City": {
+            "$field": "lobbying_registrant.address.city"
+          },
+          "State": {
+            "$field": "lobbying_registrant.address.state"
+          },
+          "ZipPostalCode": {
+            "$field": "lobbying_registrant.address.zip_code"
+          }
+        }
+      },
+      "IndividualsPerformingServices": {
+        "Individual": {
+          "$each": {
+            "items": {
+              "$field": "individuals_performing_services"
+            },
+            "map": {
+              "Name": {
+                "globLib:PrefixName": {
+                  "$field": "name.prefix"
+                },
+                "globLib:FirstName": {
+                  "$field": "name.first_name"
+                },
+                "globLib:MiddleName": {
+                  "$field": "name.middle_name"
+                },
+                "globLib:LastName": {
+                  "$field": "name.last_name"
+                },
+                "globLib:SuffixName": {
+                  "$field": "name.suffix"
+                }
+              },
+              "Address": {
+                "Street1": {
+                  "$field": "address.street1"
+                },
+                "Street2": {
+                  "$field": "address.street2"
+                },
+                "City": {
+                  "$field": "address.city"
+                },
+                "State": {
+                  "$field": "address.state"
+                },
+                "ZipPostalCode": {
+                  "$field": "address.zip_code"
+                }
+              }
+            }
+          }
+        }
+      },
+      "SignatureBlock": {
+        "Name": {
+          "globLib:PrefixName": {
+            "$field": "signer.name.prefix"
+          },
+          "globLib:FirstName": {
+            "$field": "signer.name.first_name"
+          },
+          "globLib:MiddleName": {
+            "$field": "signer.name.middle_name"
+          },
+          "globLib:LastName": {
+            "$field": "signer.name.last_name"
+          },
+          "globLib:SuffixName": {
+            "$field": "signer.name.suffix"
+          }
+        },
+        "Title": {
+          "$field": "signer.title"
+        },
+        "Telephone": {
+          "$field": "signer.telephone"
+        },
+        "SignedDate": {
+          "$field": "signer.date_signed"
+        },
+        "Signature": {
+          "$field": "signer.signature"
+        }
+      }
+    }
+  }
+}

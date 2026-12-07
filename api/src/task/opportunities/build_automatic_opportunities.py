@@ -77,6 +77,7 @@ from src.form_schema.forms import (
     SF424Short_v3_0,
     SF424ShortGenerated_v3_0,
     SFLLL_v2_0,
+    SFLLLGenerated_v2_0,
     SupplementaryNEHCoverSheet_v3_0,
     get_active_forms,
     get_forms_for_all_forms_competition,
@@ -856,6 +857,12 @@ class BuildAutomaticOpportunitiesTask(Task):
                 "HUD Applicant/Recipient Disclosure/Update Report (Generated)",
                 HUDDisclosureReportGenerated_v4_0.form_id,
                 "e8e88c5e-ba77-461d-be8e-58f42cf4593a",
+            ),
+            (
+                "E2E-SFLLLG",
+                "SF-LLL (Generated)",
+                SFLLLGenerated_v2_0.form_id,
+                "3ef32621-a66c-444e-9335-de0c6ac93792",
             ),
             (
                 "E2E-SF424",

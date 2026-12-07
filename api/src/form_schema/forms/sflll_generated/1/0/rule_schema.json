@@ -1,0 +1,24 @@
+{
+  "federal_program_name": {
+    "gg_pre_population": {
+      "rule": "assistance_listing_program_title"
+    }
+  },
+  "assistance_listing_number": {
+    "gg_pre_population": {
+      "rule": "assistance_listing_number"
+    }
+  },
+  "signer": {
+    "signature": {
+      "gg_post_population": {
+        "rule": "signature"
+      }
+    },
+    "date_signed": {
+      "gg_post_population": {
+        "rule": "current_date"
+      }
+    }
+  }
+}

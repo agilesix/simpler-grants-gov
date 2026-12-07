@@ -49,6 +49,7 @@ from tests.src.form_schema.parity.xml.diffs import (
     sf424_r_r_generated,
     sf424_r_r_multi_project_cover_generated,
     sf424_short_generated,
+    sflll_generated,
     usda_ad_1049_generated,
     usda_ad_1052_generated,
 )
@@ -98,6 +99,7 @@ DIFFS = [
     usda_ad_1052_generated.DIFF,
     foreign_relationships_generated.DIFF,
     hud_disclosure_report_generated.DIFF,
+    sflll_generated.DIFF,
 ]
 
 

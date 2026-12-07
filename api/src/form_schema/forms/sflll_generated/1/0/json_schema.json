@@ -1,0 +1,869 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "federal_action": {
+      "$ref": "#/$defs/FederalAction"
+    },
+    "report": {
+      "$ref": "#/$defs/Report"
+    },
+    "reporting_entity": {
+      "$ref": "#/$defs/ReportingEntity"
+    },
+    "federal_agency": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40,
+      "description": "Enter the name of the Federal Department or Agency making the award or loan commitment. This field is required.",
+      "title": "Federal Department/Agency"
+    },
+    "federal_program_name": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/opportunity.assistance-listing-title"
+        }
+      ],
+      "description": "Pre-populated from the application cover sheet.",
+      "title": "Federal Program Name/Description",
+      "readOnly": true
+    },
+    "assistance_listing_number": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/opportunity.assistance-listing-number"
+        }
+      ],
+      "description": "Pre-populated from the application cover sheet.",
+      "title": "Assistance Listing Number, if applicable",
+      "readOnly": true
+    },
+    "federal_action_number": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 110,
+      "description": "Enter the most appropriate Federal identifying number available for the Federal action, identified in item 1 (e.g., Request for Proposal (RFP) number, invitation for Bid (IFB) number, grant announcement number, the contract, grant, or loan award number, the application/proposal control number assigned by the Federal agency). Include prefixes, e.g., \"RFP-DE-90-001\".",
+      "title": "Federal Action Number, if known"
+    },
+    "award_amount": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/types.budget-amount"
+        }
+      ],
+      "description": "For a covered Federal action where there has been an award or loan commitment by the Federal agency, enter the Federal amount of the award/loan commitment of the prime entity identified in item 4 or 5.",
+      "title": "Award Amount, if known"
+    },
+    "lobbying_registrant": {
+      "$ref": "#/$defs/LobbyingRegistrant"
+    },
+    "individuals_performing_services": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Individual"
+      },
+      "minItems": 1,
+      "maxItems": 10,
+      "description": "Enter up to 10 individuals performing services.",
+      "title": "Individual Performing Services (including address if different from No. 10a)"
+    },
+    "signer": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/SFLLLSigner"
+        }
+      ],
+      "properties": {
+        "signature": {
+          "readOnly": true
+        },
+        "date_signed": {
+          "readOnly": true
+        }
+      }
+    }
+  },
+  "required": [
+    "federal_action",
+    "report",
+    "reporting_entity",
+    "federal_agency",
+    "lobbying_registrant",
+    "individuals_performing_services",
+    "signer"
+  ],
+  "examples": [
+    {
+      "federal_action": {
+        "type": "Cooperative Agreement",
+        "status": "Post-Award"
+      },
+      "report": {
+        "type": "Material Change",
+        "material_change": {
+          "year": "2027",
+          "quarter": 2,
+          "last_report_date": "2027-01-15"
+        }
+      },
+      "reporting_entity": {
+        "entity_type": "Subawardee",
+        "tier": 1,
+        "awardee": {
+          "name": "Harbor Analytics LLC",
+          "address": {
+            "street1": "45 Pier Road",
+            "city": "Baltimore",
+            "state": "MD: Maryland"
+          }
+        },
+        "prime": {
+          "name": "Chesapeake Research Consortium",
+          "address": {
+            "street1": "645 Contees Wharf Road",
+            "city": "Edgewater",
+            "state": "MD: Maryland",
+            "zip_code": "21037"
+          },
+          "congressional_district": "MD-003"
+        }
+      },
+      "federal_agency": "Department of Commerce",
+      "lobbying_registrant": {
+        "name": {
+          "first_name": "Dana",
+          "last_name": "Whitfield"
+        },
+        "address": {
+          "street1": "1200 K Street NW",
+          "street2": "Suite 800",
+          "city": "Washington",
+          "state": "DC: District of Columbia",
+          "zip_code": "20005"
+        }
+      },
+      "individuals_performing_services": [
+        {
+          "name": {
+            "first_name": "Dana",
+            "last_name": "Whitfield"
+          }
+        },
+        {
+          "name": {
+            "prefix": "Ms.",
+            "first_name": "Priya",
+            "last_name": "Natarajan"
+          },
+          "address": {
+            "street1": "88 Market Street",
+            "city": "Annapolis",
+            "state": "MD: Maryland"
+          }
+        }
+      ],
+      "signer": {
+        "name": {
+          "first_name": "Elena",
+          "last_name": "Ruiz"
+        }
+      }
+    },
+    {
+      "federal_action": {
+        "type": "Grant",
+        "status": "Initial Award"
+      },
+      "report": {
+        "type": "Initial Filing"
+      },
+      "reporting_entity": {
+        "entity_type": "Prime",
+        "awardee": {
+          "name": "Great Lakes Water Institute",
+          "address": {
+            "street1": "300 Lakeshore Drive",
+            "city": "Milwaukee",
+            "state": "WI: Wisconsin",
+            "zip_code": "53202"
+          },
+          "congressional_district": "WI-004"
+        }
+      },
+      "federal_agency": "Environmental Protection Agency",
+      "federal_program_name": "Great Lakes Restoration",
+      "assistance_listing_number": "66.469",
+      "federal_action_number": "EPA-R5-GL2027-01",
+      "award_amount": "500000.00",
+      "lobbying_registrant": {
+        "name": {
+          "first_name": "Dana",
+          "last_name": "Whitfield"
+        },
+        "address": {
+          "street1": "1200 K Street NW",
+          "street2": "Suite 800",
+          "city": "Washington",
+          "state": "DC: District of Columbia",
+          "zip_code": "20005"
+        }
+      },
+      "individuals_performing_services": [
+        {
+          "name": {
+            "first_name": "Dana",
+            "last_name": "Whitfield"
+          }
+        }
+      ],
+      "signer": {
+        "name": {
+          "first_name": "Marcus",
+          "last_name": "Lee"
+        },
+        "title": "Executive Director",
+        "telephone": "414-555-0142"
+      }
+    }
+  ],
+  "description": "Disclosure of Lobbying Activities (SF-LLL), Grants.gov version 2.0.",
+  "$defs": {
+    "FederalActionType": {
+      "type": "string",
+      "enum": [
+        "Contract",
+        "Grant",
+        "Cooperative Agreement",
+        "Loan",
+        "Loan Guarantee",
+        "Loan Insurance"
+      ],
+      "description": "The type of covered Federal action."
+    },
+    "FederalActionStatus": {
+      "type": "string",
+      "enum": [
+        "Bid/Offer/Application",
+        "Initial Award",
+        "Post-Award"
+      ],
+      "description": "The status of the covered Federal action."
+    },
+    "FederalAction": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/FederalActionType"
+            }
+          ],
+          "description": "Identify the type of covered Federal action for which lobbying activity is and/or has been secured to influence the outcome of a covered Federal action. This field is required.",
+          "title": "Type of Federal Action"
+        },
+        "status": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/FederalActionStatus"
+            }
+          ],
+          "description": "Identify the status of the covered Federal action. This field is required.",
+          "title": "Status of Federal Action"
+        }
+      },
+      "required": [
+        "type",
+        "status"
+      ]
+    },
+    "SFLLLReportType": {
+      "type": "string",
+      "enum": [
+        "Initial Filing",
+        "Material Change"
+      ],
+      "description": "Whether the report is the first one or follows a material change."
+    },
+    "MaterialChange": {
+      "type": "object",
+      "properties": {
+        "year": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 4,
+          "pattern": "^[1-9][0-9]{3}$",
+          "description": "If this is a follow up report caused by a material change to the information previously reported, enter the year in which the change occurred.",
+          "title": "Year"
+        },
+        "quarter": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4,
+          "description": "If this is a follow up report caused by a material change to the information previously reported, enter the quarter in which the change occurred.",
+          "title": "Quarter"
+        },
+        "last_report_date": {
+          "type": "string",
+          "format": "date",
+          "description": "Enter the date of the previously submitted report by this reporting entity for this covered Federal action.",
+          "title": "Date of Last Report"
+        }
+      },
+      "required": [
+        "year",
+        "quarter",
+        "last_report_date"
+      ],
+      "description": "The year, quarter, and last report date of a material change.",
+      "title": "For Material Change Only"
+    },
+    "Report": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/SFLLLReportType"
+            }
+          ],
+          "description": "Identify the appropriate classification of this report. If this is a follow up report caused by a material change to the information previously reported, enter the year and quarter in which the change occurred. Enter the date of the previously submitted report by this reporting entity for this covered Federal action. This field is required.",
+          "title": "Report Type"
+        },
+        "material_change": {
+          "$ref": "#/$defs/MaterialChange"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "Material Change"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "required": [
+              "material_change"
+            ]
+          }
+        }
+      ]
+    },
+    "EntityType": {
+      "type": "string",
+      "enum": [
+        "Prime",
+        "Subawardee"
+      ],
+      "description": "Whether the reporting entity is the prime recipient or a subawardee."
+    },
+    "StateCode": {
+      "type": "string",
+      "enum": [
+        "AL: Alabama",
+        "AK: Alaska",
+        "AZ: Arizona",
+        "AR: Arkansas",
+        "CA: California",
+        "CO: Colorado",
+        "CT: Connecticut",
+        "DE: Delaware",
+        "DC: District of Columbia",
+        "FL: Florida",
+        "GA: Georgia",
+        "HI: Hawaii",
+        "ID: Idaho",
+        "IL: Illinois",
+        "IN: Indiana",
+        "IA: Iowa",
+        "KS: Kansas",
+        "KY: Kentucky",
+        "LA: Louisiana",
+        "ME: Maine",
+        "MD: Maryland",
+        "MA: Massachusetts",
+        "MI: Michigan",
+        "MN: Minnesota",
+        "MS: Mississippi",
+        "MO: Missouri",
+        "MT: Montana",
+        "NE: Nebraska",
+        "NV: Nevada",
+        "NH: New Hampshire",
+        "NJ: New Jersey",
+        "NM: New Mexico",
+        "NY: New York",
+        "NC: North Carolina",
+        "ND: North Dakota",
+        "OH: Ohio",
+        "OK: Oklahoma",
+        "OR: Oregon",
+        "PA: Pennsylvania",
+        "RI: Rhode Island",
+        "SC: South Carolina",
+        "SD: South Dakota",
+        "TN: Tennessee",
+        "TX: Texas",
+        "UT: Utah",
+        "VT: Vermont",
+        "VA: Virginia",
+        "WA: Washington",
+        "WV: West Virginia",
+        "WI: Wisconsin",
+        "WY: Wyoming",
+        "AS: American Samoa",
+        "FM: Federated States of Micronesia",
+        "GU: Guam",
+        "MH: Marshall Islands",
+        "MP: Northern Mariana Islands",
+        "PW: Palau",
+        "PR: Puerto Rico",
+        "VI: Virgin Islands",
+        "FQ: Baker Island",
+        "HQ: Howland Island",
+        "DQ: Jarvis Island",
+        "JQ: Johnston Atoll",
+        "KQ: Kingman Reef",
+        "MQ: Midway Islands",
+        "BQ: Navassa Island",
+        "LQ: Palmyra Atoll",
+        "WQ: Wake Island",
+        "AA: Armed Forces Americas (except Canada)",
+        "AE: Armed Forces Europe, the Middle East, and Canada",
+        "AP: Armed Forces Pacific"
+      ],
+      "description": "US State or Territory Code",
+      "title": "State"
+    },
+    "USAddress": {
+      "type": "object",
+      "properties": {
+        "street1": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/types.address.street-1"
+            }
+          ],
+          "description": "Enter the first line of the street address.",
+          "title": "Street 1"
+        },
+        "street2": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/types.address.street-2"
+            }
+          ],
+          "description": "Enter the second line of the street address.",
+          "title": "Street 2"
+        },
+        "city": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/types.address.city"
+            }
+          ],
+          "description": "Enter the city.",
+          "title": "City"
+        },
+        "state": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/StateCode"
+            }
+          ],
+          "description": "Select the state.",
+          "title": "State"
+        },
+        "zip_code": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/types.address.zip-code"
+            }
+          ],
+          "maxLength": 10,
+          "description": "Enter the Zip Code (or ZIP+4).",
+          "title": "Zip"
+        }
+      },
+      "required": [
+        "street1",
+        "city"
+      ],
+      "description": "A US address."
+    },
+    "Awardee": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Enter the name of the organization. This field is required.",
+          "title": "Name"
+        },
+        "address": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/USAddress"
+            }
+          ],
+          "title": "Address"
+        },
+        "congressional_district": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/types.congressional-district"
+            }
+          ],
+          "description": "If known, enter the Congressional District as two state characters, a hyphen, and three characters (e.g., CA-005).",
+          "title": "Congressional District, if known"
+        }
+      },
+      "required": [
+        "name",
+        "address"
+      ],
+      "description": "An organization that receives the award, and its address."
+    },
+    "PrimeAwardee": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Enter the name of the organization. This field is required.",
+          "title": "Name"
+        },
+        "address": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/USAddress"
+            }
+          ],
+          "title": "Address"
+        },
+        "congressional_district": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/types.congressional-district"
+            }
+          ],
+          "description": "If known, enter the Congressional District as two state characters, a hyphen, and three characters (e.g., CA-005).",
+          "title": "Congressional District, if known"
+        }
+      },
+      "required": [
+        "name",
+        "address"
+      ],
+      "description": "The prime Federal recipient, when the reporting entity is a subawardee."
+    },
+    "ReportingEntity": {
+      "type": "object",
+      "properties": {
+        "entity_type": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/EntityType"
+            }
+          ],
+          "description": "Check the appropriate classification of the reporting entity that designates if it is, or expects to be, a prime or subaward recipient.",
+          "title": "Reporting Entity"
+        },
+        "tier": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 99,
+          "description": "Identify the tier of the subawardee, e.g., the first subawardee of the prime is the 1st tier.",
+          "title": "Tier if known"
+        },
+        "awardee": {
+          "$ref": "#/$defs/Awardee"
+        },
+        "prime": {
+          "$ref": "#/$defs/PrimeAwardee"
+        }
+      },
+      "required": [
+        "entity_type",
+        "awardee"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "entity_type": {
+                "const": "Subawardee"
+              }
+            },
+            "required": [
+              "entity_type"
+            ]
+          },
+          "then": {
+            "required": [
+              "prime"
+            ]
+          }
+        }
+      ]
+    },
+    "LobbyingRegistrant": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/person.name"
+        },
+        "address": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/USAddress"
+            }
+          ],
+          "title": "Address"
+        }
+      },
+      "required": [
+        "name"
+      ]
+    },
+    "Individual": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/person.name"
+        },
+        "address": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/USAddress"
+            }
+          ],
+          "title": "Address"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "description": "An individual performing services, with an address if it differs from the registrant's."
+    },
+    "SFLLLSigner": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/person.name"
+        },
+        "title": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/person.title"
+            }
+          ],
+          "description": "Enter the title of the Certifying Official.",
+          "title": "Title"
+        },
+        "telephone": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/types.contact-info.phone-number"
+            }
+          ],
+          "description": "Enter the telephone number of the certifying official.",
+          "title": "Telephone No."
+        },
+        "signature": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/certification.signature"
+            }
+          ],
+          "description": "Completed by Grants.gov upon submission.",
+          "title": "Signature",
+          "readOnly": true
+        },
+        "date_signed": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/certification.date-signed"
+            }
+          ],
+          "description": "Completed by Grants.gov upon submission.",
+          "title": "Date",
+          "readOnly": true
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "description": "The certifying official who signs the form."
+    },
+    "opportunity.assistance-listing-title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120,
+      "description": "The program title associated with the assistance listing.",
+      "title": "Assistance Listing Title"
+    },
+    "opportunity.assistance-listing-number": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 15,
+      "description": "The assistance listing number associated with this competition.",
+      "title": "Assistance Listing Number"
+    },
+    "types.budget-amount": {
+      "type": "string",
+      "maxLength": 15,
+      "pattern": "^\\d{1,12}([.]\\d{2})?$",
+      "description": "Enter the amount in dollars, with cents if any.",
+      "title": "Amount"
+    },
+    "types.address.street-1": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 55,
+      "description": "Enter the first line of the street address."
+    },
+    "types.address.street-2": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 55,
+      "description": "Enter the second line of the street address."
+    },
+    "types.address.city": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 35,
+      "description": "Enter the city."
+    },
+    "types.address.zip-code": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 30,
+      "description": "Enter the zip / postal code."
+    },
+    "types.congressional-district": {
+      "type": "string",
+      "minLength": 6,
+      "maxLength": 6,
+      "pattern": "^[A-Z0-9]{2}-[A-Za-z0-9]{3}$",
+      "description": "Enter the congressional district as two state characters, a hyphen and three characters."
+    },
+    "person.name": {
+      "type": "object",
+      "properties": {
+        "prefix": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/person.name.prefix"
+            }
+          ],
+          "title": "Prefix"
+        },
+        "first_name": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/person.name.first-name"
+            }
+          ],
+          "title": "First Name"
+        },
+        "middle_name": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/person.name.middle-name"
+            }
+          ],
+          "title": "Middle Name"
+        },
+        "last_name": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/person.name.last-name"
+            }
+          ],
+          "title": "Last Name"
+        },
+        "suffix": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/person.name.suffix"
+            }
+          ],
+          "title": "Suffix"
+        }
+      },
+      "required": [
+        "first_name",
+        "last_name"
+      ],
+      "description": "A person's name, in five parts. First and last name are required.",
+      "title": "Name"
+    },
+    "person.name.prefix": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 10,
+      "description": "Enter the prefix."
+    },
+    "person.name.first-name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 35,
+      "description": "Enter the first name."
+    },
+    "person.name.middle-name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 25,
+      "description": "Enter the middle name."
+    },
+    "person.name.last-name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60,
+      "description": "Enter the last name."
+    },
+    "person.name.suffix": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 10,
+      "description": "Enter the suffix."
+    },
+    "person.title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 45,
+      "description": "Enter the position title.",
+      "title": "Title"
+    },
+    "types.contact-info.phone-number": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 25,
+      "description": "Enter the daytime telephone number.",
+      "title": "Phone Number"
+    },
+    "certification.signature": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 144,
+      "description": "The signer's name, completed upon submission.",
+      "title": "Signature"
+    },
+    "certification.date-signed": {
+      "type": "string",
+      "format": "date",
+      "description": "The date signed, completed upon submission.",
+      "title": "Date Signed"
+    }
+  }
+}

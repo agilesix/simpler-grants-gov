@@ -15,6 +15,10 @@ namespace Forms.SFLLL;
 
 // The data only: how an applicant is shown it is `SFLLLLayout`, in layout.tsp.
 /** Disclosure of Lobbying Activities (SF-LLL), Grants.gov version 2.0. */
+@Sgg.sync(#{
+  instructions: "ec6246c8-a19c-404c-93fc-2ee3187bda40",
+  xml: "mapping",
+})
 @Meta.form(#{
   id: "sflll",
   formName: "Disclosure of Lobbying Activities (SF-LLL)",

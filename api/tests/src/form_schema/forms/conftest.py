@@ -47,6 +47,7 @@ from src.form_schema.forms import (
     SF424Short_v3_0,
     SF424ShortGenerated_v3_0,
     SFLLL_v2_0,
+    SFLLLGenerated_v2_0,
     SupplementaryNEHCoverSheet_v3_0,
 )
 from src.form_schema.jsonschema_resolver import resolve_jsonschema
@@ -340,6 +341,11 @@ def foreign_relationships_generated_v1_0():
 @pytest.fixture(scope="session")
 def hud_disclosure_report_generated_v4_0():
     return setup_resolved_form(HUDDisclosureReportGenerated_v4_0)
+
+
+@pytest.fixture(scope="session")
+def sflll_generated_v2_0():
+    return setup_resolved_form(SFLLLGenerated_v2_0)
 
 
 @pytest.fixture(scope="session")

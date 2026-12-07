@@ -53,6 +53,7 @@ from .sf424b import SF424b_v1_1
 from .sf424c import SF424c_v2_0
 from .sf424d import SF424d_v1_1
 from .sflll import SFLLL_v2_0
+from .sflll_generated import FORM as SFLLLGenerated_v2_0
 from .supplementary_neh_cover_sheet import SupplementaryNEHCoverSheet_v3_0
 from .usda_ad_1049_generated import FORM as AD1049Generated_v2_0
 from .usda_ad_1052_generated import FORM as AD1052Generated_v2_0
@@ -109,6 +110,7 @@ _ALL_FORMS: list[Form] = [
     AD1052Generated_v2_0,
     ForeignRelationshipsGenerated_v1_0,
     HUDDisclosureReportGenerated_v4_0,
+    SFLLLGenerated_v2_0,
 ]
 
 # Forms generated from forms/specs that mirror a hand-written form still in _ALL_FORMS.
@@ -146,6 +148,7 @@ GENERATED_FORMS: list[Form] = [
     AD1052Generated_v2_0,
     ForeignRelationshipsGenerated_v1_0,
     HUDDisclosureReportGenerated_v4_0,
+    SFLLLGenerated_v2_0,
 ]
 
 

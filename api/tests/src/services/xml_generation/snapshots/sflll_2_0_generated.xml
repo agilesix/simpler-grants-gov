@@ -1,0 +1,101 @@
+<?xml version='1.0' encoding='utf-8'?>
+<SFLLL_2_0:LobbyingActivitiesDisclosure_2_0 xmlns:SFLLL_2_0="http://apply.grants.gov/forms/SFLLL_2_0-V2.0" xmlns:globLib="http://apply.grants.gov/system/GlobalLibrary-V2.0" SFLLL_2_0:FormVersion="2.0">
+  <SFLLL_2_0:FederalActionType>CoopAgree</SFLLL_2_0:FederalActionType>
+  <SFLLL_2_0:FederalActionStatus>PostAward</SFLLL_2_0:FederalActionStatus>
+  <SFLLL_2_0:ReportType>MaterialChange</SFLLL_2_0:ReportType>
+  <SFLLL_2_0:MaterialChangeSupplement SFLLL_2_0:ReportType="MaterialChange">
+    <SFLLL_2_0:MaterialChangeYear>2027</SFLLL_2_0:MaterialChangeYear>
+    <SFLLL_2_0:MaterialChangeQuarter>2</SFLLL_2_0:MaterialChangeQuarter>
+    <SFLLL_2_0:LastReportDate>2027-01-15</SFLLL_2_0:LastReportDate>
+  </SFLLL_2_0:MaterialChangeSupplement>
+  <SFLLL_2_0:ReportEntity SFLLL_2_0:ReportEntityType="SubAwardee">
+    <SFLLL_2_0:ReportEntityIsPrime>N: No</SFLLL_2_0:ReportEntityIsPrime>
+    <SFLLL_2_0:ReportingEntity>
+      <SFLLL_2_0:EntityType>SubAwardee</SFLLL_2_0:EntityType>
+      <SFLLL_2_0:OrganizationName>Harbor Analytics LLC</SFLLL_2_0:OrganizationName>
+      <SFLLL_2_0:Address>
+        <SFLLL_2_0:Street1>645 Contees Wharf Road</SFLLL_2_0:Street1>
+        <SFLLL_2_0:Street2>Building B</SFLLL_2_0:Street2>
+        <SFLLL_2_0:City>Edgewater</SFLLL_2_0:City>
+        <SFLLL_2_0:State>MD: Maryland</SFLLL_2_0:State>
+        <SFLLL_2_0:ZipPostalCode>21037</SFLLL_2_0:ZipPostalCode>
+      </SFLLL_2_0:Address>
+      <SFLLL_2_0:CongressionalDistrict>MD-003</SFLLL_2_0:CongressionalDistrict>
+    </SFLLL_2_0:ReportingEntity>
+    <SFLLL_2_0:PrimeIfSubawardee>
+      <SFLLL_2_0:EntityType>Prime</SFLLL_2_0:EntityType>
+      <SFLLL_2_0:OrganizationName>Chesapeake Research Consortium</SFLLL_2_0:OrganizationName>
+      <SFLLL_2_0:Address>
+        <SFLLL_2_0:Street1>645 Contees Wharf Road</SFLLL_2_0:Street1>
+        <SFLLL_2_0:Street2>Building B</SFLLL_2_0:Street2>
+        <SFLLL_2_0:City>Edgewater</SFLLL_2_0:City>
+        <SFLLL_2_0:State>MD: Maryland</SFLLL_2_0:State>
+        <SFLLL_2_0:ZipPostalCode>21037</SFLLL_2_0:ZipPostalCode>
+      </SFLLL_2_0:Address>
+      <SFLLL_2_0:CongressionalDistrict>MD-003</SFLLL_2_0:CongressionalDistrict>
+    </SFLLL_2_0:PrimeIfSubawardee>
+    <SFLLL_2_0:Tier SFLLL_2_0:ReportEntityType="SubAwardee">
+      <SFLLL_2_0:TierValue>1</SFLLL_2_0:TierValue>
+    </SFLLL_2_0:Tier>
+  </SFLLL_2_0:ReportEntity>
+  <SFLLL_2_0:FederalAgencyDepartment>Department of Commerce</SFLLL_2_0:FederalAgencyDepartment>
+  <SFLLL_2_0:FederalProgramName>
+    <SFLLL_2_0:FederalProgramName>Coastal Resilience Grants</SFLLL_2_0:FederalProgramName>
+    <SFLLL_2_0:CFDANumber>11.473</SFLLL_2_0:CFDANumber>
+  </SFLLL_2_0:FederalProgramName>
+  <SFLLL_2_0:FederalActionNumber>NA27NOS4730012</SFLLL_2_0:FederalActionNumber>
+  <SFLLL_2_0:AwardAmount>250000.00</SFLLL_2_0:AwardAmount>
+  <SFLLL_2_0:LobbyingRegistrant>
+    <SFLLL_2_0:IndividualName>
+      <globLib:PrefixName>Ms.</globLib:PrefixName>
+      <globLib:FirstName>Priya</globLib:FirstName>
+      <globLib:MiddleName>Anand</globLib:MiddleName>
+      <globLib:LastName>Natarajan</globLib:LastName>
+      <globLib:SuffixName>Jr.</globLib:SuffixName>
+    </SFLLL_2_0:IndividualName>
+    <SFLLL_2_0:Address>
+      <SFLLL_2_0:Street1>645 Contees Wharf Road</SFLLL_2_0:Street1>
+      <SFLLL_2_0:Street2>Building B</SFLLL_2_0:Street2>
+      <SFLLL_2_0:City>Edgewater</SFLLL_2_0:City>
+      <SFLLL_2_0:State>MD: Maryland</SFLLL_2_0:State>
+      <SFLLL_2_0:ZipPostalCode>21037</SFLLL_2_0:ZipPostalCode>
+    </SFLLL_2_0:Address>
+  </SFLLL_2_0:LobbyingRegistrant>
+  <SFLLL_2_0:IndividualsPerformingServices>
+    <SFLLL_2_0:Individual>
+      <SFLLL_2_0:Name>
+        <globLib:PrefixName>Ms.</globLib:PrefixName>
+        <globLib:FirstName>Priya</globLib:FirstName>
+        <globLib:MiddleName>Anand</globLib:MiddleName>
+        <globLib:LastName>Natarajan</globLib:LastName>
+        <globLib:SuffixName>Jr.</globLib:SuffixName>
+      </SFLLL_2_0:Name>
+      <SFLLL_2_0:Address>
+        <SFLLL_2_0:Street1>645 Contees Wharf Road</SFLLL_2_0:Street1>
+        <SFLLL_2_0:Street2>Building B</SFLLL_2_0:Street2>
+        <SFLLL_2_0:City>Edgewater</SFLLL_2_0:City>
+        <SFLLL_2_0:State>MD: Maryland</SFLLL_2_0:State>
+        <SFLLL_2_0:ZipPostalCode>21037</SFLLL_2_0:ZipPostalCode>
+      </SFLLL_2_0:Address>
+    </SFLLL_2_0:Individual>
+    <SFLLL_2_0:Individual>
+      <SFLLL_2_0:Name>
+        <globLib:FirstName>Dana</globLib:FirstName>
+        <globLib:LastName>Whitfield</globLib:LastName>
+      </SFLLL_2_0:Name>
+    </SFLLL_2_0:Individual>
+  </SFLLL_2_0:IndividualsPerformingServices>
+  <SFLLL_2_0:SignatureBlock>
+    <SFLLL_2_0:Name>
+      <globLib:PrefixName>Ms.</globLib:PrefixName>
+      <globLib:FirstName>Priya</globLib:FirstName>
+      <globLib:MiddleName>Anand</globLib:MiddleName>
+      <globLib:LastName>Natarajan</globLib:LastName>
+      <globLib:SuffixName>Jr.</globLib:SuffixName>
+    </SFLLL_2_0:Name>
+    <SFLLL_2_0:Title>Executive Director</SFLLL_2_0:Title>
+    <SFLLL_2_0:Telephone>410-555-0142</SFLLL_2_0:Telephone>
+    <SFLLL_2_0:SignedDate>2026-11-02</SFLLL_2_0:SignedDate>
+    <SFLLL_2_0:Signature>Priya Natarajan</SFLLL_2_0:Signature>
+  </SFLLL_2_0:SignatureBlock>
+</SFLLL_2_0:LobbyingActivitiesDisclosure_2_0>
