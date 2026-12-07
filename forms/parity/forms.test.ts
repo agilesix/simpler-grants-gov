@@ -10,6 +10,7 @@ import {
   type Discrepancy,
   type FormCheck,
 } from "./harness/index.ts";
+import { loadFormValidator } from "./harness/validate.ts";
 
 function expectNone(found: readonly Discrepancy[], header: string) {
   expect(found.length, report(header, found)).toBe(0);
@@ -160,6 +161,19 @@ describe.each(DIFFS)("$slug", (diff) => {
           schema().fieldConstraints,
           "Constraints that differ from the plan:",
         );
+      });
+    });
+
+    describe("examples vs JSON schema", () => {
+      it("examples pass the JSON schema", async () => {
+        const { schema, validate } = await loadFormValidator(
+          PLANS.get(diff.slug)!.spec_id!,
+        );
+        const failures = ((schema.examples ?? []) as unknown[]).flatMap(
+          (example, index) =>
+            validate(example) ? [] : [{ index, errors: validate.errors }],
+        );
+        expect(failures).toEqual([]);
       });
     });
 
