@@ -22,7 +22,7 @@ export const buildUSDAAD1052HappyPathTestData = (
     country: "USA: UNITED STATES",
     state: "IA: Iowa",
     zipCode: "50011",
-    workplacesNotIdentified: "true",
+    workplacesNotIdentified: "Yes",
     organizationName: `Organization ${shortSuffix}`,
     projectName: `Project ${shortSuffix}`,
     prefix: "Dr.",
