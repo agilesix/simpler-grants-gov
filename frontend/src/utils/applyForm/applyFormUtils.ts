@@ -10,7 +10,10 @@ import {
   UiSchemaField,
   UiSchemaNode,
 } from "src/types/applyForm/types";
-import { extricateConditionalValidationRules } from "src/utils/applyForm/formSchemaProcessors";
+import {
+  ConditionalValidationRules,
+  extricateConditionalValidationRules,
+} from "src/utils/applyForm/formSchemaProcessors";
 import { formDataToObject } from "src/utils/formData/formDataToJson";
 import {
   FORM_DATA_NESTING_DELIMITER,
@@ -20,7 +23,14 @@ import {
 } from "src/utils/formData/formDataUtils";
 import { isBasicallyAnObject } from "src/utils/generalUtils";
 
+/** What the warning tree needs besides the form schema to match warnings to fields. */
+export type WarningContext = {
+  rootUiSchema?: UiSchema;
+  conditionalValidationRules?: ConditionalValidationRules;
+};
+
 const nestedWarningsForField = ({
+  conditionalValidationRules = {},
   definition,
   errors,
   fieldName,
@@ -29,6 +39,7 @@ const nestedWarningsForField = ({
   path,
   uiSchema,
 }: {
+  conditionalValidationRules?: ConditionalValidationRules;
   definition: string;
   errors: FormValidationWarning[];
   fieldName: string;
@@ -48,7 +59,27 @@ const nestedWarningsForField = ({
     return [];
   }
 
+  // A conditional rule one level up can require the parent and this field inside it.
+  const parentName = parent.split(JSON_SCHEMA_NESTING_DELIMITER).at(-1) ?? "";
+  const ruleKey = parent
+    .replace(/\/properties\/\w+$/, "")
+    .replace(/^\/properties\//, "");
+  const conditionallyRequired = (
+    conditionalValidationRules[ruleKey] ?? []
+  ).some(({ then }) => {
+    const branch = then as RJSFSchema | undefined;
+    const parentSchema = branch?.properties?.[parentName];
+    return (
+      !!branch?.required?.includes(parentName) &&
+      isObject(parentSchema) &&
+      !!parentSchema.required?.includes(fieldName)
+    );
+  });
+
   const matchingErrors = errors.filter(({ field }) => {
+    if (conditionallyRequired && path === `${field}.${fieldName}`) {
+      return true;
+    }
     if (
       path.includes(field) &&
       path !== field &&
@@ -115,6 +146,7 @@ export const findValidationErrors = (
   schema: SchemaField | undefined,
   formSchema: RJSFSchema,
   uiSchema: UiSchema,
+  context: WarningContext = {},
 ): FormattedFormValidationWarning[] => {
   const fieldSchema = getFieldSchema({
     definition,
@@ -176,6 +208,7 @@ export const findValidationErrors = (
   }
   if (fieldSchema && definition) {
     return nestedWarningsForField({
+      conditionalValidationRules: context.conditionalValidationRules,
       path,
       definition,
       fieldName,
@@ -208,10 +241,11 @@ export const buildWarningTree = (
   parent: UiSchema | UiSchemaField[] | UiSchemaNode | null,
   formValidationWarnings: FormValidationWarning[],
   formSchema: RJSFSchema,
-  rootUiSchema?: UiSchema,
+  context: WarningContext = {},
 ): FormattedFormValidationWarning[] => {
   const resolvedRootUiSchema =
-    rootUiSchema ?? (Array.isArray(uiSchema) ? uiSchema : []);
+    context.rootUiSchema ?? (Array.isArray(uiSchema) ? uiSchema : []);
+  const childContext = { ...context, rootUiSchema: resolvedRootUiSchema };
   if (
     !Array.isArray(uiSchema) &&
     typeof uiSchema === "object" &&
@@ -222,7 +256,7 @@ export const buildWarningTree = (
       uiSchema,
       formValidationWarnings,
       formSchema,
-      resolvedRootUiSchema,
+      childContext,
     );
   } else if (Array.isArray(uiSchema)) {
     const childErrors = uiSchema.reduce<FormattedFormValidationWarning[]>(
@@ -234,7 +268,7 @@ export const buildWarningTree = (
             uiSchema,
             formValidationWarnings,
             formSchema,
-            resolvedRootUiSchema,
+            childContext,
           );
           return errors.concat(nodeError);
         } else if (!parent && isDefinitionBackedFieldNode(node)) {
@@ -246,6 +280,7 @@ export const buildWarningTree = (
             node.schema,
             formSchema,
             resolvedRootUiSchema,
+            context,
           );
           if (matchingWarnings.length > 0) {
             return errors.concat(matchingWarnings);
@@ -264,7 +299,7 @@ export const buildWarningTree = (
               uiSchema,
               formValidationWarnings,
               formSchema,
-              resolvedRootUiSchema,
+              childContext,
             );
             return errors.concat(nodeError);
           } else if (isDefinitionBackedFieldNode(node)) {
@@ -276,6 +311,7 @@ export const buildWarningTree = (
               node.schema,
               formSchema,
               resolvedRootUiSchema,
+              context,
             );
             if (matchingWarnings.length > 0) {
               return errors.concat(matchingWarnings);
@@ -740,7 +776,7 @@ export const processFormSchema = (
   formSchema: RJSFSchema,
 ): {
   formSchema: RJSFSchema;
-  conditionalValidationRules: RJSFSchema;
+  conditionalValidationRules: ConditionalValidationRules;
 } => {
   try {
     const { propertiesWithoutComplexConditionals, conditionalValidationRules } =

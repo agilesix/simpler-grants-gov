@@ -1462,5 +1462,69 @@ describe("addPrintWidgetToFields", () => {
         ]);
       });
     });
+
+    describe("field a conditional rule requires inside a missing object", () => {
+      // processFormSchema's output: the schema without the rule, and the rule keyed by path.
+      const formSchema: RJSFSchema = {
+        type: "object",
+        properties: {
+          application: {
+            type: "object",
+            properties: {
+              application_type: { type: "string" },
+              revision: {
+                type: "object",
+                properties: {
+                  type: { type: "string", title: "Revision Type" },
+                  other_specify: { type: "string", title: "Other" },
+                },
+              },
+            },
+          },
+        },
+      };
+      const conditionalValidationRules = {
+        application: [
+          {
+            if: { properties: { application_type: { const: "Revision" } } },
+            then: {
+              required: ["revision"],
+              properties: { revision: { required: ["type"] } },
+            },
+          },
+        ],
+      };
+
+      const warnings = [
+        {
+          field: "$.application.revision",
+          message: "'revision' is a required property",
+          type: "required",
+          value: null,
+        },
+      ];
+
+      it.each([
+        [
+          "type",
+          [expect.objectContaining({ formatted: "Revision Type is required" })],
+        ],
+        ["other_specify", []],
+      ])(
+        "shows the warning only on a field the rule requires (%s)",
+        (fieldName, expected) => {
+          const result = findValidationErrors(
+            warnings,
+            `/properties/application/properties/revision/properties/${fieldName}`,
+            undefined,
+            formSchema,
+            [],
+            { conditionalValidationRules },
+          );
+
+          expect(result).toEqual(expected);
+        },
+      );
+    });
   });
 });
