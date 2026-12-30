@@ -4,6 +4,7 @@ import { useStore } from "@nanostores/react";
 
 import CategoryBadge from "./CategoryBadge";
 import OptionsDiff from "./OptionsDiff";
+import RuleLinks from "./RuleLinks";
 import ValuePair from "./ValuePair";
 
 /** The selected cell in full: both values, its status and the reason for it. */
@@ -34,6 +35,7 @@ export default function CellDetail() {
         />
       )}
       {cell.reason && <p className="cell-detail__reason">{cell.reason}</p>}
+      <RuleLinks ids={cell.guidance} />
     </section>
   );
 }

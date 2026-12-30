@@ -14,7 +14,13 @@ export default defineConfig({
       // `../parity` compares each form page's fields with their Grants.gov sources, and
       // `form-library-xml`'s runtime builds the Data tab's XML.
       fs: {
-        allow: [".", "../parity", "../emitters/xml/src/runtime", FRONTEND_ROOT],
+        allow: [
+          ".",
+          "../linter",
+          "../parity",
+          "../emitters/xml/src/runtime",
+          FRONTEND_ROOT,
+        ],
       },
     },
     css: {
