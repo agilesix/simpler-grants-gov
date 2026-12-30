@@ -155,7 +155,7 @@
     "level": "warning",
     "why": "Applicants rely on the help text to know when they must answer. If the form checks different choices, it can accept incomplete answers or surprise people with an error.",
     "action": "Check the source instructions. If the wording is correct, update the condition to cover the listed choices. Otherwise correct the help. Recompile and try each choice with the answer omitted.",
-    "limit": "The check tests omitted answers for supported SBIR/STTR program instructions. An empty ID can still fail a length check even when optional.",
+    "limit": "This check tries the SBIR/STTR program choices and sample addresses with the US requirement sentence. It tests the first row of a list. Other wording, including the ZIP+4 instruction, can go undetected. An empty answer can fail a separate length check.",
     "example": {
       "form": "sbir-sttr-information",
       "field": "research-partner-uei",
@@ -178,6 +178,23 @@
         "form": "sbir-sttr-information",
         "suffix": "This field is required for Program Type SBIR or Both.",
         "values": ["SBIR", "Both"]
+      },
+      {
+        "block": "types/address",
+        "suffix": "This field is required if the country is the United States.",
+        "values": ["USA: UNITED STATES"],
+        "addresses": [
+          {
+            "country": "USA: UNITED STATES",
+            "state": "MD: Maryland",
+            "zip_code": "21218-1234"
+          },
+          {
+            "country": "CAN: CANADA",
+            "province": "Ontario",
+            "zip_code": "K1P 1J1"
+          }
+        ]
       }
     ],
     "reviewPhrases": ["required if", "required for", "required when"]
@@ -259,7 +276,7 @@
     "guideline": 5,
     "level": "manual",
     "why": "An inactive question can look like an unfinished step. A gap in numbering can also make applicants wonder what they missed.",
-    "action": "Show the follow-up directly after the question that reveals it. If the numbering skips a question, explain the gap when it may confuse applicants.",
+    "action": "Show the follow-up directly after the question that reveals it. If the numbering skips a question, explain the gap when it may confuse applicants. Use Tab after changing the answer. Check whether a new field appears above the current one, including inside a repeated entry.",
     "limit": "Check each answer that reveals the follow-up. A read-only value that the form supplies serves a different purpose.",
     "example": {
       "label": "NIFA Supplemental Information · Questions 3 and 4",
@@ -289,7 +306,7 @@
     "guideline": 6,
     "level": "suggestion",
     "why": "Applicants can compare a few options without opening a menu.",
-    "action": "For a single answer, try radio buttons and check that the choices are easy to scan on a phone.",
+    "action": "For a single answer, try radio buttons and check that the choices are easy to scan on a phone. For optional questions, check that applicants can clear a selection without choosing a response.",
     "limit": "The length cutoff is a trial setting. Check the displayed labels on a phone because they can differ from the compiled values.",
     "example": {
       "label": "Type of submission",

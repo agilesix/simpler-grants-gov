@@ -14,6 +14,7 @@ export interface Field {
   path: string;
   help: string;
   required: boolean;
+  blockIds?: string[];
 }
 export interface Setting {
   rule: Rule;
@@ -78,22 +79,23 @@ type Detector = (
   observe: (c: Claim) => string[] | undefined,
 ) => Outcome | undefined;
 const detectors: Record<"HELP001" | "HELP002", Detector> = {
-  HELP001({ form }, text, observe) {
-    // An explicit claim wins even when its wording contains no review phrase.
+  HELP001({ form, blockIds }, text, observe) {
     const matching = rules.HELP001.claims.filter(
-      (c) => c.form === form && text.endsWith(normalize(c.suffix)),
+      (c) =>
+        (!c.form || c.form === form) &&
+        (!c.block || blockIds?.includes(c.block)) &&
+        text.endsWith(normalize(c.suffix)),
     );
-    if (!matching.length) {
-      const help = words(text);
-      if (
-        !rules.HELP001.reviewPhrases.some((phrase) =>
-          help.includes(words(phrase)),
-        )
-      )
-        return;
-    }
     const claim = matching.length === 1 ? matching[0] : undefined;
-    const actual = claim ? observe(claim) : undefined;
+    // A familiar ending cannot explain an earlier condition in the same help.
+    const prefix = words(
+      claim ? text.slice(0, -normalize(claim.suffix).length) : text,
+    );
+    const otherCondition = rules.HELP001.reviewPhrases.some((phrase) =>
+      prefix.includes(words(phrase)),
+    );
+    if (!matching.length && !otherCondition) return;
+    const actual = claim && !otherCondition ? observe(claim) : undefined;
     if (!claim || !actual)
       return {
         status: "unknown",
@@ -112,7 +114,7 @@ const detectors: Record<"HELP001" | "HELP002", Detector> = {
       notes.push(
         "Omitting this answer failed for " +
           extra.join(", ") +
-          ", which the help does not mention.",
+          ", outside the choices in the matched condition.",
       );
     return {
       status: notes.length ? undefined : "match",

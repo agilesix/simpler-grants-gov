@@ -1,7 +1,7 @@
 import { jsonSchemaFields } from "../parity/harness/flatten/jsonSchema.ts";
 import { uiControls } from "../parity/harness/flatten/uiSchema.ts";
 import { loadIndex, loadUiSchema } from "../parity/harness/load.ts";
-import type { Json } from "../parity/harness/model.ts";
+import { fromPointer, type Json } from "../parity/harness/model.ts";
 import { loadFormValidator } from "../parity/harness/validate.ts";
 import { controlFindings } from "./controls.ts";
 import {
@@ -15,13 +15,13 @@ import { ruleUrl } from "./rules.ts";
 
 // These examples cover only the program choices in SBIR/STTR. Seed the UEI
 // by question identity so an encoded property name does not change the test.
-function programExample(form: string, schema: Json) {
+function programExample(form: string, schema: Json, index: Json) {
   if (form !== "sbir-sttr-information" || !schema.examples?.[0]?.program)
     return;
   const data = structuredClone(schema.examples[0]);
   data.program.appointment_and_minimum_effort_certified ??= true;
   data.program.small_business_and_institution_work_shares_certified ??= true;
-  for (const field of loadIndex(form).fieldOccurrences) {
+  for (const field of index.fieldOccurrences) {
     if (field.responseRole || !field.blockIds?.includes("organization/uei"))
       continue;
     const [, parent, key, ...rest] = field.path.split("/");
@@ -52,45 +52,84 @@ function samplesForChoice(example: Json, choice: string) {
 
 type Validator = Awaited<ReturnType<typeof loadFormValidator>>["validate"];
 
-// A failure only counts when a valid sample becomes invalid for this exact
-// missing property. If the samples disagree, leave the condition for review.
+// Start from a valid example, then omit the answer. Count only errors for
+// that property. If another answer changes the result, leave it for review.
 function requiredChoices(
   example: Json | undefined,
   validate: Validator,
   path: string,
-  options: unknown,
-  claim: Claim,
+  programTypes: unknown,
+  { addresses, values }: Claim,
 ) {
-  const [parent, key, ...rest] = path.split(".");
+  const parts = path.replaceAll("[]", ".0").split(".");
+  const key = parts.pop()!;
+  const pointer = "/" + parts.join("/");
+  const parent = (data: Json) =>
+    parts.reduce<Json>((node, part) => node?.[part], data);
+  if (!example || !parent(example)) return;
+
+  const samples = new Map<string, Json[]>();
+  if (addresses) {
+    if (
+      !Object.hasOwn(parent(example), "country") ||
+      (key !== "state" && key !== "zip_code")
+    )
+      return;
+    for (const address of addresses) {
+      const answers = structuredClone(example);
+      const row = parent(answers);
+      delete row.state;
+      delete row.province;
+      delete row.zip_code;
+      Object.assign(row, address);
+      samples.set(address.country, [
+        ...(samples.get(address.country) ?? []),
+        answers,
+      ]);
+    }
+  } else {
+    if (
+      pointer !== "/program" ||
+      !Object.hasOwn(example.program, key) ||
+      !Array.isArray(programTypes)
+    )
+      return;
+    for (const type of programTypes)
+      samples.set(type, samplesForChoice(example, type));
+  }
+  // A conditional check needs examples on both sides of the condition.
   if (
-    !example ||
-    parent !== "program" ||
-    !key ||
-    rest.length ||
-    !Object.hasOwn(example.program, key) ||
-    !Array.isArray(options) ||
-    claim.values.some((v) => !options.includes(v))
+    !values.length ||
+    values.some((v) => !samples.has(v)) ||
+    samples.size <= values.length
   )
     return;
+
+  const missing = () =>
+    validate.errors?.some(
+      (e) =>
+        e.instancePath === pointer &&
+        e.keyword === "required" &&
+        e.params.missingProperty === key,
+    ) ?? false;
   const required: string[] = [];
-  for (const choice of options) {
+  for (const [choice, cases] of samples) {
     let observed: boolean | undefined;
-    for (const answers of samplesForChoice(example, choice)) {
+    for (const answers of cases) {
       if (!validate(answers)) return;
-      Reflect.deleteProperty(answers.program, key);
+      const row = parent(answers);
+      delete row[key];
       const rejected = !validate(answers);
-      if (
-        rejected &&
-        !validate.errors?.some(
-          (e) =>
-            e.instancePath === "/program" &&
-            e.keyword === "required" &&
-            e.params.missingProperty === key,
-        )
-      )
-        return;
+      if (rejected && !missing()) return;
       if (observed !== undefined && observed !== rejected) return;
       observed = rejected;
+      if (addresses) {
+        // Two fields can require each other yet allow both to be skipped.
+        delete row.state;
+        delete row.zip_code;
+        validate(answers);
+        if (missing() !== rejected) return;
+      }
     }
     if (observed) required.push(choice);
   }
@@ -100,7 +139,11 @@ function requiredChoices(
 export async function scan(form: string, config?: Config) {
   const { schema, validate } = await loadFormValidator(form);
   const fields = jsonSchemaFields(schema);
-  const example = programExample(form, schema);
+  const index = loadIndex(form);
+  const blocks = new Map<string, string[]>();
+  for (const field of index.fieldOccurrences)
+    blocks.set(fromPointer(field.path), field.blockIds);
+  const example = programExample(form, schema, index);
   const options = fields.get("program.type")?.rules.enum;
   const results: Finding[] = [];
   for (const control of uiControls(loadUiSchema(form), fields)) {
@@ -119,8 +162,21 @@ export async function scan(form: string, config?: Config) {
     }
     results.push(
       ...check(
-        { form, path, help: help ?? "", required: field.required === "yes" },
-        (claim) => requiredChoices(example, validate, path, options, claim),
+        {
+          form,
+          path,
+          blockIds: blocks.get(path),
+          help: help ?? "",
+          required: field.required === "yes",
+        },
+        (claim) =>
+          requiredChoices(
+            claim.addresses ? schema.examples?.[0] : example,
+            validate,
+            path,
+            options,
+            claim,
+          ),
         config,
       ),
     );
