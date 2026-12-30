@@ -18,7 +18,8 @@ export async function getStaticPaths() {
   }));
 }
 const { id, links } = Astro.props;
-const { title, guideline, level, why, action, limit, example } = getRule(id);
+const { title, guideline, level, why, action, limit, example, labels } =
+  getRule(id);
 const related = ruleIds.filter(
   (other) => other !== id && getRule(other).guideline === guideline,
 );
@@ -39,17 +40,12 @@ const references = links.filter((ref) => ref.href !== href);
 const typeSpec = example.format === "typespec";
 const commands = [
   "npm run compile",
-  "npm run test:linter",
   "npm run lint:forms -- " +
     (example.form ? example.form + " " : "") +
     "--source --all",
   "npm run lint:forms -- --explain " + id,
+  "npm run test:linter",
 ];
-const labels = typeSpec
-  ? ["Test change", "Current TypeSpec"]
-  : example.check
-    ? ["Grants.gov instructions", "Help in SGG"]
-    : ["Before", "Suggested change"];
 ---
 
 <Base title={id + " · " + title}>

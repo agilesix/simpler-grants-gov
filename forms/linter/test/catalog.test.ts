@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { afterEach, test } from "node:test";
+import { afterEach, beforeEach, test } from "node:test";
 
 import { check } from "../index.ts";
 import { getRule, rules } from "../rules.ts";
@@ -7,6 +7,18 @@ import { scan } from "../sgg.ts";
 
 // These tests edit the imported catalog in this test process only.
 const original = structuredClone(rules);
+beforeEach(() => {
+  // Exercise the detectors even when the catalog calls for manual review.
+  rules.HELP001.level = "warning";
+  rules.HELP002.level = "suggestion";
+  rules.CHOICE001.level = "suggestion";
+  // The SBIR application type has eight radio buttons.
+  Object.assign(rules.CHOICE002, {
+    level: "suggestion",
+    minChoices: 8,
+    maxChoices: 17,
+  });
+});
 afterEach(() => {
   Object.assign(rules, structuredClone(original));
 });
@@ -67,7 +79,7 @@ test("Manual rules are silent and automated findings use the catalog level", asy
 test("The rule page and CLI describe the cutoffs the scanner applies", async () => {
   const before = await scan(field.form);
   assert(before.some((r) => r.rule === "CHOICE002"));
-  Object.assign(rules.CHOICE002, { minChoices: 9, maxChoices: 17 });
+  rules.CHOICE002.minChoices = 9;
   rules.CHOICE001.maxLabelLength = 32;
   assert.match(getRule("CHOICE002").limit, /9–17/);
   assert.match(getRule("CHOICE001").limit, /32 characters/);

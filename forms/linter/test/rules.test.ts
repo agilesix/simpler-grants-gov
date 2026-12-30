@@ -7,7 +7,7 @@ import { DIFF } from "../../parity/diffs/sbir-sttr-information.ts";
 import { uiControls } from "../../parity/harness/flatten/uiSchema.ts";
 import { loadFormValidator } from "../../parity/harness/validate.ts";
 import { check, settings, type Finding } from "../index.ts";
-import { getRule, guidelines, ruleIds, rules } from "../rules.ts";
+import { getRule, guidelines, ruleIds, rules, type Rule } from "../rules.ts";
 import { scan } from "../sgg.ts";
 
 const sbir = "sbir-sttr-information";
@@ -16,7 +16,8 @@ const run = (...args: string[]) =>
     cwd: fileURLToPath(new URL("../../", import.meta.url)),
     encoding: "utf8",
   });
-test("The cited DAT wording triggers advice and the recorded replacement does not", async () => {
+test("The cited DAT wording triggers advice and the recorded replacement does not", async (t) => {
+  t.mock.property(rules.HELP002, "level", "suggestion");
   const entry = DIFF.dat!.differingHelp!["F-03-1"];
   const ex = rules.HELP002.example;
   assert.equal(entry.guidance, "HELP002");
@@ -28,7 +29,8 @@ test("The cited DAT wording triggers advice and the recorded replacement does no
   assert.deepEqual(evaluate(ex.after), []);
   assert(!(await scan(sbir)).some((r) => r.path === ex.path));
 });
-test("The example flags a missing choice and never treats an unsupported case as a success", () => {
+test("The example flags a missing choice and never treats an unsupported case as a success", (t) => {
+  t.mock.property(rules.HELP001, "level", "warning");
   const field = { ...rules.HELP001.example, required: false };
   const [row] = check(field, () => ["STTR"]);
   assert.deepEqual(
@@ -60,21 +62,17 @@ test("Each guideline has examples and only implemented checks appear as automate
     [...new Set(rows.map(([, r]) => r.guideline))].sort(),
     Object.keys(guidelines).map(Number),
   );
-  assert.deepEqual(
-    rows
-      .filter(([, r]) => r.level !== "manual")
-      .map(([id]) => id)
-      .sort(),
-    [
-      "CHOICE001",
-      "CHOICE002",
-      "HELP001",
-      "HELP002",
-      "LABEL001",
-      "LABEL002",
-      "NUM001",
-    ],
-  );
+  const implemented: Rule[] = [
+    "CHOICE001",
+    "CHOICE002",
+    "HELP001",
+    "HELP002",
+    "LABEL001",
+    "LABEL002",
+    "NUM001",
+  ];
+  for (const id of ruleIds)
+    if (rules[id].level !== "manual") assert(implemented.includes(id), id);
 });
 test("The CLI explains all rules using the same examples as the reference", () => {
   for (const id of ruleIds) {
@@ -83,6 +81,7 @@ test("The CLI explains all rules using the same examples as the reference", () =
     for (const s of [
       r.why,
       r.action,
+      ...r.labels,
       r.example.before,
       r.example.after,
       r.example.note,
@@ -93,7 +92,8 @@ test("The CLI explains all rules using the same examples as the reference", () =
       assert(out.includes(s), s);
   }
 });
-test("Settings reject ambiguous input and skip the disabled detector", () => {
+test("Settings reject ambiguous input and skip the disabled detector", (t) => {
+  t.mock.property(rules.HELP001, "level", "warning");
   const s = {
     form: sbir,
     rule: "HELP001",
@@ -124,28 +124,23 @@ test("Settings reject ambiguous input and skip the disabled detector", () => {
   );
 });
 test("Disabling one check on one form retains the other checks and forms", () => {
-  const rows: Finding[] = JSON.parse(
-    run(
-      "--json",
-      "--config",
-      "linter/test/settings.json",
-      "--base",
-      "http://127.0.0.1:9165/",
-      sbir,
-      "sf424",
-    ),
-  );
+  const args = ["--json", "--base", "http://127.0.0.1:9165/", sbir, "sf424"];
+  const configured = () =>
+    run("--config", "linter/test/settings.json", ...args);
+  if (rules.HELP002.level === "manual")
+    return assert.throws(configured, /automated rule/);
+  const baseline: Finding[] = JSON.parse(run(...args));
+  const rows: Finding[] = JSON.parse(configured());
   const disabled = rows.filter((r) => r.status === "disabled");
   assert.equal(disabled.length, 1);
   assert.equal(disabled[0].setting?.owner, "Example editor");
   assert.equal(disabled[0].path, "*");
-  assert.equal(
-    rows.filter((r) => r.form === sbir && r.rule === "HELP002").length,
-    1,
-  );
-  assert.equal(
-    rows.filter((r) => r.status === "match" && r.form === sbir).length,
-    5,
+  const targeted = (r: Finding) => r.form === sbir && r.rule === "HELP002";
+  assert(baseline.some(targeted));
+  assert(targeted(disabled[0]));
+  assert.deepEqual(
+    rows.filter((r) => r.status !== "disabled"),
+    baseline.filter((r) => !targeted(r)),
   );
   assert(
     rows.some(
@@ -185,6 +180,7 @@ test("Check omitted, empty and valid IDs for all three program choices", async (
       assert.equal(
         pass,
         entry === "valid" || (entry === "missing" && !required),
+        `${kind} with ${entry} research partner UEI`,
       );
       if (!pass)
         assert(
@@ -199,7 +195,8 @@ test("Check omitted, empty and valid IDs for all three program choices", async (
   }
 });
 
-test("A second control for one answer cannot mask the first control’s help", () => {
+test("A second control for one answer cannot mask the first control’s help", (t) => {
+  t.mock.property(rules.HELP001, "level", "warning");
   const field = { ...rules.HELP001.example, required: false };
   const control = {
     type: "Control",

@@ -26,6 +26,7 @@ export interface RuleInfo {
   why: string;
   action: string;
   limit: string;
+  labels: string[];
   example: {
     label: string;
     note: string;
@@ -59,5 +60,12 @@ export function getRule(id: Rule): RuleInfo {
         : `The check covers groups of ${range} radio buttons.`;
     limit = scope + " " + limit;
   }
-  return { ...rule, level, limit };
+  const example: RuleInfo["example"] = rule.example;
+  const labels =
+    example.format === "typespec"
+      ? ["Test change", "Current TypeSpec"]
+      : example.check
+        ? ["Grants.gov instructions", "Help in SGG"]
+        : ["Before", "Suggested change"];
+  return { ...rule, level, limit, labels };
 }
