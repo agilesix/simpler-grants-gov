@@ -25,6 +25,14 @@ Recompile after each edit. The scanner reads the last compiled forms. Omit the f
 
 Use the [review skill](./skills/review-form-rules/SKILL.md) to work through the manual checks. A recorded difference can cite a rule to explain a decision. Only an explicit setting disables a check. Try `npm run lint:forms -- --config linter/test/settings.json sbir-sttr-information sf424` to see one rule disabled for one form, with its owner and reason. A bad configuration or unreadable artifact returns an error.
 
+## Change a rule
+
+Edit `rules.json` to change a warning to a suggestion or switch an existing check to manual review. The CLI and site read the same choice thresholds. Keep the two ranges separate so changing a dropdown to radio buttons cannot trigger the opposite advice.
+
+For HELP001, a claim pairs a form and a help text ending with the choices that require the answer. A configured ending takes precedence over the general review phrases. Those phrases flag other conditions for manual review. HELP002 checks the listed sentences. Adding wording for an existing condition takes a catalog edit. A new kind of condition needs a way to test it with valid answers.
+
+Run `npm run test:linter` to verify the examples and how changes to the catalog affect the results. Rebuild the site to see the updated guidance.
+
 ## Add a rule
 
 Start with a before and after example in `rules.json`. Keep the rule manual until a test can distinguish the problem from a valid alternative. Add control checks in `controls.ts` and help text checks in `index.ts`. Keep form-specific sample preparation and validation in `sgg.ts`. Run `npm run check:linter` and `npm run test:linter` after compiling.

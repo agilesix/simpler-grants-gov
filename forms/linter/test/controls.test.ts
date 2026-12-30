@@ -85,10 +85,11 @@ const choice = (n: number, widget?: string) =>
     { widget },
   );
 test("A single short enum defaults to a dropdown. Exclude read-only controls, long options, lists and implicit checkboxes", () => {
-  assert.deepEqual(choice(1), []);
-  assert.deepEqual(choice(2), ["CHOICE001"]);
-  assert.deepEqual(choice(6, "Select"), ["CHOICE001"]);
-  assert.deepEqual(choice(7, "Select"), []);
+  const { minChoices, maxChoices } = rules.CHOICE001;
+  assert.deepEqual(choice(minChoices - 1), []);
+  assert.deepEqual(choice(minChoices), ["CHOICE001"]);
+  assert.deepEqual(choice(maxChoices, "Select"), ["CHOICE001"]);
+  assert.deepEqual(choice(maxChoices + 1, "Select"), []);
   assert.deepEqual(choice(3, "MultiSelect"), []);
   assert.deepEqual(check("Role", { enum: ["A", "B"] }, { readonly: true }), []);
   const max = rules.CHOICE001.maxLabelLength;
@@ -108,9 +109,17 @@ test("A single short enum defaults to a dropdown. Exclude read-only controls, lo
     "CHOICE001",
   ]);
 });
-test("Only radio controls with 7–15 choices get a dropdown suggestion", () => {
-  assert.deepEqual(choice(6, "Radio"), []);
-  assert.deepEqual(choice(7, "Radio"), ["CHOICE002"]);
-  assert.deepEqual(choice(15, "LegacyRadio"), ["CHOICE002"]);
-  assert.deepEqual(choice(16, "Radio"), []);
+test("Only radio groups in the configured range get a dropdown suggestion", () => {
+  const { minChoices, maxChoices } = rules.CHOICE002;
+  assert.deepEqual(choice(minChoices - 1, "Radio"), []);
+  assert.deepEqual(choice(minChoices, "Radio"), ["CHOICE002"]);
+  assert.deepEqual(choice(maxChoices, "LegacyRadio"), ["CHOICE002"]);
+  assert.deepEqual(choice(maxChoices + 1, "Radio"), []);
+});
+
+test("Switching controls must not trigger the opposite suggestion", () => {
+  const { CHOICE001: short, CHOICE002: medium } = rules;
+  assert(short.minChoices <= short.maxChoices);
+  assert(short.maxChoices < medium.minChoices);
+  assert(medium.minChoices <= medium.maxChoices);
 });

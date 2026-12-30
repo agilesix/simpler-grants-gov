@@ -40,9 +40,24 @@ export interface RuleInfo {
     help?: string;
   };
 }
-export function getRule(id: Rule): RuleInfo {
-  const { level, ...rest } = rules[id];
+export function ruleLevel(id: Rule) {
+  const { level } = rules[id];
   if (level !== "manual" && level !== "warning" && level !== "suggestion")
     throw Error("Unknown level for " + id);
-  return { ...rest, level };
+  return level;
+}
+
+export function getRule(id: Rule): RuleInfo {
+  const rule = rules[id];
+  const level = ruleLevel(id);
+  let limit = rule.limit;
+  if (level !== "manual" && "minChoices" in rule) {
+    const range = rule.minChoices + "–" + rule.maxChoices;
+    const scope =
+      "maxLabelLength" in rule
+        ? `The check covers dropdowns with ${range} choices whose compiled values each have up to ${rule.maxLabelLength} characters.`
+        : `The check covers groups of ${range} radio buttons.`;
+    limit = scope + " " + limit;
+  }
+  return { ...rule, level, limit };
 }

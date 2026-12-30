@@ -4,8 +4,14 @@ import { loadIndex, loadUiSchema } from "../parity/harness/load.ts";
 import type { Json } from "../parity/harness/model.ts";
 import { loadFormValidator } from "../parity/harness/validate.ts";
 import { controlFindings } from "./controls.ts";
-import { check, type Claim, type Config, type Finding } from "./index.ts";
-import { rules, ruleUrl } from "./rules.ts";
+import {
+  activeLevel,
+  check,
+  type Claim,
+  type Config,
+  type Finding,
+} from "./index.ts";
+import { ruleUrl } from "./rules.ts";
 
 // These examples cover only the program choices in SBIR/STTR. Seed the UEI
 // by question identity so an encoded property name does not change the test.
@@ -102,13 +108,13 @@ export async function scan(form: string, config?: Config) {
     const field = fields.get(path);
     if (!field) continue;
     for (const issue of controlFindings(control, field)) {
-      if (config?.(form, issue.rule)) continue;
+      const status = activeLevel(form, issue.rule, config);
+      if (!status) continue;
       results.push({
         ...issue,
         form,
         url: ruleUrl(issue.rule),
-        status:
-          rules[issue.rule].level === "warning" ? "warning" : "suggestion",
+        status,
       });
     }
     results.push(

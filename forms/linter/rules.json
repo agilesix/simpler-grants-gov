@@ -155,7 +155,7 @@
     "level": "warning",
     "why": "Applicants rely on the help text to know when they must answer. If the form checks different choices, it can accept incomplete answers or surprise people with an error.",
     "action": "Check the source instructions. If the wording is correct, update the condition to cover the listed choices. Otherwise correct the help. Recompile and try each choice with the answer omitted.",
-    "limit": "The automated check recognizes two phrases about the SBIR/STTR program type. It tests an omitted answer. An empty ID can still fail a length check even when optional.",
+    "limit": "The check tests omitted answers for supported SBIR/STTR program instructions. An empty ID can still fail a length check even when optional.",
     "example": {
       "form": "sbir-sttr-information",
       "field": "research-partner-uei",
@@ -179,7 +179,8 @@
         "suffix": "This field is required for Program Type SBIR or Both.",
         "values": ["SBIR", "Both"]
       }
-    ]
+    ],
+    "reviewPhrases": ["required if", "required for", "required when"]
   },
   "HELP002": {
     "title": "Use help text for instructions",
@@ -200,7 +201,7 @@
       "note": "The original wording comes from the Grants.gov data analysis template (DAT). The form library records this as an intentional difference.",
       "check": "plan-vs-dat-help-text"
     },
-    "sentence": "This field is required."
+    "sentences": ["This field is required."]
   },
   "HELP003": {
     "title": "Mark required fields at the label",
@@ -289,7 +290,7 @@
     "level": "suggestion",
     "why": "Applicants can compare a few options without opening a menu.",
     "action": "For a single answer, try radio buttons and check that the choices are easy to scan on a phone.",
-    "limit": "The proposed check screens dropdowns with 2–6 choices of up to 40 characters each. The length cutoff is a trial setting. Check how the labels fit on screen.",
+    "limit": "The length cutoff is a trial setting. Check the displayed labels on a phone because they can differ from the compiled values.",
     "example": {
       "label": "Type of submission",
       "note": "Compare three options for a single answer.",
@@ -310,7 +311,7 @@
     "level": "suggestion",
     "why": "A long column of radio buttons can push the next question out of sight.",
     "action": "Try a dropdown for a single answer and compare it with the radio group on a phone.",
-    "limit": "The proposed check counts 7–15 choices. Keep labels readable and consider whether applicants need to compare them side by side.",
+    "limit": "Keep labels readable and consider whether applicants need to compare them side by side.",
     "example": {
       "label": "One choice among ten",
       "note": "Suppose an applicant selects one program from ten short names.",

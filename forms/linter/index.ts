@@ -1,8 +1,8 @@
 // The policy code accepts observations. It never reads a file, runs TypeSpec or edits an answer.
 import {
-  getRule,
   isRule,
   ruleIds,
+  ruleLevel,
   rules,
   ruleUrl,
   type Rule,
@@ -34,6 +34,13 @@ export interface Finding {
   location?: string;
 }
 export type Config = (form: string, rule: Rule) => Setting | undefined;
+// Only violations take the configured severity. A match or an inconclusive
+// observation keeps its own status.
+export function activeLevel(form: string, rule: Rule, config?: Config) {
+  const level = ruleLevel(rule);
+  if (level !== "manual" && !config?.(form, rule)) return level;
+}
+
 export function settings(input: unknown, forms: readonly string[]): Config {
   if (!Array.isArray(input)) throw Error("Expected a list of disabled rules.");
   const seen = new Map<string, Setting>();
@@ -42,7 +49,7 @@ export function settings(input: unknown, forms: readonly string[]): Config {
       !row ||
       Object.keys(row).sort().join() !== "form,owner,reason,rule" ||
       !isRule(row.rule) ||
-      getRule(row.rule).level === "manual" ||
+      ruleLevel(row.rule) === "manual" ||
       !forms.includes(row.form) ||
       [row.owner, row.reason].some((v) => typeof v !== "string" || !v.trim())
     )
@@ -56,7 +63,15 @@ export function settings(input: unknown, forms: readonly string[]): Config {
   return (form, rule) => seen.get(form + " / " + rule);
 }
 const normalize = (s: string) => s.trim().replace(/\s+/g, " ").toLowerCase();
-type Outcome = Pick<Finding, "status" | "message" | "actual" | "expected">;
+const words = (s: string) =>
+  " " +
+  normalize(s)
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .trim() +
+  " ";
+type Outcome = Pick<Finding, "message" | "actual" | "expected"> & {
+  status?: "match" | "unknown";
+};
 type Detector = (
   field: Field,
   text: string,
@@ -64,10 +79,19 @@ type Detector = (
 ) => Outcome | undefined;
 const detectors: Record<"HELP001" | "HELP002", Detector> = {
   HELP001({ form }, text, observe) {
-    if (!/\brequired (if|for|when)\b/.test(text)) return;
+    // An explicit claim wins even when its wording contains no review phrase.
     const matching = rules.HELP001.claims.filter(
       (c) => c.form === form && text.endsWith(normalize(c.suffix)),
     );
+    if (!matching.length) {
+      const help = words(text);
+      if (
+        !rules.HELP001.reviewPhrases.some((phrase) =>
+          help.includes(words(phrase)),
+        )
+      )
+        return;
+    }
     const claim = matching.length === 1 ? matching[0] : undefined;
     const actual = claim ? observe(claim) : undefined;
     if (!claim || !actual)
@@ -91,18 +115,22 @@ const detectors: Record<"HELP001" | "HELP002", Detector> = {
           ", which the help does not mention.",
       );
     return {
-      status: notes.length ? "warning" : "match",
+      status: notes.length ? undefined : "match",
       message: notes.join(" ") || "The sample checks agree with the help.",
       expected,
       actual,
     };
   },
   HELP002(field, text) {
-    const marker = normalize(rules.HELP002.sentence);
-    if (!(" " + text + " ").includes(" " + marker + " ")) return;
+    const padded = " " + text + " ";
+    if (
+      !rules.HELP002.sentences.some((sentence) =>
+        padded.includes(" " + normalize(sentence) + " "),
+      )
+    )
+      return;
     if (field.required)
       return {
-        status: "suggestion",
         message:
           "Check whether the required marker already conveys this sentence.",
       };
@@ -122,10 +150,12 @@ export function check(
     text = normalize(field.help);
   const result: Finding[] = [];
   for (const rule of Object.keys(detectors) as (keyof typeof detectors)[]) {
-    if (config?.(form, rule)) continue;
+    const level = activeLevel(form, rule, config);
+    if (!level) continue;
     const outcome = detectors[rule](field, text, observe);
-    if (outcome)
-      result.push({ form, path, rule, url: ruleUrl(rule), ...outcome });
+    if (!outcome) continue;
+    const { status = level, ...details } = outcome;
+    result.push({ form, path, rule, url: ruleUrl(rule), status, ...details });
   }
   return result;
 }

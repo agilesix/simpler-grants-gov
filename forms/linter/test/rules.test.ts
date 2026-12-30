@@ -7,7 +7,7 @@ import { DIFF } from "../../parity/diffs/sbir-sttr-information.ts";
 import { uiControls } from "../../parity/harness/flatten/uiSchema.ts";
 import { loadFormValidator } from "../../parity/harness/validate.ts";
 import { check, settings, type Finding } from "../index.ts";
-import { guidelines, rules } from "../rules.ts";
+import { getRule, guidelines, ruleIds, rules } from "../rules.ts";
 import { scan } from "../sgg.ts";
 
 const sbir = "sbir-sttr-information";
@@ -24,7 +24,7 @@ test("The cited DAT wording triggers advice and the recorded replacement does no
   assert.equal(entry.plan, ex.after);
   const evaluate = (help: string) =>
     check({ ...ex, help, required: true }, () => assert.fail());
-  assert.equal(evaluate(ex.before)[0].status, "suggestion");
+  assert.equal(evaluate(ex.before)[0].status, rules.HELP002.level);
   assert.deepEqual(evaluate(ex.after), []);
   assert(!(await scan(sbir)).some((r) => r.path === ex.path));
 });
@@ -36,7 +36,7 @@ test("The example flags a missing choice and never treats an unsupported case as
     [
       "HELP001",
       "program.research_partner_uei",
-      "warning",
+      rules.HELP001.level,
       ["STTR", "Both"],
       ["STTR"],
       "Omitting this answer still passed for Both.",
@@ -50,7 +50,7 @@ test("The example flags a missing choice and never treats an unsupported case as
   );
   assert.equal(
     check(field, () => ["STTR", "SBIR", "Both"])[0].status,
-    "warning",
+    rules.HELP001.level,
   );
   assert.equal(check(field, () => ["Both", "STTR"])[0].status, "match");
 });
@@ -77,7 +77,8 @@ test("Each guideline has examples and only implemented checks appear as automate
   );
 });
 test("The CLI explains all rules using the same examples as the reference", () => {
-  for (const [id, r] of Object.entries(rules)) {
+  for (const id of ruleIds) {
+    const r = getRule(id);
     const out = run("--explain", id);
     for (const s of [
       r.why,
@@ -151,7 +152,7 @@ test("Disabling one check on one form retains the other checks and forms", () =>
       (r) =>
         r.form === "sf424" &&
         r.path === "certification.agree" &&
-        r.status === "suggestion" &&
+        r.status === rules.HELP002.level &&
         r.url === "http://127.0.0.1:9165/rules/HELP002/",
     ),
   );
@@ -213,6 +214,6 @@ test("A second control for one answer cannot mask the first control’s help", (
   );
   assert.deepEqual(
     rows.map((r) => [r.path, r.status]),
-    [[field.path, "warning"]],
+    [[field.path, rules.HELP001.level]],
   );
 });
