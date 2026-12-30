@@ -1,0 +1,148 @@
+// The policy code accepts observations. It never reads a file, runs TypeSpec or edits an answer.
+import {
+  getRule,
+  isRule,
+  ruleIds,
+  rules,
+  ruleUrl,
+  type Rule,
+} from "./rules.ts";
+
+export type Claim = (typeof rules.HELP001.claims)[number];
+export interface Field {
+  form: string;
+  path: string;
+  help: string;
+  required: boolean;
+}
+export interface Setting {
+  rule: Rule;
+  form: string;
+  owner: string;
+  reason: string;
+}
+export interface Finding {
+  rule: Rule;
+  form: string;
+  path: string;
+  status: "warning" | "suggestion" | "unknown" | "disabled" | "match";
+  message: string;
+  url: string;
+  expected?: string[];
+  actual?: string[];
+  setting?: Setting;
+  location?: string;
+}
+export type Config = (form: string, rule: Rule) => Setting | undefined;
+export function settings(input: unknown, forms: readonly string[]): Config {
+  if (!Array.isArray(input)) throw Error("Expected a list of disabled rules.");
+  const seen = new Map<string, Setting>();
+  for (const row of input) {
+    if (
+      !row ||
+      Object.keys(row).sort().join() !== "form,owner,reason,rule" ||
+      !isRule(row.rule) ||
+      getRule(row.rule).level === "manual" ||
+      !forms.includes(row.form) ||
+      [row.owner, row.reason].some((v) => typeof v !== "string" || !v.trim())
+    )
+      throw Error(
+        "Each disabled rule needs a known form and automated rule, an owner and a reason.",
+      );
+    const key = row.form + " / " + row.rule;
+    if (seen.has(key)) throw Error("Duplicate setting for " + key);
+    seen.set(key, Object.freeze({ ...row }));
+  }
+  return (form, rule) => seen.get(form + " / " + rule);
+}
+const normalize = (s: string) => s.trim().replace(/\s+/g, " ").toLowerCase();
+type Outcome = Pick<Finding, "status" | "message" | "actual" | "expected">;
+type Detector = (
+  field: Field,
+  text: string,
+  observe: (c: Claim) => string[] | undefined,
+) => Outcome | undefined;
+const detectors: Record<"HELP001" | "HELP002", Detector> = {
+  HELP001({ form }, text, observe) {
+    if (!/\brequired (if|for|when)\b/.test(text)) return;
+    const matching = rules.HELP001.claims.filter(
+      (c) => c.form === form && text.endsWith(normalize(c.suffix)),
+    );
+    const claim = matching.length === 1 ? matching[0] : undefined;
+    const actual = claim ? observe(claim) : undefined;
+    if (!claim || !actual)
+      return {
+        status: "unknown",
+        message:
+          "Review this condition manually. The wording or samples are outside the supported cases.",
+      };
+    const expected = claim.values;
+    const missing = expected.filter((x) => !actual.includes(x));
+    const extra = actual.filter((x) => !expected.includes(x));
+    const notes = [];
+    if (missing.length)
+      notes.push(
+        "Omitting this answer still passed for " + missing.join(", ") + ".",
+      );
+    if (extra.length)
+      notes.push(
+        "Omitting this answer failed for " +
+          extra.join(", ") +
+          ", which the help does not mention.",
+      );
+    return {
+      status: notes.length ? "warning" : "match",
+      message: notes.join(" ") || "The sample checks agree with the help.",
+      expected,
+      actual,
+    };
+  },
+  HELP002(field, text) {
+    const marker = normalize(rules.HELP002.sentence);
+    if (!(" " + text + " ").includes(" " + marker + " ")) return;
+    if (field.required)
+      return {
+        status: "suggestion",
+        message:
+          "Check whether the required marker already conveys this sentence.",
+      };
+    return {
+      status: "unknown",
+      message:
+        "The text says this field is required. Check whether the requirement depends on another answer.",
+    };
+  },
+};
+export function check(
+  field: Field,
+  observe: (c: Claim) => string[] | undefined,
+  config?: Config,
+): Finding[] {
+  const { form, path } = field,
+    text = normalize(field.help);
+  const result: Finding[] = [];
+  for (const rule of Object.keys(detectors) as (keyof typeof detectors)[]) {
+    if (config?.(form, rule)) continue;
+    const outcome = detectors[rule](field, text, observe);
+    if (outcome)
+      result.push({ form, path, rule, url: ruleUrl(rule), ...outcome });
+  }
+  return result;
+}
+export function disabledRules(form: string, config?: Config): Finding[] {
+  const rows: Finding[] = [];
+  for (const rule of ruleIds) {
+    const setting = config?.(form, rule);
+    if (setting)
+      rows.push({
+        form,
+        path: "*",
+        rule,
+        url: ruleUrl(rule),
+        setting,
+        status: "disabled",
+        message: setting.reason,
+      });
+  }
+  return rows;
+}

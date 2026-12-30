@@ -94,6 +94,8 @@ export type Rules = Partial<Record<Keyword, string | number | string[]>>;
 
 /** One field of a flattened artifact. Anything the artifact does not state is left out. */
 export interface FlatField {
+  /** The schema represents booleans as a Yes/No enum for parity only. */
+  isBoolean?: boolean;
   /** Position among the artifact's fields, in document order. */
   order?: number;
   label?: string;
@@ -149,6 +151,8 @@ export type Category = keyof typeof CATEGORIES;
 
 /** A recorded difference: why it is accepted, and which kind of reason that is. */
 export interface Recorded {
+  /** Optional explanation for reviewers. A citation never suppresses a check. */
+  guidance?: import("../../linter/rules.ts").Rule;
   category: Category;
   /** A citation for a Grants.gov defect, the decision, or the issue that will remove it. */
   reason: string;

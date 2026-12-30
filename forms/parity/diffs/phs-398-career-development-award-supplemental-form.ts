@@ -45,6 +45,7 @@ export const DIFF: FormDiff = {
         plan: sharedResearchHelp,
         source: optionalDocumentHelp.source,
         category: "intentional",
+        guidance: "HELP002",
         reason:
           "The required marker and validation already tell applicants Research Strategy is required.",
       },

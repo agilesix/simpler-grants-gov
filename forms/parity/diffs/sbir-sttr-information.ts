@@ -109,6 +109,7 @@ export const DIFF: FormDiff = {
         plan: "Enter the SBC Control ID. This field is required. (This 9 digit code is obtained from the Small Business Administration)",
         source: "Enter the SBC Control ID. This field is required.",
         category: "intentional",
+        guidance: "HELP004",
         reason:
           "DAT B-2 tells applicants where to get the code. The form shows it with the SBC Control ID help.",
       },
@@ -123,6 +124,7 @@ export const DIFF: FormDiff = {
         plan: "To find out if your business is in a HUBZone, use the mapping utility provided by the Small Business Administration at its web site: http://www.sba.gov",
         source: "This field is required.",
         category: "intentional",
+        guidance: "HELP002",
         reason:
           "The help points applicants to the SBA mapping tool. The required marker already identifies the question as required.",
       },

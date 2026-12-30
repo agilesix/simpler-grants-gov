@@ -54,6 +54,7 @@ export interface Cell {
   plan?: string | null;
   /** The recorded reason for a difference, or why the attribute is not compared. */
   reason?: string;
+  guidance?: import("../linter/rules.ts").Rule[];
   /** For the form's options: values the plan lists that the form doesn't, and the reverse. */
   options?: { missing: string[]; extra: string[] };
 }
@@ -286,7 +287,7 @@ function judge(
   sides: readonly (Side | undefined)[],
   key: (side: Side) => string | string[] | undefined,
   attribute: Attribute,
-): { status: Status; reason?: string } {
+): Pick<Cell, "status" | "reason" | "guidance"> {
   const accepted: Accepted[] = [];
   let unexpected = false;
   let compared = false;
@@ -313,7 +314,16 @@ function judge(
     accepted.some((d) => d.entry.category === rank),
   )!;
   const reasons = [...new Set(accepted.map((d) => d.entry.reason))];
-  return { status, reason: reasons.join(" ") };
+  const guidance = [
+    ...new Set(
+      accepted.flatMap((d) => (d.entry.guidance ? [d.entry.guidance] : [])),
+    ),
+  ];
+  return {
+    status,
+    reason: reasons.join(" "),
+    ...(guidance.length ? { guidance } : {}),
+  };
 }
 
 // ---------------------------------------------------------------------------------------

@@ -58,6 +58,7 @@ const otherWithParent = (plan: string, source: string): Pinned => ({
   plan,
   source,
   category: "intentional",
+  guidance: "LABEL003",
   reason:
     'Item 1 asks two "Other (specify)" questions, so the label names the answer it explains. Otherwise the error list and its links show two identical labels.',
 });

@@ -65,6 +65,7 @@ export const DIFF: FormDiff = {
         category: "intentional",
         plan: "Enter the federally approved animal welfare assurance number.",
         source: "Enter the Federally approved assurance number, if available.",
+        guidance: "HELP001",
         reason:
           "The DAT requires an assurance number when IACUC review is complete. Its help describes the number as optional.",
       },
