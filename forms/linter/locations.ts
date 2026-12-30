@@ -3,12 +3,14 @@ import { join, relative } from "node:path";
 import {
   compile,
   getSourceLocation,
+  isArrayModelType,
   NodeHost,
   type ModelProperty,
 } from "@typespec/compiler";
 import { jsonPropertyName, modelProperties, resolveForms } from "simpler-forms";
 
 import { FORMS_ROOT } from "../parity/harness/load.ts";
+import { ARRAY } from "../parity/harness/model.ts";
 import type { Finding } from "./index.ts";
 
 export async function locate(rows: Finding[]) {
@@ -24,15 +26,21 @@ export async function locate(rows: Finding[]) {
   );
   for (const row of rows) {
     let model = forms.get(row.form);
-    if (!model || row.path.includes("[]")) continue;
     const parts = row.path.split(".");
-    for (const [i, name] of parts.entries()) {
+    for (const [i, part] of parts.entries()) {
       if (!model) break;
+      const repeated = part.endsWith(ARRAY);
+      const name = repeated ? part.slice(0, -ARRAY.length) : part;
       const matches: ModelProperty[] = modelProperties(model).filter(
         (p) => jsonPropertyName(program, p, "snake") === name,
       );
       if (matches.length !== 1) break;
       const prop = matches[0];
+      let { type } = prop;
+      if (type.kind === "Model" && isArrayModelType(type)) {
+        if (!repeated) break;
+        type = type.indexer.value;
+      } else if (repeated) break;
       if (i === parts.length - 1) {
         const { file, pos } = getSourceLocation(prop);
         row.location =
@@ -40,8 +48,8 @@ export async function locate(rows: Finding[]) {
           ":" +
           (1 + file.getLineAndCharacterOfPosition(pos).line);
       }
-      if (prop.type.kind !== "Model") break;
-      model = prop.type;
+      if (type.kind !== "Model") break;
+      model = type;
     }
   }
 }
