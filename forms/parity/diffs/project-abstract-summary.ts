@@ -29,6 +29,7 @@ export const DIFF: FormDiff = {
         source:
           "Funding Opportunity Number for the particular program announcement. Pre-populated from the Application cover sheet. This field is required.",
         category: "intentional",
+        guidance: "HELP005",
         reason:
           "The form fills this from the funding opportunity. Its help names that source, like the help on answers that the form copies from the cover sheet.",
       },
@@ -37,6 +38,7 @@ export const DIFF: FormDiff = {
         source:
           "Assistance Listing Number assigned to the Program. Pre-populated from the Application cover sheet.",
         category: "intentional",
+        guidance: "HELP005",
         reason:
           "The form fills this from the funding opportunity. Its help names that source, like the help on answers that the form copies from the cover sheet.",
       },

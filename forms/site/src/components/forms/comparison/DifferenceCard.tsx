@@ -10,6 +10,7 @@ import { useStore } from "@nanostores/react";
 import CategoryBadge from "./CategoryBadge";
 import OptionsDiff from "./OptionsDiff";
 import ReviewLink from "./ReviewLink";
+import RuleLinks from "./RuleLinks";
 import ValuePair from "./ValuePair";
 
 export default function DifferenceCard({
@@ -42,6 +43,7 @@ export default function DifferenceCard({
         />
       )}
       {cell.reason && <p className="difference-card__reason">{cell.reason}</p>}
+      <RuleLinks ids={cell.guidance} />
       {field?.field.id && (
         <ReviewLink
           field={field.field.id}

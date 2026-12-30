@@ -7,7 +7,8 @@
   },
   "workspaces": [
     "emitters/xml",
-    "emitters/sgg"
+    "emitters/sgg",
+    "linter"
   ],
   "imports": {
     "#catalogue/*": "./specs/catalogue/*",
@@ -19,7 +20,7 @@
     "#ui/*": "./specs/ui/*"
   },
   "scripts": {
-    "build": "npm run build --workspaces",
+    "build": "npm run build -w emitters/xml -w emitters/sgg",
     "clean": "node -e \"fs.rmSync('dist', { recursive: true, force: true })\"",
     "precompile": "npm run build",
     "compile": "tsp compile specs/main.tsp",
@@ -34,9 +35,12 @@
     "format:check": "cd site && prettier --check --ignore-path ../.prettierignore ..",
     "format:typespec": "tsp format \"specs/**/*.tsp\" \"emitters/*/lib/*.tsp\"",
     "format:typespec:check": "tsp format --check \"specs/**/*.tsp\" \"emitters/*/lib/*.tsp\"",
-    "lint": "node site/node_modules/eslint/bin/eslint.js emitters scripts parity specs",
-    "check:emitters": "npm run check:types --workspaces",
-    "check:scripts": "tsc -p tsconfig.scripts.json"
+    "lint": "node site/node_modules/eslint/bin/eslint.js emitters scripts parity specs linter",
+    "check:emitters": "npm run check:types -w emitters/xml -w emitters/sgg",
+    "check:scripts": "tsc -p tsconfig.scripts.json",
+    "lint:forms": "node linter/cli.ts",
+    "check:linter": "tsc -p linter",
+    "test:linter": "npm test -w linter"
   },
   "devDependencies": {
     "@apidevtools/json-schema-ref-parser": "^16.0.3",

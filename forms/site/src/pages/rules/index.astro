@@ -1,0 +1,358 @@
+---
+import {
+  getRule,
+  guidelines,
+  ruleIds,
+  ruleUrl,
+} from "../../../../linter/rules.ts";
+import Base from "../../layouts/Base.astro";
+
+const groups = Object.entries(guidelines).map(([number, title]) => ({
+  number,
+  title,
+  ids: ruleIds.filter((id) => getRule(id).guideline === Number(number)),
+}));
+const labels = {
+  warning: "Warning",
+  suggestion: "Suggestion",
+  manual: "Manual review",
+};
+---
+
+<Base title="Form rules">
+  <section class="search-hero">
+    <div class="grid-container">
+      <div class="page-header">
+        <h1 class="page-title">Form rules</h1>
+        <p class="page-subtitle">
+          Proposed guidance for writing and reviewing grant forms. Choose a rule
+          to see an example and how to apply it.
+        </p>
+      </div>
+      <form role="search" class="search-controls">
+        <div class="search-bar">
+          <input
+            class="usa-input"
+            type="search"
+            name="q"
+            placeholder="Search by code, title or topic"
+            aria-label="Search form rules"
+          />
+          <button class="usa-button" type="submit">
+            Search
+          </button>
+        </div>
+        <div class="control-group">
+          <label class="control-label" for="rule-level">
+            Review type
+          </label>
+          <select id="rule-level" class="usa-select" name="level">
+            <option value="">All rules</option>
+            <option value="automated">All automated checks</option>
+            <option value="warning">Warnings</option>
+            <option value="suggestion">Suggestions</option>
+            <option value="manual">Manual review</option>
+          </select>
+        </div>
+      </form>
+    </div>
+  </section>
+  <div class="grid-container search-results">
+    <div class="grid-row grid-gap-4">
+      <aside class="grid-col-12 tablet:grid-col-3">
+        <nav aria-label="Guidelines">
+          <h2>Guidelines</h2>
+          {groups.map(({ number, title, ids }) => (
+            <a href={"#guide-" + number}>
+              <span>
+                {number}. {title}
+              </span>
+              <span class="group-count">{ids.length}</span>
+            </a>
+          ))}
+        </nav>
+        <div class="legend">
+          <h2>How to review</h2>
+          <p>
+            Automated checks flag possible mismatches as warnings and wording or
+            design choices as suggestions.
+          </p>
+          <p>
+            Manual rules need a person to review the form. A citation explains a
+            decision without turning off a check.
+          </p>
+          <h2>When sources disagree</h2>
+          <p>
+            Start with accessibility and feedback from applicants and reviewers.
+            Use the Grants.gov spreadsheet (DAT) for wording, order and
+            validation. Use the web form for grouping and layout.
+          </p>
+          <p>
+            If the DAT omits a rule, check the XML schema, then the web form and
+            finally the PDF.
+          </p>
+          <p>
+            Record deliberate differences. Confirm changes to applicant
+            requirements or previously reviewed forms with HHS.
+          </p>
+        </div>
+      </aside>
+      <div class="grid-col-12 tablet:grid-col-9">
+        <div class="controls-bar">
+          <h2
+            class="results-count"
+            tabindex="-1"
+            aria-live="polite"
+            aria-atomic="true"
+          >
+            {ruleIds.length} proposed rules
+          </h2>
+          <button class="filter-clear" id="clear-rules" type="button" hidden>
+            Clear filters
+          </button>
+        </div>
+        {groups.map(({ number, title, ids }) => (
+          <section
+            id={"guide-" + number}
+            aria-labelledby={"heading-" + number}
+            tabindex="-1"
+          >
+            <h3 id={"heading-" + number}>
+              {number}. {title}
+            </h3>
+            <ul>
+              {ids.map((id) => {
+                const rule = getRule(id);
+                return (
+                  <li
+                    data-level={rule.level}
+                    data-search={[
+                      id,
+                      title,
+                      rule.title,
+                      rule.example.label,
+                      rule.example.form ?? "",
+                    ]
+                      .join(" ")
+                      .toLowerCase()}
+                  >
+                    <a href={ruleUrl(id)}>
+                      <code>{id}</code>
+                      <span class="form-card__title">{rule.title}</span>
+                      <span class="level">{labels[rule.level]}</span>
+                      <span class="form-card__arrow" aria-hidden="true">
+                        ›
+                      </span>
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        ))}
+        <p id="no-rules" hidden>
+          Try another word or clear the filters to see every guideline.
+        </p>
+      </div>
+    </div>
+  </div>
+</Base>
+<script>
+  const form = document.querySelector<HTMLFormElement>("form.search-controls")!;
+  const query = form.querySelector("input")!;
+  const type = form.querySelector("select")!;
+  const clear = document.querySelector<HTMLButtonElement>("#clear-rules")!;
+  const groups = document.querySelectorAll<HTMLElement>("section[id^=guide-]");
+  const countLabel = document.querySelector<HTMLElement>(".results-count")!;
+  const params = new URLSearchParams(location.search);
+  query.value = params.get("q") ?? "";
+  type.value = params.get("level") ?? "";
+  if (type.selectedIndex < 0) type.selectedIndex = 0;
+
+  function filter() {
+    const words = query.value.trim().toLowerCase().split(/\s+/);
+    let count = 0;
+    for (const group of groups) {
+      let visible = 0;
+      for (const item of group.querySelectorAll<HTMLElement>(
+        "li[data-level]",
+      )) {
+        const level = item.dataset.level;
+        const include =
+          !type.value ||
+          type.value === level ||
+          (type.value === "automated" && level !== "manual");
+        item.hidden =
+          !include ||
+          !words.every((word) => item.dataset.search!.includes(word));
+        if (!item.hidden) visible++;
+      }
+      const link = document.querySelector<HTMLAnchorElement>(
+        'nav a[href="#' + group.id + '"]',
+      )!;
+      group.hidden = link.hidden = visible === 0;
+      link.querySelector(".group-count")!.textContent = String(visible);
+      count += visible;
+    }
+    countLabel.textContent =
+      count + (count === 1 ? " proposed rule" : " proposed rules");
+    document.getElementById("no-rules")!.hidden = count > 0;
+    clear.hidden = !query.value && !type.value;
+  }
+
+  function apply() {
+    const url = new URL(location.href);
+    url.hash = "";
+    for (const field of [query, type]) {
+      if (field.value) url.searchParams.set(field.name, field.value);
+      else url.searchParams.delete(field.name);
+    }
+    history.replaceState(null, "", url);
+    filter();
+  }
+
+  form.addEventListener("input", apply);
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    apply();
+    countLabel.focus();
+  });
+  clear.addEventListener("click", () => {
+    form.reset();
+    apply();
+    query.focus();
+  });
+  filter();
+</script>
+<style>
+  [hidden] {
+    display: none !important;
+  }
+  .filter-clear {
+    color: #135747;
+  }
+  .page-subtitle,
+  .legend {
+    color: #50504b;
+    line-height: 1.5;
+  }
+  .control-group .usa-select {
+    max-width: none;
+    height: 3rem;
+  }
+  .search-bar .usa-button {
+    margin-right: 0;
+  }
+  .controls-bar {
+    margin-bottom: 0.75rem;
+    border-bottom: 1px solid #deded9;
+  }
+  h2,
+  h3 {
+    font-size: 1.0625rem;
+    margin: 0 0 0.7rem;
+    line-height: 1.4;
+  }
+  nav {
+    border-bottom: 1px solid #deded9;
+    padding-bottom: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  nav a,
+  li a {
+    color: inherit;
+    text-decoration: none;
+  }
+  nav a {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.55rem 0;
+    line-height: 1.35;
+  }
+  nav a:hover,
+  li a:hover .form-card__title {
+    text-decoration: underline;
+    text-underline-offset: 0.15rem;
+  }
+  .legend {
+    font-size: 0.94rem;
+  }
+  .legend h2 {
+    color: #1b1b1b;
+  }
+  section[id] {
+    margin: 1.5rem 0;
+    scroll-margin-top: 1rem;
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border: 1px solid #deded9;
+    border-radius: 4px;
+  }
+  li {
+    max-width: none;
+    margin: 0;
+  }
+  li:not([hidden]) ~ li {
+    border-top: 1px solid #deded9;
+  }
+  li a {
+    display: grid;
+    align-items: center;
+    grid-template-columns: 6rem 1fr auto auto;
+    gap: 0.75rem;
+    padding: 0.85rem 1rem;
+  }
+  li a:hover,
+  li a:focus-visible {
+    background: #f0faf6;
+  }
+  code {
+    color: #135747;
+    font-size: 0.915rem;
+    font-weight: 700;
+  }
+  .level {
+    font-size: 0.875rem;
+    color: #50504b;
+  }
+  [data-level="warning"] .level {
+    color: #964000;
+  }
+  [data-level="suggestion"] .level {
+    color: #135747;
+  }
+  .form-card__arrow {
+    color: #6b6b66;
+    font-size: 1.45rem;
+    line-height: 1;
+    margin: 0;
+  }
+  @media (max-width: 639px) {
+    aside {
+      order: 1;
+    }
+    nav {
+      display: none;
+    }
+    .controls-bar {
+      flex-direction: row;
+      align-items: center;
+    }
+    li a {
+      grid-template-columns: auto 1fr auto;
+      gap: 0.4rem 0.9rem;
+    }
+    .form-card__title {
+      grid-row: 2;
+      grid-column: 1/3;
+    }
+    .form-card__arrow {
+      grid-column: 3;
+      grid-row: 1/3;
+    }
+  }
+</style>

@@ -101,6 +101,7 @@ export const DIFF: FormDiff = {
         plan: "Funding Opportunity Title",
         source: "TITLE",
         category: "intentional",
+        guidance: "LABEL003",
         reason:
           "The label names the funding opportunity, so it makes sense on its own in the error list. The DAT prints only TITLE beside item 4's number.",
       },

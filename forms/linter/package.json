@@ -1,0 +1,12 @@
+{
+  "name": "@sgg/form-linter",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./index.ts",
+    "./rules": "./rules.ts"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.ts"
+  }
+}

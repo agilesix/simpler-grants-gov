@@ -145,6 +145,7 @@ export function jsonSchemaFields(schema: Json): Fields {
     fields.set(render(segments), {
       order: fields.size,
       label: node.title,
+      ...(node.type === "boolean" ? { isBoolean: true } : {}),
       help: node.description,
       required: required ? "yes" : "no",
       rules: { ...rulesOf(node), maxOccurs: repeats },

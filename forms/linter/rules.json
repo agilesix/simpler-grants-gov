@@ -1,0 +1,441 @@
+{
+  "NAV001": {
+    "title": "Match sidebar links to section headings",
+    "guideline": 1,
+    "level": "manual",
+    "why": "Applicants use the heading to confirm they reached the right section.",
+    "action": "Use the same words and question range in both places. Follow each link and compare the heading at its destination.",
+    "limit": "Check the questions in the section before deciding which range is correct.",
+    "example": {
+      "label": "Questions in a section",
+      "note": "Suppose a section includes eight questions.",
+      "message": "A link that stops at question 7 makes question 8 easy to miss.",
+      "before": "The sidebar says “Questions 1–7” and the heading says “Questions 1–8.”",
+      "after": "Both say “Questions 1–8.”"
+    }
+  },
+  "NAV002": {
+    "title": "Use consistent capitalization",
+    "guideline": 1,
+    "level": "manual",
+    "why": "Consistent headings help applicants scan the form and recognize familiar terms.",
+    "action": "Use sentence case for section headings, labels and choices. Use title case for page titles and main headings.",
+    "limit": "Keep official names and acronyms intact. Check the approved wording before editing a notice.",
+    "example": {
+      "label": "Section heading",
+      "note": "This example applies to text the form team writes.",
+      "message": "The acronym stays uppercase even when the surrounding words change.",
+      "before": "ORGANIZATION UEI",
+      "after": "Organization UEI"
+    }
+  },
+  "NAV003": {
+    "title": "Keep related fields together",
+    "guideline": 1,
+    "level": "manual",
+    "why": "Applicants can lose their place when an unrelated question interrupts a name or address.",
+    "action": "Start with the Grants.gov web form’s section headings and the field order in the data analysis template (DAT). Keep each name and address together.",
+    "limit": "Check the instructions and record any change to the source order in the form plan.",
+    "example": {
+      "label": "Contact details",
+      "note": "Consider a group of address fields.",
+      "message": "The applicant can finish the address before moving to the next topic.",
+      "before": "Street, phone number, city, state, ZIP code",
+      "after": "Street, city, state, ZIP code, phone number"
+    }
+  },
+  "NUM001": {
+    "title": "Show the item number once",
+    "guideline": 2,
+    "level": "warning",
+    "why": "A repeated number makes it hard to tell where the question starts.",
+    "action": "Remove the duplicate prefix. If the heading already carries the item number, keep just the words in the field label.",
+    "limit": "The check looks for a repeated number at the start of a label. Compare the heading and label together in the preview.",
+    "example": {
+      "label": "Item 4c",
+      "note": "This example deliberately repeats the item number.",
+      "message": "One copy lets applicants find the question in the instructions.",
+      "before": "4c. 4c. Previous Grants.gov Tracking ID",
+      "after": "4c. Previous Grants.gov Tracking ID",
+      "form": "sf424-r-r",
+      "field": "gg-tracking-id",
+      "path": "application.previous_tracking_id"
+    }
+  },
+  "NUM002": {
+    "title": "Match the numbers in the instructions",
+    "guideline": 2,
+    "level": "manual",
+    "why": "Applicants look for the item number they see in the instructions.",
+    "action": "Compare the numbers on the form with the agency instructions. Keep the parent number when the instructions include it.",
+    "limit": "If sources disagree, record which reference applicants use and why the form follows it.",
+    "example": {
+      "label": "Previous Grants.gov Tracking ID",
+      "note": "The SF-424 (R&R) spreadsheet uses “c” under item 4.",
+      "message": "The NIH instructions refer to this field as 4c.",
+      "before": "c. Previous Grants.gov Tracking ID",
+      "after": "4c. Previous Grants.gov Tracking ID",
+      "form": "sf424-r-r",
+      "field": "gg-tracking-id",
+      "path": "application.previous_tracking_id"
+    }
+  },
+  "NUM003": {
+    "title": "Number sections consistently",
+    "guideline": 2,
+    "level": "manual",
+    "why": "An unnumbered section among numbered ones can look optional.",
+    "action": "Number sections on cover sheets and questions on questionnaires. Number all sections at the same level or leave all of them unnumbered.",
+    "limit": "Leave a single section unnumbered unless the instructions refer to it by number.",
+    "example": {
+      "label": "Questionnaire sections",
+      "note": "Suppose the instructions refer to individual questions by number.",
+      "message": "The section headings can name topics while the questions keep their numbers.",
+      "before": "1. Personnel, 2. Historic impact, Attachments",
+      "after": "Personnel, Historic impact, Attachments"
+    }
+  },
+  "LABEL001": {
+    "title": "Give every field a visible label",
+    "guideline": 3,
+    "level": "warning",
+    "why": "Applicants need to know what to enter when they reach a field, including when they use a screen reader.",
+    "action": "Start with the DAT label. Associate visible text with the control and check what a screen reader announces.",
+    "limit": "A heading can label one field if the field uses it as its accessible name. Check for a heading or a label supplied by the renderer before making a change.",
+    "example": {
+      "label": "Item 15 · Project title",
+      "note": "The Grants.gov web form shows a heading above an unlabeled text box.",
+      "message": "The field label can repeat the heading’s words while the item number stays in the heading.",
+      "before": "A text box with no label under item 15",
+      "after": "A text box labeled “Descriptive Title of Applicant’s Project”",
+      "form": "sf424",
+      "field": "project-title",
+      "path": "project.title"
+    }
+  },
+  "LABEL002": {
+    "title": "Describe the answer in the label",
+    "guideline": 3,
+    "level": "warning",
+    "why": "An item number alone gives applicants no way to tell what the field asks for.",
+    "action": "Include the field name from the DAT. Keep the number where applicants expect it.",
+    "limit": "Check whether a linked heading supplies the full name before changing a short label.",
+    "example": {
+      "label": "Item 4c",
+      "note": "This example shows a number without a field name.",
+      "message": "The full label tells applicants which ID to enter.",
+      "before": "4c.",
+      "after": "4c. Previous Grants.gov Tracking ID",
+      "form": "sf424-r-r",
+      "field": "gg-tracking-id",
+      "path": "application.previous_tracking_id"
+    }
+  },
+  "LABEL003": {
+    "title": "Link each error to its field",
+    "guideline": 3,
+    "level": "manual",
+    "why": "Applicants need to find the question that caused an error and know how to correct it.",
+    "action": "Use the field label in the error summary. Follow the link with a keyboard and check that focus reaches the field.",
+    "limit": "For a repeated field, include enough context to identify the entry.",
+    "example": {
+      "label": "Missing project title",
+      "note": "Try leaving the project title empty.",
+      "message": "The error identifies the field and takes the applicant to it.",
+      "before": "“Missing answer” with no link",
+      "after": "“Enter a descriptive title for the applicant’s project” linked to the title field",
+      "form": "sf424",
+      "field": "project-title",
+      "path": "project.title"
+    }
+  },
+  "HELP001": {
+    "title": "Match the requirement to the help text",
+    "guideline": 4,
+    "level": "warning",
+    "why": "Applicants rely on the help text to know when they must answer. If the form checks different choices, it can accept incomplete answers or surprise people with an error.",
+    "action": "Check the source instructions. If the wording is correct, update the condition to cover the listed choices. Otherwise correct the help. Recompile and try each choice with the answer omitted.",
+    "limit": "This check tries the SBIR/STTR program choices and sample addresses with the US requirement sentence. It tests the first row of a list. Other wording, including the ZIP+4 instruction, can go undetected. An empty answer can fail a separate length check.",
+    "example": {
+      "form": "sbir-sttr-information",
+      "field": "research-partner-uei",
+      "path": "program.research_partner_uei",
+      "label": "Question 13 · Research partner UEI",
+      "help": "This field is required for Program Type STTR or Both.",
+      "before": "@Validation.required(\n  When<Is<\n    Program.type, \"in\",\n    [SbirProgramType.STTR]\n  >>\n)",
+      "after": "@Validation.required(\n  When<Is<\n    Program.type, \"in\",\n    [SbirProgramType.STTR, SbirProgramType.Both]\n  >>\n)",
+      "message": "In this test, selecting Both allows the applicant to omit the research partner ID even though the help says they must supply it.",
+      "note": "The example removes Both on purpose. The current definition already includes it.",
+      "format": "typespec"
+    },
+    "claims": [
+      {
+        "form": "sbir-sttr-information",
+        "suffix": "This field is required for Program Type STTR or Both.",
+        "values": ["STTR", "Both"]
+      },
+      {
+        "form": "sbir-sttr-information",
+        "suffix": "This field is required for Program Type SBIR or Both.",
+        "values": ["SBIR", "Both"]
+      },
+      {
+        "block": "types/address",
+        "suffix": "This field is required if the country is the United States.",
+        "values": ["USA: UNITED STATES"],
+        "addresses": [
+          {
+            "country": "USA: UNITED STATES",
+            "state": "MD: Maryland",
+            "zip_code": "21218-1234"
+          },
+          {
+            "country": "CAN: CANADA",
+            "province": "Ontario",
+            "zip_code": "K1P 1J1"
+          }
+        ]
+      }
+    ],
+    "reviewPhrases": ["required if", "required for", "required when"]
+  },
+  "HELP002": {
+    "title": "Use help text for instructions",
+    "guideline": 4,
+    "level": "suggestion",
+    "why": "When the form already marks a question as required, repeating the marker can crowd out information applicants need to answer it.",
+    "action": "Keep useful instructions and conditions. Consider removing only the repeated sentence after verifying the required marker is visible and accessible.",
+    "limit": "This is an editorial proposal. Keep required wording when the agency mandates it. A citation explains a decision and never turns this check off.",
+    "example": {
+      "form": "sbir-sttr-information",
+      "field": "hub-zone-located",
+      "path": "small_business.hub_zone_located",
+      "label": "Question 3 · HUBZone location",
+      "help": "This field is required.",
+      "before": "This field is required.",
+      "after": "To find out if your business is in a HUBZone, use the mapping utility provided by the Small Business Administration at its web site: http://www.sba.gov",
+      "message": "The original help repeated the required marker. The form now tells applicants where to check their location.",
+      "note": "The original wording comes from the Grants.gov data analysis template (DAT). The form library records this as an intentional difference.",
+      "check": "plan-vs-dat-help-text"
+    },
+    "sentences": ["This field is required."]
+  },
+  "HELP003": {
+    "title": "Mark required fields at the label",
+    "guideline": 4,
+    "level": "manual",
+    "why": "Applicants need to know which answers they must provide before they reach an error.",
+    "action": "Explain the asterisk once. Put it beside each required label, expose the requirement to screen readers and update both when conditions change.",
+    "limit": "Test the rendered form with a screen reader. An asterisk alone cannot confirm what it announces.",
+    "example": {
+      "label": "Project role",
+      "note": "The Key Contacts spreadsheet requires a project role.",
+      "message": "The marker is easier to find beside the label than at the far end of a text box.",
+      "before": "Project Role with an asterisk after the box",
+      "after": "Project Role * with the field announced as required",
+      "form": "key-contacts",
+      "field": "key-contacts-project-role",
+      "path": "key_contacts[].project_role"
+    }
+  },
+  "HELP004": {
+    "title": "Show instructions below the label",
+    "guideline": 4,
+    "level": "manual",
+    "why": "Applicants can miss instructions that appear only on hover or under a different question.",
+    "action": "Put instructions where applicants need them, directly below the label. Start with the DAT help and connect it to the field so people can read it before answering.",
+    "limit": "Check both the visual placement and what assistive technology announces.",
+    "example": {
+      "label": "Project abstract",
+      "note": "Compare two ways to present the same instructions.",
+      "message": "The applicant can read the instructions without moving a pointer.",
+      "before": "Hover over an icon to see the instructions.",
+      "after": "Show the instructions between the label and the text box.",
+      "form": "project-abstract-summary",
+      "field": "project-abstract",
+      "path": "project_abstract"
+    }
+  },
+  "HELP005": {
+    "title": "Explain where to correct a copied answer",
+    "guideline": 4,
+    "level": "manual",
+    "why": "Applicants can waste time trying to edit a read-only field.",
+    "action": "Name the source form or record and explain where to make corrections. Verify that correcting the source updates the copied value.",
+    "limit": "Confirm the actual source before naming it. Some values come from an organization profile or the funding opportunity.",
+    "example": {
+      "label": "Organization name",
+      "note": "Suppose the SF-424 supplies this read-only answer.",
+      "message": "The help tells the applicant where to go.",
+      "before": "This field is read-only.",
+      "after": "This name comes from the SF-424. To correct it, edit the organization name there."
+    }
+  },
+  "FOLLOW001": {
+    "title": "Show follow-ups when they apply",
+    "guideline": 5,
+    "level": "manual",
+    "why": "An inactive question can look like an unfinished step. A gap in numbering can also make applicants wonder what they missed.",
+    "action": "Show the follow-up directly after the question that reveals it. If the numbering skips a question, explain the gap when it may confuse applicants. Use Tab after changing the answer. Check whether a new field appears above the current one, including inside a repeated entry.",
+    "limit": "Check each answer that reveals the follow-up. A read-only value that the form supplies serves a different purpose.",
+    "example": {
+      "label": "NIFA Supplemental Information · Questions 3 and 4",
+      "note": "Suppose the applicant selects “State Government” for question 3.",
+      "message": "Question 4 applies only to “Public/State Controlled Institution of Higher Education” and “Other.”",
+      "before": "Show question 4 with disabled controls.",
+      "after": "Hide question 4 and try the note “Question 4 doesn’t apply to state governments.”"
+    }
+  },
+  "FOLLOW002": {
+    "title": "Protect answers when a follow-up stops applying",
+    "guideline": 5,
+    "level": "manual",
+    "why": "Changing an earlier choice can hide an answer. Applicants need to know whether they can recover it and what they will submit.",
+    "action": "Before Save, restore a valid answer if the question comes back. Explain when the applicant must answer again. If the question stays hidden, warn before removing the answer on Save.",
+    "limit": "Separate proposal for HHS review. Check that an inapplicable answer stays out of errors, review and submission. Autosave needs a separate decision.",
+    "example": {
+      "label": "NIFA Supplemental Information · Change an answer",
+      "note": "Choose “Other,” answer question 4, then switch to “State Government.”",
+      "message": "Try switching back before Save, then repeat the change and save while question 4 is hidden.",
+      "before": "Clear the answer immediately without warning.",
+      "after": "Restore the valid answer if the applicant switches back. Otherwise warn before removing it on Save."
+    }
+  },
+  "CHOICE001": {
+    "title": "Consider radio buttons for a short list",
+    "guideline": 6,
+    "level": "suggestion",
+    "why": "Applicants can compare a few options without opening a menu.",
+    "action": "For a single answer, try radio buttons and check that the choices are easy to scan on a phone. For optional questions, check that applicants can clear a selection without choosing a response.",
+    "limit": "The length cutoff is a trial setting. Check the displayed labels on a phone because they can differ from the compiled values.",
+    "example": {
+      "label": "Type of submission",
+      "note": "Compare three options for a single answer.",
+      "message": "Radio buttons make all three choices visible.",
+      "before": "A dropdown with three choices",
+      "after": "Radio buttons for Preapplication, Application and Change/Corrected Application",
+      "form": "sf424-r-r",
+      "field": "submission-type-code",
+      "path": "application.submission_type"
+    },
+    "minChoices": 2,
+    "maxChoices": 6,
+    "maxLabelLength": 40
+  },
+  "CHOICE002": {
+    "title": "Consider a dropdown for a longer list",
+    "guideline": 6,
+    "level": "suggestion",
+    "why": "A long column of radio buttons can push the next question out of sight.",
+    "action": "Try a dropdown for a single answer and compare it with the radio group on a phone.",
+    "limit": "Keep labels readable and consider whether applicants need to compare them side by side.",
+    "example": {
+      "label": "One choice among ten",
+      "note": "Suppose an applicant selects one program from ten short names.",
+      "message": "Try both versions with the same program names.",
+      "before": "Ten radio buttons",
+      "after": "One dropdown with ten choices"
+    },
+    "minChoices": 7,
+    "maxChoices": 15
+  },
+  "CHOICE003": {
+    "title": "Let applicants select more than one answer",
+    "guideline": 6,
+    "level": "manual",
+    "why": "Radio buttons can erase an earlier choice when the applicant needs to select several.",
+    "action": "Use checkboxes for multiple answers. State how many choices the applicant can make and check that each selected answer survives Save.",
+    "limit": "Confirm the selection limits in the source before changing a control.",
+    "example": {
+      "label": "International participation roles",
+      "note": "Suppose the project involves both a collaborator and a facility.",
+      "message": "The applicant needs to record both roles.",
+      "before": "Selecting Facility clears Collaborator.",
+      "after": "The applicant can check both Collaborator and Facility.",
+      "form": "nasa-other-project-information",
+      "field": "international-roles",
+      "path": "project_international_participation.roles[]"
+    }
+  },
+  "CHOICE004": {
+    "title": "Test search on long lists",
+    "guideline": 6,
+    "level": "manual",
+    "why": "Applicants can lose their place if filtering changes the available options without warning.",
+    "action": "Try finding and selecting a value on a phone, with a keyboard and with a screen reader. Test clearing a search and selecting again.",
+    "limit": "A long list alone is insufficient reason to add search. Compare it with a standard dropdown.",
+    "example": {
+      "label": "State list",
+      "note": "Consider an applicant trying to select Maine.",
+      "message": "Check that someone who cannot use a pointer can hear and choose the result.",
+      "before": "Filtering requires a tap on a result.",
+      "after": "The screen reader announces results and the applicant can select Maine with the keyboard.",
+      "form": "sf424-r-r",
+      "field": "contact-person-address-state",
+      "path": "contacts.point_of_contact.address.state"
+    }
+  },
+  "REPEAT001": {
+    "title": "Identify each repeated entry",
+    "guideline": 7,
+    "level": "manual",
+    "why": "Applicants need to know whose details they are editing, especially when adding a person or site.",
+    "action": "Give each entry its own heading. Keep the field labels short and move focus to the new entry when the applicant adds one.",
+    "limit": "Move through two entries by keyboard and confirm the screen reader identifies each one.",
+    "example": {
+      "label": "Key Contacts · Add another contact",
+      "note": "Add a second person.",
+      "message": "The entry heading provides context for the short field labels.",
+      "before": "Two groups of name fields with no headings",
+      "after": "Focus moves to “Key contact 2,” followed by “First name” and “Last name.”",
+      "form": "key-contacts",
+      "field": "key-contacts-first-name",
+      "path": "key_contacts[].name.first_name"
+    }
+  },
+  "REPEAT002": {
+    "title": "Name the entry before removing it",
+    "guideline": 7,
+    "level": "manual",
+    "why": "Several identical Remove buttons make it easy to delete the wrong person or site.",
+    "action": "Identify the entry in the button name and let the applicant cancel or undo removal.",
+    "limit": "Remove a middle entry and verify that the remaining buttons still identify the right entries.",
+    "example": {
+      "label": "Key Contacts · Remove a contact",
+      "note": "Consider three contacts with similar names.",
+      "message": "The button names the affected entry and the applicant can recover from a mistake.",
+      "before": "Remove",
+      "after": "Remove key contact 2, with a chance to cancel"
+    }
+  },
+  "NOTICE001": {
+    "title": "Preserve certification wording",
+    "guideline": 8,
+    "level": "manual",
+    "why": "Applicants need to see the exact statement they are certifying.",
+    "action": "Compare the full statement with the DAT. Check the PDF when the DAT omits it. Preserve the approved wording, including punctuation.",
+    "limit": "If sources disagree or the text appears incorrect, ask the form owner which wording to use before editing it.",
+    "example": {
+      "label": "Certification text",
+      "note": "Suppose the source contains an apparent typo.",
+      "message": "Even a small edit can change what the applicant certifies.",
+      "before": "Silently correct the statement while copying it.",
+      "after": "Keep the supplied text and ask the form owner to confirm the wording."
+    }
+  },
+  "NOTICE002": {
+    "title": "Preserve the burden statement and check its placement",
+    "guideline": 8,
+    "level": "manual",
+    "why": "Numbering a notice can make it look like a question that needs an answer.",
+    "action": "Keep the approved wording. Place the statement at the end without a number. Check the instructions, title area or first screen for the required disclosures and a valid OMB control number.",
+    "limit": "Ask the form owner to resolve conflicting wording or control numbers. Placing the statement at the end is a proposal.",
+    "example": {
+      "label": "End of a cover sheet",
+      "note": "The SF-424 and SF-424 (R&R) illustrate an unnumbered notice.",
+      "message": "The notice keeps its wording and sits outside the sequence of questions.",
+      "before": "23. Burden Statement",
+      "after": "Burden Statement"
+    }
+  }
+}
